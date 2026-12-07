@@ -43,6 +43,9 @@ function bootstrapPortfolio() {
 
   // 13. Initialize Dynamic Articles & Podcasts Studio Pages
   initDynamicStudioPages();
+
+  // 14. Initialize Structured Project Portfolio Tabs (About Page)
+  initCaseStudyPortfolio();
 }
 
 if (document.readyState === 'loading') {
@@ -149,10 +152,10 @@ function initTypingEffect() {
   if (!typingTarget) return;
 
   const roles = [
-    'Telecom AI Consultant',
-    'Private 5G Architecture Expert',
-    'Digital Transformation Leader',
-    'Technical Project Manager'
+    'Project & Program Manager',
+    'Technical Project Manager',
+    'AI & Digital Transformation Program Manager',
+    'PMO & Technology Delivery Manager'
   ];
 
   let roleIndex = 0;
@@ -3171,3 +3174,56 @@ function initDynamicStudioPages() {
     loadResumeStatus();
   }
 }
+
+/* --------------------------------------------------------------------------
+   14. STRUCTURED PROJECT PORTFOLIO TABS & VIEW MODE (ABOUT PAGE)
+   -------------------------------------------------------------------------- */
+function initCaseStudyPortfolio() {
+  const tabs = document.querySelectorAll('[data-case-tab]');
+  const panels = document.querySelectorAll('[data-case-panel]');
+  const container = document.getElementById('caseStudiesContainer');
+  const toggleBtn = document.getElementById('caseViewModeBtn');
+
+  if (!tabs.length || !panels.length || !container) return;
+
+  function selectTab(targetKey) {
+    tabs.forEach((tab) => {
+      const isMatch = tab.getAttribute('data-case-tab') === targetKey;
+      tab.classList.toggle('active', isMatch);
+      tab.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+    });
+
+    panels.forEach((panel) => {
+      const isMatch = panel.getAttribute('data-case-panel') === targetKey;
+      panel.classList.toggle('is-active', isMatch);
+    });
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const key = tab.getAttribute('data-case-tab');
+      if (!key) return;
+
+      if (container.classList.contains('is-show-all')) {
+        const targetPanel = Array.from(panels).find(
+          (p) => p.getAttribute('data-case-panel') === key
+        );
+        selectTab(key);
+        targetPanel?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+
+      selectTab(key);
+    });
+  });
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      const showAll = !container.classList.contains('is-show-all');
+      container.classList.toggle('is-show-all', showAll);
+      toggleBtn.setAttribute('data-view-mode', showAll ? 'all' : 'single');
+      toggleBtn.textContent = showAll ? 'Single Focus View' : 'View All 6 Initiatives';
+    });
+  }
+}
+
