@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Knowledge Center | Pradeep Dhote - Program Governance &amp; AI Insights</title>
-  <meta name="description" content="Resource hub featuring articles, resume access, architecture briefs, and program transformation insights by Pradeep Dhote.">
-  
+  <title>Knowledge Center | Pradeep Dhote - Case Studies, Briefs &amp; Insights</title>
+  <meta name="description" content="Case studies, architecture briefs, downloadable PDF documents, resume access, and articles on Project &amp; Program Management, AI &amp; Digital Transformation, and Telecom Delivery by Pradeep Dhote.">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
-  
+
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/animations.css">
@@ -26,7 +26,7 @@
 
       <nav class="nav-menu" id="navMenu">
         <a href="index.html" class="nav-link">Home</a>
-        
+
         <div class="nav-dropdown">
           <a href="about.html" class="nav-link">
             About <span class="caret">▾</span>
@@ -36,7 +36,7 @@
               <span class="dropdown-icon">👤</span>
               <div>
                 <strong>About Pradeep</strong>
-                <small>Background & Strategic Vision</small>
+                <small>Background &amp; Strategic Vision</small>
               </div>
             </a>
             <a href="leadership.html" class="dropdown-item">
@@ -64,15 +64,15 @@
             <a href="telecom-portfolio.html" class="dropdown-item">
               <span class="dropdown-icon">📡</span>
               <div>
-                <strong>Telecom AI & Private 5G</strong>
-                <small>EMS, O-RAN & Core Slicing</small>
+                <strong>Telecom AI &amp; Private 5G</strong>
+                <small>EMS, O-RAN &amp; Core Slicing</small>
               </div>
             </a>
             <a href="ai-portfolio.html" class="dropdown-item">
               <span class="dropdown-icon">🤖</span>
               <div>
-                <strong>Generative AI & RAG</strong>
-                <small>AI RCA, Copilots & Agents</small>
+                <strong>Generative AI &amp; RAG</strong>
+                <small>AI RCA, Copilots &amp; Agents</small>
               </div>
             </a>
             <a href="project-management.html" class="dropdown-item">
@@ -89,7 +89,7 @@
         <a href="podcasts.html" class="nav-link">Podcasts</a>
 
         <div class="nav-dropdown">
-          <a href="certificates.html" class="nav-link active">
+          <a href="knowledge-center.html" class="nav-link active">
             Insights <span class="caret">▾</span>
           </a>
           <div class="dropdown-menu">
@@ -118,7 +118,7 @@
               <span class="dropdown-icon">📚</span>
               <div>
                 <strong>Knowledge Center</strong>
-                <small>Whitepapers &amp; Articles</small>
+                <small>Case Studies &amp; Blueprints</small>
               </div>
             </a>
             <a href="resume.html" class="dropdown-item">
@@ -144,127 +144,328 @@
     </div>
   </header>
 
-  <main style="padding-top: 6rem;">
-    <!-- ==================== HEADER ==================== -->
-    <section class="section" style="padding-bottom: 2rem;">
+  <main style="padding-top: 6rem;" data-knowledge-page>
+    <!-- ==================== HEADER & CONTROLS ==================== -->
+    <section class="section" style="padding-bottom: 2.25rem;">
       <div class="container">
-        <div class="section-header">
-          <span class="section-badge">Thought Leadership</span>
-          <h1 class="section-title">Telecom AI Knowledge Center</h1>
+        <div class="section-header" style="margin-bottom: 2.25rem;">
+          <span class="section-badge">Knowledge Center</span>
+          <h1 class="section-title">Case Studies, Briefs &amp; Resources</h1>
           <p class="section-description">
-            Executive whitepapers, technical architecture diagrams, research publications, and downloadable resources.
+            Structured HTML case studies, architecture briefs with optional PDF attachments, resume access, and published articles.
           </p>
         </div>
 
-        <!-- Live Search Bar -->
-        <div class="search-bar-wrapper">
-          <span class="search-icon">🔍</span>
-          <input type="text" id="knowledgeSearchInput" class="search-input" placeholder="Search whitepapers, articles, topics (e.g. 'Private 5G', 'GenAI', 'RAG')...">
+        <!-- Search + Author Studio Toolbar -->
+        <div class="studio-toolbar">
+          <div class="studio-search-box">
+            <span class="studio-search-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </span>
+            <input type="search" id="knowledgeSearchInput" class="studio-search-input" placeholder="Search case studies, briefs, topics (e.g. '5G Core', 'AI Adoption', 'O-RAN')..." aria-label="Search knowledge center">
+          </div>
+
+          <div class="studio-actions">
+            <button type="button" class="studio-btn studio-btn-secondary" id="openGitHubSyncBtn" data-owner-only style="display: none;" title="Configure GitHub repository to auto-deploy case studies and PDFs to GitHub Pages">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              <span id="openGitHubSyncLabel">GitHub Auto-Deploy</span>
+            </button>
+            <button type="button" class="studio-btn studio-btn-secondary" id="exportCaseStudiesJsonBtn" data-owner-only style="display: none;" title="Download case-studies.json for public/data/case-studies.json">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Export JSON
+            </button>
+            <button type="button" class="studio-btn studio-btn-secondary" id="authorAuthBtn" title="Owner only">
+              Unlock Author Studio
+            </button>
+            <button type="button" class="studio-btn studio-btn-primary" id="openWriteCaseStudyBtn" data-owner-only style="display: none;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add Case Study
+            </button>
+          </div>
+        </div>
+
+        <div class="github-mode-banner" id="githubStaticBanner" style="display: none;" role="status">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <div>
+            <strong>GitHub Pages Static Mode active:</strong> Connect <strong>GitHub Auto-Deploy</strong> to commit case study updates to <code>public/data/case-studies.json</code> and attached PDFs to <code>public/assets/documents/</code> automatically.
+          </div>
+        </div>
+
+        <div class="github-sync-status-bar" id="githubSyncStatusBar" style="display: none;" role="status" aria-live="polite"></div>
+
+        <!-- Category Filter Tabs -->
+        <div class="studio-filter-row" id="kcCategoryFilters" role="group" aria-label="Filter knowledge center documents by category">
+          <button type="button" class="studio-filter-tab active" data-kc-category="all">All Documents</button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== DOWNLOADS & WHITEPAPERS ==================== -->
-    <section class="section section-alt">
+    <!-- ==================== CASE STUDIES & ARCHITECTURE BRIEFS ==================== -->
+    <section class="section section-alt" style="padding-top: 3rem;">
       <div class="container">
-        <h2 style="font-size: 1.8rem; margin-bottom: 2rem;">Executive Downloads & Architecture Blueprints</h2>
-
-        <div class="grid grid-3 mb-5">
-          <!-- Download 1 -->
-          <div class="card resource-card reveal">
-            <div>
-              <span class="resource-type">PDF Download</span>
-              <h3 class="card-title">Pradeep Dhote - Executive Resume (2026 Edition)</h3>
-              <p class="card-text">Comprehensive curriculum vitae covering 14+ years of career progression from RF &amp; Network Engineering to Technical Management and Project &amp; Program Management.</p>
-            </div>
-            <div style="margin-top: 1.5rem;">
-              <a href="resume.html" class="btn btn-primary btn-sm" style="width: 100%;">
-                Download Resume PDF 📥
-              </a>
-            </div>
-          </div>
-
-          <!-- Download 2 -->
-          <div class="card resource-card reveal reveal-delay-1">
-            <div>
-              <span class="resource-type">Architecture Blueprint</span>
-              <h3 class="card-title">Private 5G Standalone Enterprise Deployment Guide</h3>
-              <p class="card-text">Conceptual architecture brief outlining CBRS planning considerations, network slicing patterns, and SIM security models for Private 5G initiatives.</p>
-            </div>
-            <div style="margin-top: 1.5rem;">
-              <button class="btn btn-secondary btn-sm" style="width: 100%;" data-modal-target="docModal">
-                Download Architecture PDF 📥
-              </button>
-            </div>
-          </div>
-
-          <!-- Download 3 -->
-          <div class="card resource-card reveal reveal-delay-2">
-            <div>
-              <span class="resource-type">Executive Whitepaper</span>
-              <h3 class="card-title">AI & LLMs in Telecom Element Management Systems</h3>
-              <p class="card-text">Overview brief examining how Generative AI, RAG, and human-in-the-loop agentic workflows support faster engineering diagnostics and operational clarity.</p>
-            </div>
-            <div style="margin-top: 1.5rem;">
-              <button class="btn btn-secondary btn-sm" style="width: 100%;" data-modal-target="docModal">
-                Download Whitepaper PDF 📥
-              </button>
-            </div>
+        <div class="kc-section-heading-row">
+          <div>
+            <h2 class="kc-section-title">Case Studies &amp; Architecture Briefs</h2>
+            <p class="kc-section-sub">Open any card to read the structured HTML document and view or download its attached PDF.</p>
           </div>
         </div>
 
-        <h2 style="font-size: 1.8rem; margin-top: 3rem; margin-bottom: 2rem;">Technical Articles & Medium Publications</h2>
-
-        <div class="grid grid-2">
-          <!-- Article 1 -->
-          <div class="card resource-card reveal">
-            <div>
-              <span class="resource-type">Medium Article • 8 Min Read</span>
-              <h3 class="card-title">Building Autonomous Networks: From Heuristic Rules to Agentic AI</h3>
-              <p class="card-text">
-                An executive breakdown of why legacy rule-based network automation fails at scale and how multi-agent LLM orchestrators provide self-healing capability for 5G cores.
-              </p>
-            </div>
-            <div style="margin-top: 1.25rem; display: flex; justify-content: space-between; align-items: center;">
-              <span style="font-size: 0.85rem; color: var(--text-muted);">Published in Telecom AI Review</span>
-              <a href="https://medium.com" target="_blank" class="btn btn-sm btn-secondary">Read Article ↗</a>
-            </div>
-          </div>
-
-          <!-- Article 2 -->
-          <div class="card resource-card reveal reveal-delay-1">
-            <div>
-              <span class="resource-type">Technical Blog • 10 Min Read</span>
-              <h3 class="card-title">Open RAN Near-RT RIC: Integrating Custom xApps for Dynamic Energy Saving</h3>
-              <p class="card-text">
-                Deep dive into building E2-interface connected xApps that analyze real-time cell traffic patterns to power down unused O-RU radios during low-density night hours.
-              </p>
-            </div>
-            <div style="margin-top: 1.25rem; display: flex; justify-content: space-between; align-items: center;">
-              <span style="font-size: 0.85rem; color: var(--text-muted);">Published in 5G World Blog</span>
-              <a href="https://medium.com" target="_blank" class="btn btn-sm btn-secondary">Read Article ↗</a>
-            </div>
+        <div class="grid grid-3" id="caseStudiesGrid" aria-live="polite">
+          <div class="studio-empty-state">
+            <h3>Loading case studies...</h3>
+            <p>Fetching structured case studies and architecture briefs.</p>
           </div>
         </div>
 
+        <!-- Verified Executive Resume Highlight Strip -->
+        <div class="kc-resume-strip" id="kcResumeStrip">
+          <div class="kc-resume-strip-info">
+            <span class="doc-type-badge">PDF Resume</span>
+            <h3>Pradeep Dhote &mdash; Executive Resume (2026 Edition)</h3>
+            <p>Complete curriculum vitae covering 14+ years of career progression from RF &amp; Network Engineering to Technical Management and Project &amp; Program Management.</p>
+          </div>
+          <div class="kc-resume-strip-actions">
+            <a href="resume.html" class="btn btn-primary btn-sm">View &amp; Download Resume</a>
+          </div>
+        </div>
+
+        <!-- Recent Articles & Insights (Live from articles data) -->
+        <div class="kc-section-heading-row" style="margin-top: 4rem;">
+          <div>
+            <h2 class="kc-section-title">Recent Articles &amp; Insights</h2>
+            <p class="kc-section-sub">Field notes and architecture essays from the Articles library. Open any article in full-page reading view.</p>
+          </div>
+          <a href="articles.html" class="studio-btn studio-btn-secondary">View All Articles &rarr;</a>
+        </div>
+
+        <div class="grid grid-3" id="kcArticlesPreviewGrid" aria-live="polite">
+          <div class="studio-empty-state">
+            <h3>Loading articles...</h3>
+            <p>Fetching published articles.</p>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- Modal for Document Download Confirmation -->
-  <div class="modal-overlay" id="docModal">
-    <div class="modal-content text-center" style="text-align: center;">
-      <button class="modal-close" aria-label="Close Modal">&times;</button>
-      <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📄</div>
-      <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--text-primary);">Executive Technical Document</h3>
-      <p id="docModalStatus" style="color: var(--text-secondary); margin-bottom: 1.5rem;">
-        Technical briefs are summarized on the Telecom &amp; AI Portfolio pages. Visit the Resume page to view or download Pradeep Dhote's CV, or reach out via Contact for specific architecture walkthroughs.
+  <!-- ==================== ADD / EDIT CASE STUDY MODAL ==================== -->
+  <div class="modal-overlay" id="writeCaseStudyModal" aria-hidden="true">
+    <div class="modal-content modal-content-wide">
+      <button type="button" class="modal-close" data-modal-close aria-label="Close Editor">&times;</button>
+      <h2 id="writeCaseStudyModalTitle" style="font-size: 1.6rem; color: var(--text-primary); margin-bottom: 0.4rem;">Add Case Study / Document</h2>
+      <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 1.4rem;">
+        Create a structured HTML document page with a sticky table of contents, overview metadata strip, and optional attached PDF (up to 10 MB).
       </p>
-      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-        <a href="resume.html" class="btn btn-primary">View Resume Page</a>
-        <a href="contact.html" class="btn btn-secondary">Request Architecture Brief</a>
-        <button type="button" class="btn btn-secondary" data-modal-close>Close</button>
+
+      <form class="contact-form" id="writeCaseStudyForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="csTitleInput">Document Title *</label>
+          <input type="text" id="csTitleInput" class="form-input" placeholder="e.g. 5G Core Program &amp; Cloud-Native CNF Delivery Governance" maxlength="160" required>
+        </div>
+
+        <div class="grid grid-2" style="gap: 1rem;">
+          <div class="form-group">
+            <label class="form-label" for="csCategoryInput">Category *</label>
+            <input type="text" id="csCategoryInput" class="form-input" placeholder="e.g. Case Studies, Architecture Briefs" maxlength="50" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="csBadgeInput">Label / Initiative Type *</label>
+            <input type="text" id="csBadgeInput" class="form-input" placeholder="e.g. Professional Initiative, Professional PoC" maxlength="60" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="csSummaryInput">Short Overview *</label>
+          <textarea id="csSummaryInput" class="form-textarea" style="min-height: 76px;" placeholder="Concise 1-2 sentence overview shown on the hub card and page header..." maxlength="360" required></textarea>
+        </div>
+
+        <!-- 4-Column Summary Strip Fields -->
+        <div class="grid grid-2" style="gap: 1rem;">
+          <div class="form-group">
+            <label class="form-label" for="csRoleInput">Role</label>
+            <input type="text" id="csRoleInput" class="form-input" placeholder="e.g. Technical Manager &amp; Lead DevOps" maxlength="80">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="csDomainInput">Domain</label>
+            <input type="text" id="csDomainInput" class="form-input" placeholder="e.g. 5G Core (AMF / SMF / UPF)" maxlength="80">
+          </div>
+        </div>
+
+        <div class="grid grid-2" style="gap: 1rem;">
+          <div class="form-group">
+            <label class="form-label" for="csTeamInput">Team</label>
+            <input type="text" id="csTeamInput" class="form-input" placeholder="e.g. 13-Member Engineering Team" maxlength="80">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="csGovernanceInput">Governance / Tools</label>
+            <input type="text" id="csGovernanceInput" class="form-input" placeholder="e.g. PMP® · RAID · Power BI" maxlength="100">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="csTagsInput">Tags (comma separated)</label>
+          <input type="text" id="csTagsInput" class="form-input" placeholder="e.g. 5G Core, Program Governance, PMP®, DevOps" maxlength="200">
+        </div>
+
+        <!-- Cover Image Controls -->
+        <div class="form-group">
+          <label class="form-label" for="csCoverImageInput">Optional Cover Image (URL or upload)</label>
+          <div class="editor-cover-row">
+            <input type="text" id="csCoverImageInput" class="form-input" placeholder="https://... or assets/images/telecom_5g_hero_1786021255925.jpg">
+            <label class="studio-btn studio-btn-secondary" for="csCoverFileInput" style="cursor: pointer;">
+              Upload / Replace
+            </label>
+            <input type="file" id="csCoverFileInput" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+          </div>
+          <div class="editor-cover-preview" id="csCoverPreviewWrap" style="display: none;">
+            <img id="csCoverPreviewImg" src="" alt="Cover preview" referrerpolicy="no-referrer">
+            <button type="button" class="studio-btn studio-btn-danger" id="csCoverClearBtn">Remove</button>
+          </div>
+          <input type="text" id="csCoverCaptionInput" class="form-input" style="margin-top: 0.45rem;" placeholder="Optional cover caption" maxlength="220">
+        </div>
+
+        <!-- Structured Body Editor -->
+        <div class="form-group">
+          <label class="form-label" for="csContentInput">Structured Document Content *</label>
+          <div class="editor-block-toolbar" role="toolbar" aria-label="Insert structured blocks">
+            <button type="button" class="editor-tool-btn" id="csInsertHeadingBtn">+ Section Heading</button>
+            <button type="button" class="editor-tool-btn" id="csInsertBulletsBtn">+ Bullet List</button>
+            <button type="button" class="editor-tool-btn" id="csToggleInlineImgBtn">+ Insert Image</button>
+            <button type="button" class="editor-tool-btn" id="csTogglePlaceholderBtn">+ Placeholder Frame</button>
+            <label class="editor-tool-btn" for="csImportHtmlInput" style="cursor: pointer;">+ Import .html text</label>
+            <input type="file" id="csImportHtmlInput" accept=".html,.htm,text/html" hidden>
+          </div>
+
+          <div class="editor-inline-popover" id="csInlineImagePanel" style="display: none;">
+            <div class="editor-popover-title" id="csInlineImagePanelTitle">Insert Image at Cursor</div>
+            <div class="editor-cover-row">
+              <input type="text" id="csInlineImgUrlInput" class="form-input" placeholder="Image URL (https://...) or assets/images/...">
+              <label class="studio-btn studio-btn-secondary" for="csInlineImgFileInput" style="cursor: pointer;">
+                Choose File
+              </label>
+              <input type="file" id="csInlineImgFileInput" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+            </div>
+            <input type="text" id="csInlineImgCaptionInput" class="form-input" placeholder="Caption / Alt text" maxlength="180">
+            <div class="editor-popover-actions">
+              <button type="button" class="studio-btn studio-btn-secondary" id="csCancelInlineImgBtn">Cancel</button>
+              <button type="button" class="studio-btn studio-btn-primary" id="csConfirmInlineImgBtn">Insert Image</button>
+            </div>
+          </div>
+
+          <div class="editor-inline-popover" id="csPlaceholderPanel" style="display: none;">
+            <div class="editor-popover-title">Insert Reference Image Placeholder</div>
+            <input type="text" id="csPlaceholderTitleInput" class="form-input" placeholder="Placeholder Title" maxlength="140">
+            <input type="text" id="csPlaceholderDescInput" class="form-input" placeholder="Reference note (optional)" maxlength="240">
+            <div class="editor-popover-actions">
+              <button type="button" class="studio-btn studio-btn-secondary" id="csCancelPlaceholderBtn">Cancel</button>
+              <button type="button" class="studio-btn studio-btn-primary" id="csConfirmPlaceholderBtn">Insert Placeholder</button>
+            </div>
+          </div>
+
+          <textarea id="csContentInput" class="form-textarea" style="min-height: 240px;" placeholder="Use ## headings (they automatically build the sticky Contents sidebar), - bullet lines, and paragraphs..." maxlength="2000000" required></textarea>
+          <div class="editor-media-manager" id="csInlineImagesManager" style="display: none;"></div>
+        </div>
+
+        <!-- Optional PDF Attachment -->
+        <div class="form-group">
+          <label class="form-label" for="csPdfFileInput">Optional Attached PDF (up to 10 MB)</label>
+          <div class="doc-modal-pdf-picker">
+            <label class="studio-btn studio-btn-secondary" for="csPdfFileInput" style="cursor: pointer;">
+              Choose PDF File
+            </label>
+            <input type="file" id="csPdfFileInput" accept="application/pdf,.pdf" hidden>
+            <span id="csPdfFileLabel" class="doc-modal-pdf-label">No new PDF selected (you can also attach or replace it later on the document page).</span>
+            <button type="button" class="studio-btn studio-btn-danger" id="csPdfClearBtn" style="display: none;">Clear</button>
+          </div>
+        </div>
+
+        <div class="studio-form-feedback" id="writeCaseStudyFeedback" role="status" aria-live="polite"></div>
+
+        <div style="display: flex; gap: 0.75rem; justify-content: flex-end; margin-top: 0.5rem;">
+          <button type="button" class="studio-btn studio-btn-secondary" data-modal-close>Cancel</button>
+          <button type="submit" class="studio-btn studio-btn-primary" id="saveCaseStudyBtn">Publish Case Study</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== AUTHOR STUDIO UNLOCK / SETUP MODAL ==================== -->
+  <div class="modal-overlay" id="authorAuthModal" aria-hidden="true">
+    <div class="modal-content" style="max-width: 480px;">
+      <button type="button" class="modal-close" data-modal-close aria-label="Close">&times;</button>
+      <h2 id="authorAuthTitle" style="font-size: 1.5rem; color: var(--text-primary); margin-bottom: 0.5rem;">Unlock Author Studio</h2>
+      <p id="authorAuthDesc" style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.55; margin-bottom: 1.4rem;">
+        Owner access: enter your author passcode to add, edit, or delete case studies and update images or PDFs.
+      </p>
+
+      <form class="contact-form" id="authorAuthForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="authorPasscodeInput" id="authorPasscodeLabel">Author Passcode *</label>
+          <input type="password" id="authorPasscodeInput" class="form-input" placeholder="Enter passcode (min 6 characters)" autocomplete="current-password" minlength="6" maxlength="128" required>
+        </div>
+
+        <div class="studio-form-feedback" id="authorAuthFeedback" role="status" aria-live="polite"></div>
+
+        <div style="display: flex; gap: 0.75rem; justify-content: flex-end;">
+          <button type="button" class="studio-btn studio-btn-secondary" data-modal-close>Cancel</button>
+          <button type="submit" class="studio-btn studio-btn-primary" id="authorAuthSubmitBtn">Unlock Studio</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== GITHUB PAGES AUTO-DEPLOY MODAL ==================== -->
+  <div class="modal-overlay" id="githubDeployModal" aria-hidden="true">
+    <div class="modal-content modal-content-wide" style="max-width: 640px;">
+      <button type="button" class="modal-close" data-modal-close aria-label="Close GitHub Auto-Deploy">&times;</button>
+      <h2 style="font-size: 1.55rem; color: var(--text-primary); margin-bottom: 0.4rem;">GitHub Pages Auto-Deploy</h2>
+      <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.55; margin-bottom: 1.2rem;">
+        Connect your GitHub repository so adding, editing, or deleting a case study commits <code>public/data/case-studies.json</code> (and any attached PDF under <code>public/assets/documents/</code>) to GitHub Pages automatically.
+      </p>
+
+      <div class="github-setup-steps">
+        <div class="github-step-item"><strong>1. Enable Pages:</strong> Open <strong>Settings &rarr; Pages &rarr; Source: GitHub Actions</strong> in your repository.</div>
+        <div class="github-step-item"><strong>2. Create Token:</strong> Create a GitHub Fine-Grained Token with <strong>Contents: Read and write</strong> access on your repository.</div>
+        <div class="github-step-item"><strong>3. Session Memory Only:</strong> Your token stays strictly in active page memory and clears when you lock Author Studio or leave the page.</div>
       </div>
+
+      <form class="contact-form" id="githubDeployForm" novalidate>
+        <div class="grid grid-2" style="gap: 1rem;">
+          <div class="form-group">
+            <label class="form-label" for="ghRepoInput">GitHub Repository (owner/repo) *</label>
+            <input type="text" id="ghRepoInput" class="form-input" placeholder="EPRADDH/PradeepDhote-PM" maxlength="140" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ghBranchInput">Target Branch *</label>
+            <input type="text" id="ghBranchInput" class="form-input" value="main" placeholder="main" maxlength="80" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="ghFilePathInput">Case Studies JSON Path in Repo *</label>
+          <input type="text" id="ghFilePathInput" class="form-input" value="public/data/case-studies.json" placeholder="public/data/case-studies.json" maxlength="180" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="ghTokenInput">GitHub Personal Access Token *</label>
+          <input type="password" id="ghTokenInput" class="form-input" placeholder="github_pat_... or ghp_... (page memory only)" autocomplete="off" maxlength="250">
+        </div>
+
+        <label class="github-checkbox-row">
+          <input type="checkbox" id="ghAutoSyncCheckbox" checked>
+          <span>Auto-commit &amp; redeploy GitHub Pages immediately when I publish, edit, or delete a document</span>
+        </label>
+
+        <div class="studio-form-feedback" id="githubDeployFeedback" role="status" aria-live="polite"></div>
+
+        <div class="reader-modal-footer" style="margin-top: 0.5rem;">
+          <button type="button" class="studio-btn studio-btn-danger" id="ghDisconnectBtn" style="display: none;">Disconnect</button>
+          <div style="display: flex; gap: 0.65rem; flex-wrap: wrap; margin-left: auto;">
+            <button type="button" class="studio-btn studio-btn-secondary" id="ghPushNowBtn">Push &amp; Deploy Now</button>
+            <button type="submit" class="studio-btn studio-btn-primary" id="ghSaveConnectBtn">Connect GitHub</button>
+          </div>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -274,7 +475,7 @@
       <div class="footer-newsletter">
         <div>
           <h3 class="footer-newsletter-title">Executive Insights</h3>
-          <p class="footer-newsletter-desc">Subscribe for direct notifications when new whitepapers on Telecom AI, Private 5G, and O-RAN architectures are released.</p>
+          <p class="footer-newsletter-desc">Subscribe for direct notifications when new case studies, whitepapers, and architecture briefs are released.</p>
         </div>
         <form class="footer-newsletter-form" data-newsletter-form novalidate>
           <label for="newsletterEmail" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">Corporate email address</label>
@@ -306,7 +507,7 @@
           <h4>Portfolios</h4>
           <div class="footer-links">
             <a href="telecom-portfolio.html">Telecom Solutions</a>
-            <a href="ai-portfolio.html">AI & GenAI</a>
+            <a href="ai-portfolio.html">AI &amp; GenAI</a>
             <a href="project-management.html">Project Mgmt</a>
             <a href="certificates.html">Certificates</a>
           </div>

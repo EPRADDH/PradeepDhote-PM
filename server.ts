@@ -21,9 +21,40 @@ interface ArticleRecord {
   tags: string[];
   coverImage?: string;
   coverCaption?: string;
+  pdfPath?: string;
+  pdfName?: string;
+  pdfSizeBytes?: number;
+  pdfUpdatedAt?: string;
   readTime: string;
   author: string;
   publishedAt: string;
+  addedAt?: string;
+  updatedAt?: string;
+}
+
+interface CaseStudyRecord {
+  id: string;
+  title: string;
+  category: string;
+  badge: string;
+  summary: string;
+  role: string;
+  domain: string;
+  team: string;
+  governance: string;
+  content: string;
+  tags: string[];
+  coverImage?: string;
+  coverCaption?: string;
+  pdfPath?: string;
+  pdfName?: string;
+  pdfSizeBytes?: number;
+  pdfUpdatedAt?: string;
+  readTime: string;
+  author: string;
+  publishedAt: string;
+  addedAt?: string;
+  updatedAt?: string;
 }
 
 interface PodcastRecord {
@@ -57,15 +88,20 @@ const PUBLIC_DATA_DIR = path.resolve(process.cwd(), 'public', 'data');
 const SUBSCRIBERS_FILE = path.join(DATA_DIR, 'newsletter-subscribers.json');
 const ARTICLES_FILE = path.join(DATA_DIR, 'articles.json');
 const PUBLIC_ARTICLES_FILE = path.join(PUBLIC_DATA_DIR, 'articles.json');
+const CASE_STUDIES_FILE = path.join(DATA_DIR, 'case-studies.json');
+const PUBLIC_CASE_STUDIES_FILE = path.join(PUBLIC_DATA_DIR, 'case-studies.json');
+const PUBLIC_DOCS_DIR = path.resolve(process.cwd(), 'public', 'assets', 'documents');
 const PODCASTS_FILE = path.join(DATA_DIR, 'podcasts.json');
 const PUBLIC_PODCASTS_FILE = path.join(PUBLIC_DATA_DIR, 'podcasts.json');
 const AUTHOR_AUTH_FILE = path.join(DATA_DIR, 'author-auth.json');
 const RESUME_META_FILE = path.join(DATA_DIR, 'resume-meta.json');
 const MAX_RESUME_BYTES = 8 * 1024 * 1024;
+const MAX_DOC_PDF_BYTES = 10 * 1024 * 1024;
 const MAX_IMAGE_STR_LEN = 1_500_000;
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const SAFE_ID_REGEX = /^[a-zA-Z0-9_-]{4,64}$/;
+const SAFE_PDF_FILENAME_REGEX = /^[a-zA-Z0-9_-]{4,80}\.pdf$/;
 const YOUTUBE_VIDEO_ID_REGEX = /^[A-Za-z0-9_-]{11}$/;
 const SAFE_DATA_IMAGE_REGEX = /^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/i;
 const ALLOWED_YOUTUBE_HOSTS = new Set([
@@ -86,6 +122,7 @@ const loginAttempts = new Map<string, { count: number; resetAt: number }>();
 
 let subscriberWriteQueue: Promise<void> = Promise.resolve();
 let articleWriteQueue: Promise<void> = Promise.resolve();
+let caseStudyWriteQueue: Promise<void> = Promise.resolve();
 let podcastWriteQueue: Promise<void> = Promise.resolve();
 let authSetupQueue: Promise<void> = Promise.resolve();
 let resumeWriteQueue: Promise<void> = Promise.resolve();
@@ -96,11 +133,11 @@ const SEED_ARTICLES: ArticleRecord[] = [
     title: 'From Heuristic Rules to Agentic AI in Autonomous Telecom NOCs',
     category: 'Agentic AI',
     summary:
-      'Why static correlation rules break down across disaggregated 5G cores and how multi-agent LLM orchestrators reduce Mean Time To Repair by over 65%.',
+      'Why static correlation rules struggle across disaggregated 5G cores and how multi-agent LLM workflows support grounded Root Cause Analysis under human-in-the-loop oversight.',
     coverImage: 'assets/images/telecom_5g_hero_1786021255925.jpg',
-    coverCaption: 'Multi-agent NOC orchestration bridging 5G telemetry streams and closed-loop RCA automation.',
+    coverCaption: 'Multi-agent NOC orchestration bridging 5G telemetry streams and assisted RCA workflows.',
     content:
-      'Legacy Network Operations Centers rely heavily on brittle, static threshold rules and manual runbooks. As operators transition to cloud-native 5G Standalone cores and multi-vendor Open RAN topologies, alarm volume grows exponentially while root causes span radio, transport, and Kubernetes infrastructure simultaneously.\n\n## Multi-Agent Telemetry & Reasoning Pipeline\n\nAn Agentic AI architecture pairs streaming telemetry ingestion (Kafka and Prometheus) with specialized reasoning agents: a Topology Correlation Agent, a 3GPP Specification Retrieval Agent backed by RAG, and a Policy-Checked Remediation Agent.\n\n[IMAGE_PLACEHOLDER: Multi-Agent Telecom NOC Reference Architecture | Replace with final sequence diagram illustrating Kafka telemetry ingestion -> RAG 3GPP Agent -> Closed-Loop NETCONF Remediation]\n\n## Closed-Loop Guardrails & Production Impact\n\nInstead of flooding Tier-2 engineers with thousands of raw syslog events, the orchestrator synthesizes a grounded Root Cause Analysis brief with exact 3GPP clause citations and executes pre-approved closed-loop actions via NETCONF/YANG under strict human-in-the-loop guardrails.',
+      'Legacy Network Operations Centers rely heavily on brittle, static threshold rules and manual runbooks. As operators transition to cloud-native 5G Standalone cores and multi-vendor Open RAN topologies, alarm volume grows significantly while root causes span radio, transport, and Kubernetes infrastructure simultaneously.\n\n## Multi-Agent Telemetry & Reasoning Pipeline\n\nAn Agentic AI architecture pairs streaming telemetry ingestion (Kafka and Prometheus) with specialized reasoning agents: a Topology Correlation Agent, a 3GPP Specification Retrieval Agent backed by RAG, and a Policy-Checked Remediation Agent.\n\n[IMAGE_PLACEHOLDER: Multi-Agent Telecom NOC Reference Architecture | Replace with final sequence diagram illustrating Kafka telemetry ingestion -> RAG 3GPP Agent -> Policy-Checked Remediation]\n\n## Guardrails & Operational Governance\n\nInstead of flooding Tier-2 engineers with thousands of raw syslog events, the orchestrator synthesizes a grounded Root Cause Analysis brief referencing relevant 3GPP clauses and surfaces candidate actions via NETCONF/YANG under strict human-in-the-loop approval guardrails.',
     tags: ['Agentic AI', 'NOC Automation', 'RAG', '3GPP'],
     readTime: '6 min read',
     author: 'Pradeep Dhote',
@@ -111,11 +148,11 @@ const SEED_ARTICLES: ArticleRecord[] = [
     title: 'Architecting Enterprise Private 5G Standalone with URLLC Network Slicing',
     category: 'Private 5G',
     summary:
-      'A practical execution framework for CBRS spectrum planning, deterministic sub-5ms slicing, and Zero-Trust SIM security across automated manufacturing sites.',
+      'A practical execution framework for CBRS spectrum planning, deterministic low-latency slicing, and Zero-Trust SIM security across automated industrial sites.',
     coverImage: 'assets/images/telecom_5g_hero_1786021255925.jpg',
     coverCaption: 'Industrial Private 5G SA deployment topology with local edge UPF breakout.',
     content:
-      'Industrial automation demands deterministic wireless connectivity that Wi-Fi often struggles to sustain under high RF interference and rapid mobility. Private 5G Standalone (SA) solves this through dedicated gNodeB scheduling, local User Plane Function (UPF) breakout, and end-to-end network slicing.\n\n[IMAGE: assets/images/telecom_5g_hero_1786021255925.jpg | Reference Topology: Enterprise Private 5G Standalone Edge UPF & RAN Slicing]\n\n## Three Core Architecture Pillars\n\nKey architectural pillars include: 1) RF propagation modeling for indoor metal-dense environments using CBRS Band 48; 2) Deploying edge UPF nodes on-premises to keep latency under 5 milliseconds for AGVs and robotic arms; and 3) Enforcing Zero-Trust device identity using eSIM / physical UICC authentication tied directly to enterprise IAM.\n\n[IMAGE_PLACEHOLDER: Sub-5ms URLLC Slice Latency Benchmark Chart | Reference placeholder for plant floor RF coverage & packet delay budget comparison]\n\nWhen governed under a hybrid PMP and SAFe delivery cadence, multi-site enterprise rollouts achieve predictable capex predictability and seamless IT/OT convergence.',
+      'Industrial automation demands deterministic wireless connectivity that Wi-Fi often struggles to sustain under high RF interference and rapid mobility. Private 5G Standalone (SA) addresses this through dedicated gNodeB scheduling, local User Plane Function (UPF) breakout, and end-to-end network slicing.\n\n[IMAGE: assets/images/telecom_5g_hero_1786021255925.jpg | Reference Topology: Enterprise Private 5G Standalone Edge UPF & RAN Slicing]\n\n## Three Core Architecture Pillars\n\nKey architectural pillars include: 1) RF propagation modeling for indoor metal-dense environments using CBRS Band 48; 2) Deploying edge UPF nodes on-premises to keep latency low for AGVs and robotic arms; and 3) Enforcing Zero-Trust device identity using eSIM / physical UICC authentication tied directly to enterprise IAM.\n\n[IMAGE_PLACEHOLDER: URLLC Slice Latency & Coverage Comparison | Reference placeholder for plant floor RF coverage & packet delay budget comparison]\n\nWhen governed under structured PMP-aligned and Agile delivery practices, multi-site enterprise rollouts gain clearer milestone visibility, stronger dependency tracking, and smoother IT/OT alignment.',
     tags: ['Private 5G', 'URLLC', 'CBRS', 'Edge UPF'],
     readTime: '5 min read',
     author: 'Pradeep Dhote',
@@ -128,7 +165,7 @@ const SEED_ARTICLES: ArticleRecord[] = [
     summary:
       'Designing E2-interface connected xApps that forecast regional traffic dips and safely orchestrate carrier sleep states without degrading KPI SLAs.',
     content:
-      'Radio Access Networks account for over 70% of a mobile operator energy footprint. Within the O-RAN Alliance architecture, the Near-Real-Time RAN Intelligent Controller (Near-RT RIC) opens a standardized E2 control loop operating between 10ms and 1s.\n\n[IMAGE_PLACEHOLDER: O-RAN Near-RT RIC E2 Control Loop Diagram | Reference placeholder illustrating Non-RT RIC rApp policy -> Near-RT RIC Energy Saving xApp -> O-DU / O-RU sleep control]\n\n## Forecasting Load & Policy Guardrails\n\nBy training lightweight time-series forecasting models on PRB utilization and handover telemetry, a custom Energy Saving xApp can identify low-traffic corridors during off-peak hours and selectively place MIMO layers or secondary carriers into micro-sleep states.\n\nCrucially, policy guardrails ensure immediate wake-up triggers whenever active UE throughput or RACH load crosses safety thresholds, achieving 18% to 24% RAN power savings with zero measurable drop in call setup success rate.',
+      'Radio Access Networks represent a major share of a mobile operator\'s energy footprint. Within the O-RAN Alliance architecture, the Near-Real-Time RAN Intelligent Controller (Near-RT RIC) opens a standardized E2 control loop operating between 10ms and 1s.\n\n[IMAGE_PLACEHOLDER: O-RAN Near-RT RIC E2 Control Loop Diagram | Reference placeholder illustrating Non-RT RIC rApp policy -> Near-RT RIC Energy Saving xApp -> O-DU / O-RU sleep control]\n\n## Forecasting Load & Policy Guardrails\n\nBy training lightweight time-series forecasting models on PRB utilization and handover telemetry, a custom Energy Saving xApp can identify low-traffic corridors during off-peak hours and selectively place MIMO layers or secondary carriers into micro-sleep states.\n\nCrucially, policy guardrails ensure immediate wake-up triggers whenever active UE throughput or RACH load crosses safety thresholds, supporting targeted RAN power reduction while preserving call setup reliability.',
     tags: ['O-RAN', 'Near-RT RIC', 'xApps', 'Green 5G'],
     readTime: '5 min read',
     author: 'Pradeep Dhote',
@@ -260,7 +297,7 @@ function sanitizeArticleImageUrl(rawValue: unknown): string | undefined {
   if (SAFE_DATA_IMAGE_REGEX.test(trimmed)) {
     return trimmed;
   }
-  if (/^(assets\/images\/|\/assets\/images\/)[a-zA-Z0-9._/-]+$/.test(trimmed)) {
+  if (/^(assets\/(images|aistudio)\/|\/assets\/(images|aistudio)\/)[a-zA-Z0-9._/-]+$/.test(trimmed) && !trimmed.includes('..')) {
     return trimmed.replace(/^\//, '');
   }
   try {
@@ -328,6 +365,10 @@ async function syncPublicPodcasts(list: PodcastRecord[]): Promise<void> {
 }
 
 async function getArticles(): Promise<ArticleRecord[]> {
+  const fromPublic = await readJsonArrayFile<ArticleRecord>(PUBLIC_ARTICLES_FILE);
+  if (fromPublic !== null) {
+    return sortNewestEntryFirst(fromPublic);
+  }
   const existing = await readJsonArrayFile<ArticleRecord>(ARTICLES_FILE);
   if (existing === null) {
     const task = articleWriteQueue.then(async () => {
@@ -339,15 +380,39 @@ async function getArticles(): Promise<ArticleRecord[]> {
     });
     articleWriteQueue = task.catch(() => undefined);
     await task;
-    return [...SEED_ARTICLES].sort(
-      (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
-    );
+    return sortNewestEntryFirst(SEED_ARTICLES);
   }
-  return [...existing].sort(
-    (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
-  );
+  return sortNewestEntryFirst(existing);
+}
+function getEntryOrderTimestamp(item: {
+  addedAt?: string;
+  createdAt?: string;
+  publishedAt?: string;
+}): number {
+  const added = item.addedAt ? Date.parse(item.addedAt) : Number.NaN;
+  if (!Number.isNaN(added)) return added;
+  const created = item.createdAt ? Date.parse(item.createdAt) : Number.NaN;
+  if (!Number.isNaN(created)) return created;
+  const published = item.publishedAt ? Date.parse(item.publishedAt) : Number.NaN;
+  return Number.isNaN(published) ? 0 : published;
 }
 
+function sortNewestEntryFirst<
+  T extends { addedAt?: string; createdAt?: string; publishedAt?: string },
+>(items: T[]): T[] {
+  return items
+    .map((item, index) => ({ item, index }))
+    .sort((a, b) => {
+      const diff = getEntryOrderTimestamp(b.item) - getEntryOrderTimestamp(a.item);
+      if (diff !== 0) return diff;
+      const pubA = a.item.publishedAt ? Date.parse(a.item.publishedAt) : 0;
+      const pubB = b.item.publishedAt ? Date.parse(b.item.publishedAt) : 0;
+      const pubDiff = (Number.isNaN(pubB) ? 0 : pubB) - (Number.isNaN(pubA) ? 0 : pubA);
+      if (pubDiff !== 0) return pubDiff;
+      return a.index - b.index;
+    })
+    .map((entry) => entry.item);
+}
 async function createArticle(input: {
   title: string;
   category: string;
@@ -376,10 +441,11 @@ async function createArticle(input: {
     readTime: `${minutes} min read`,
     author: 'Pradeep Dhote',
     publishedAt: new Date().toISOString(),
+    addedAt: new Date().toISOString(),
   };
 
   const task = articleWriteQueue.then(async () => {
-    const current = await getArticles();
+    const current = await readArticlesUnlocked();
     const updated = [newArticle, ...current];
     await writeJsonAtomic(ARTICLES_FILE, updated);
     await syncPublicArticles(updated);
@@ -390,12 +456,179 @@ async function createArticle(input: {
   return newArticle;
 }
 
+async function syncPublicCaseStudies(list: CaseStudyRecord[]): Promise<void> {
+  await writeJsonAtomic(PUBLIC_CASE_STUDIES_FILE, list).catch(() => undefined);
+}
+
+function estimateReadTime(content: string): string {
+  const wordCount = content
+    .replace(/\[IMAGE(?:_PLACEHOLDER)?:[^\]]+\]/g, '')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+  const minutes = Math.max(1, Math.ceil(wordCount / 200));
+  return `${minutes} min read`;
+}
+
+function resolveSafeDocPdfPath(filename: string): string | null {
+  if (!SAFE_PDF_FILENAME_REGEX.test(filename)) return null;
+  const resolved = path.resolve(PUBLIC_DOCS_DIR, filename);
+  if (!resolved.startsWith(`${PUBLIC_DOCS_DIR}${path.sep}`)) return null;
+  return resolved;
+}
+
+function sanitizePdfDisplayName(rawHeader: unknown, fallbackStem: string): string {
+  let decoded = '';
+  if (typeof rawHeader === 'string' && rawHeader.trim().length > 0) {
+    try {
+      decoded = decodeURIComponent(rawHeader.trim());
+    } catch {
+      decoded = rawHeader.trim();
+    }
+  }
+  const base = path.basename(decoded).replace(/[^a-zA-Z0-9._ -]/g, '_').trim();
+  const stem = base.replace(/\.pdf$/i, '').replace(/^[._-]+|[._-]+$/g, '').slice(0, 90);
+  const safeFallback = fallbackStem.replace(/[^a-zA-Z0-9._-]/g, '-').slice(0, 60) || 'document';
+  return `${stem || safeFallback}.pdf`;
+}
+
+function isValidPdfBuffer(buf: unknown): buf is Buffer {
+  return (
+    Buffer.isBuffer(buf) &&
+    buf.length >= 5 &&
+    buf.length <= MAX_DOC_PDF_BYTES &&
+    buf.subarray(0, 5).equals(Buffer.from('%PDF-'))
+  );
+}
+
+async function saveDocumentPdfFile(
+  prefix: 'cs' | 'art',
+  id: string,
+  fileBuffer: Buffer,
+  rawName: string
+): Promise<{ pdfPath: string; pdfName: string; pdfSizeBytes: number; pdfUpdatedAt: string }> {
+  const storedName = `${prefix}-${id}.pdf`;
+  const targetPath = resolveSafeDocPdfPath(storedName);
+  if (!targetPath) {
+    throw new Error('Invalid target PDF path.');
+  }
+  await fs.mkdir(PUBLIC_DOCS_DIR, { recursive: true });
+  const tmpPath = `${targetPath}.${crypto.randomBytes(6).toString('hex')}.tmp`;
+  await fs.writeFile(tmpPath, fileBuffer);
+  await fs.rename(tmpPath, targetPath);
+  return {
+    pdfPath: `assets/documents/${storedName}`,
+    pdfName: sanitizePdfDisplayName(rawName, `${prefix}-${id}`),
+    pdfSizeBytes: fileBuffer.length,
+    pdfUpdatedAt: new Date().toISOString(),
+  };
+}
+
+async function readArticlesUnlocked(): Promise<ArticleRecord[]> {
+  const fromPublic = await readJsonArrayFile<ArticleRecord>(PUBLIC_ARTICLES_FILE);
+  if (fromPublic !== null) {
+    return sortNewestEntryFirst(fromPublic);
+  }
+  const existing = await readJsonArrayFile<ArticleRecord>(ARTICLES_FILE);
+  if (existing === null) {
+    await writeJsonAtomic(ARTICLES_FILE, SEED_ARTICLES);
+    await syncPublicArticles(SEED_ARTICLES);
+    return sortNewestEntryFirst(SEED_ARTICLES);
+  }
+  return sortNewestEntryFirst(existing);
+}
+
+async function readCaseStudiesUnlocked(): Promise<CaseStudyRecord[]> {
+  const fromPublic = await readJsonArrayFile<CaseStudyRecord>(PUBLIC_CASE_STUDIES_FILE);
+  if (fromPublic !== null) {
+    return sortNewestEntryFirst(fromPublic);
+  }
+  const existing = await readJsonArrayFile<CaseStudyRecord>(CASE_STUDIES_FILE);
+  if (existing === null) {
+    const seeded: CaseStudyRecord[] = [];
+    await writeJsonAtomic(CASE_STUDIES_FILE, seeded);
+    await syncPublicCaseStudies(seeded);
+    return sortNewestEntryFirst(seeded);
+  }
+  return sortNewestEntryFirst(existing);
+}
+
+async function deleteDocumentPdfFile(pdfPath?: string): Promise<void> {
+  if (!pdfPath || typeof pdfPath !== 'string') return;
+  const prefix = 'assets/documents/';
+  if (!pdfPath.startsWith(prefix)) return;
+  const filename = pdfPath.slice(prefix.length);
+  const targetPath = resolveSafeDocPdfPath(filename);
+  if (!targetPath) return;
+  await fs.unlink(targetPath).catch(() => undefined);
+}
+
+async function updateArticleById(
+  id: string,
+  input: {
+    title: string;
+    category: string;
+    summary: string;
+    content: string;
+    tags: string[];
+    coverImage?: string;
+    coverCaption?: string;
+  }
+): Promise<ArticleRecord | null> {
+  let updatedRecord: ArticleRecord | null = null;
+  const wordCount = input.content
+    .replace(/\[IMAGE(?:_PLACEHOLDER)?:[^\]]+\]/g, '')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+  const readTime = `${Math.max(1, Math.ceil(wordCount / 200))} min read`;
+
+  const task = articleWriteQueue.then(async () => {
+    const current = await readArticlesUnlocked();
+    const idx = current.findIndex((item) => item.id === id);
+    if (idx === -1) return;
+    const existing = current[idx];
+    const next: ArticleRecord = {
+      ...existing,
+      title: input.title,
+      category: input.category,
+      summary: input.summary,
+      content: input.content,
+      tags: input.tags,
+      readTime,
+      updatedAt: new Date().toISOString(),
+    };
+    if (input.coverImage) {
+      next.coverImage = input.coverImage;
+    } else {
+      delete next.coverImage;
+    }
+    if (input.coverCaption) {
+      next.coverCaption = input.coverCaption;
+    } else {
+      delete next.coverCaption;
+    }
+    const nextList = [...current];
+    nextList[idx] = next;
+    await writeJsonAtomic(ARTICLES_FILE, nextList);
+    await syncPublicArticles(nextList);
+    updatedRecord = next;
+  });
+
+  articleWriteQueue = task.catch(() => undefined);
+  await task;
+  return updatedRecord;
+}
+
 async function deleteArticleById(id: string): Promise<boolean> {
   let deleted = false;
+  let removedPdfPath: string | undefined;
   const task = articleWriteQueue.then(async () => {
-    const current = await getArticles();
+    const current = await readArticlesUnlocked();
+    const target = current.find((item) => item.id === id);
     const filtered = current.filter((item) => item.id !== id);
     if (filtered.length !== current.length) {
+      removedPdfPath = target?.pdfPath;
       await writeJsonAtomic(ARTICLES_FILE, filtered);
       await syncPublicArticles(filtered);
       deleted = true;
@@ -404,7 +637,241 @@ async function deleteArticleById(id: string): Promise<boolean> {
 
   articleWriteQueue = task.catch(() => undefined);
   await task;
+  if (removedPdfPath) {
+    await deleteDocumentPdfFile(removedPdfPath);
+  }
   return deleted;
+}
+
+async function updateArticlePdfMeta(
+  id: string,
+  meta: { pdfPath: string; pdfName: string; pdfSizeBytes: number; pdfUpdatedAt: string } | null
+): Promise<ArticleRecord | null> {
+  let updatedRecord: ArticleRecord | null = null;
+  let oldPdfPath: string | undefined;
+  const task = articleWriteQueue.then(async () => {
+    const current = await readArticlesUnlocked();
+    const idx = current.findIndex((item) => item.id === id);
+    if (idx === -1) return;
+    const existing = current[idx];
+    oldPdfPath = existing.pdfPath;
+    const next: ArticleRecord = { ...existing };
+    if (meta) {
+      next.pdfPath = meta.pdfPath;
+      next.pdfName = meta.pdfName;
+      next.pdfSizeBytes = meta.pdfSizeBytes;
+      next.pdfUpdatedAt = meta.pdfUpdatedAt;
+    } else {
+      delete next.pdfPath;
+      delete next.pdfName;
+      delete next.pdfSizeBytes;
+      delete next.pdfUpdatedAt;
+    }
+    const nextList = [...current];
+    nextList[idx] = next;
+    await writeJsonAtomic(ARTICLES_FILE, nextList);
+    await syncPublicArticles(nextList);
+    updatedRecord = next;
+  });
+
+  articleWriteQueue = task.catch(() => undefined);
+  await task;
+  if (updatedRecord && oldPdfPath && (!meta || oldPdfPath !== meta.pdfPath)) {
+    await deleteDocumentPdfFile(oldPdfPath);
+  }
+  return updatedRecord;
+}
+
+async function getCaseStudies(): Promise<CaseStudyRecord[]> {
+  const fromPublic = await readJsonArrayFile<CaseStudyRecord>(PUBLIC_CASE_STUDIES_FILE);
+  if (fromPublic !== null) {
+    return sortNewestEntryFirst(fromPublic);
+  }
+  const existing = await readJsonArrayFile<CaseStudyRecord>(CASE_STUDIES_FILE);
+  if (existing === null) {
+    let seeded: CaseStudyRecord[] = [];
+    const task = caseStudyWriteQueue.then(async () => {
+      const checkAgain = await readJsonArrayFile<CaseStudyRecord>(CASE_STUDIES_FILE);
+      if (checkAgain !== null) {
+        seeded = checkAgain;
+        return;
+      }
+      await writeJsonAtomic(CASE_STUDIES_FILE, seeded);
+      await syncPublicCaseStudies(seeded);
+    });
+    caseStudyWriteQueue = task.catch(() => undefined);
+    await task;
+    return sortNewestEntryFirst(seeded);
+  }
+  return sortNewestEntryFirst(existing);
+}
+
+async function createCaseStudy(input: {
+  title: string;
+  category: string;
+  badge: string;
+  summary: string;
+  role: string;
+  domain: string;
+  team: string;
+  governance: string;
+  content: string;
+  tags: string[];
+  coverImage?: string;
+  coverCaption?: string;
+}): Promise<CaseStudyRecord> {
+  const newItem: CaseStudyRecord = {
+    id: `cs_${crypto.randomUUID()}`,
+    title: input.title,
+    category: input.category,
+    badge: input.badge,
+    summary: input.summary,
+    role: input.role,
+    domain: input.domain,
+    team: input.team,
+    governance: input.governance,
+    content: input.content,
+    tags: input.tags,
+    ...(input.coverImage ? { coverImage: input.coverImage } : {}),
+    ...(input.coverCaption ? { coverCaption: input.coverCaption } : {}),
+    readTime: estimateReadTime(input.content),
+    author: 'Pradeep Dhote',
+    publishedAt: new Date().toISOString(),
+    addedAt: new Date().toISOString(),
+  };
+
+  const task = caseStudyWriteQueue.then(async () => {
+    const current = await readCaseStudiesUnlocked();
+    const updated = [newItem, ...current];
+    await writeJsonAtomic(CASE_STUDIES_FILE, updated);
+    await syncPublicCaseStudies(updated);
+  });
+
+  caseStudyWriteQueue = task.catch(() => undefined);
+  await task;
+  return newItem;
+}
+
+async function updateCaseStudyById(
+  id: string,
+  input: {
+    title: string;
+    category: string;
+    badge: string;
+    summary: string;
+    role: string;
+    domain: string;
+    team: string;
+    governance: string;
+    content: string;
+    tags: string[];
+    coverImage?: string;
+    coverCaption?: string;
+  }
+): Promise<CaseStudyRecord | null> {
+  let updatedRecord: CaseStudyRecord | null = null;
+  const task = caseStudyWriteQueue.then(async () => {
+    const current = await readCaseStudiesUnlocked();
+    const idx = current.findIndex((item) => item.id === id);
+    if (idx === -1) return;
+    const existing = current[idx];
+    const next: CaseStudyRecord = {
+      ...existing,
+      title: input.title,
+      category: input.category,
+      badge: input.badge,
+      summary: input.summary,
+      role: input.role,
+      domain: input.domain,
+      team: input.team,
+      governance: input.governance,
+      content: input.content,
+      tags: input.tags,
+      readTime: estimateReadTime(input.content),
+      updatedAt: new Date().toISOString(),
+    };
+    if (input.coverImage) {
+      next.coverImage = input.coverImage;
+    } else {
+      delete next.coverImage;
+    }
+    if (input.coverCaption) {
+      next.coverCaption = input.coverCaption;
+    } else {
+      delete next.coverCaption;
+    }
+    const nextList = [...current];
+    nextList[idx] = next;
+    await writeJsonAtomic(CASE_STUDIES_FILE, nextList);
+    await syncPublicCaseStudies(nextList);
+    updatedRecord = next;
+  });
+
+  caseStudyWriteQueue = task.catch(() => undefined);
+  await task;
+  return updatedRecord;
+}
+
+async function deleteCaseStudyById(id: string): Promise<boolean> {
+  let deleted = false;
+  let removedPdfPath: string | undefined;
+  const task = caseStudyWriteQueue.then(async () => {
+    const current = await readCaseStudiesUnlocked();
+    const target = current.find((item) => item.id === id);
+    const filtered = current.filter((item) => item.id !== id);
+    if (filtered.length !== current.length) {
+      removedPdfPath = target?.pdfPath;
+      await writeJsonAtomic(CASE_STUDIES_FILE, filtered);
+      await syncPublicCaseStudies(filtered);
+      deleted = true;
+    }
+  });
+
+  caseStudyWriteQueue = task.catch(() => undefined);
+  await task;
+  if (removedPdfPath) {
+    await deleteDocumentPdfFile(removedPdfPath);
+  }
+  return deleted;
+}
+
+async function updateCaseStudyPdfMeta(
+  id: string,
+  meta: { pdfPath: string; pdfName: string; pdfSizeBytes: number; pdfUpdatedAt: string } | null
+): Promise<CaseStudyRecord | null> {
+  let updatedRecord: CaseStudyRecord | null = null;
+  let oldPdfPath: string | undefined;
+  const task = caseStudyWriteQueue.then(async () => {
+    const current = await readCaseStudiesUnlocked();
+    const idx = current.findIndex((item) => item.id === id);
+    if (idx === -1) return;
+    const existing = current[idx];
+    oldPdfPath = existing.pdfPath;
+    const next: CaseStudyRecord = { ...existing, updatedAt: new Date().toISOString() };
+    if (meta) {
+      next.pdfPath = meta.pdfPath;
+      next.pdfName = meta.pdfName;
+      next.pdfSizeBytes = meta.pdfSizeBytes;
+      next.pdfUpdatedAt = meta.pdfUpdatedAt;
+    } else {
+      delete next.pdfPath;
+      delete next.pdfName;
+      delete next.pdfSizeBytes;
+      delete next.pdfUpdatedAt;
+    }
+    const nextList = [...current];
+    nextList[idx] = next;
+    await writeJsonAtomic(CASE_STUDIES_FILE, nextList);
+    await syncPublicCaseStudies(nextList);
+    updatedRecord = next;
+  });
+
+  caseStudyWriteQueue = task.catch(() => undefined);
+  await task;
+  if (updatedRecord && oldPdfPath && (!meta || oldPdfPath !== meta.pdfPath)) {
+    await deleteDocumentPdfFile(oldPdfPath);
+  }
+  return updatedRecord;
 }
 
 function extractYouTubeVideoId(rawUrl: string): string | null {
@@ -633,10 +1100,15 @@ async function deleteUploadedResume(): Promise<boolean> {
 async function startServer(): Promise<void> {
   const app = express();
   const smallJsonParser = express.json({ limit: '64kb' });
-  const articleJsonParser = express.json({ limit: '3mb' });
+  const articleJsonParser = express.json({ limit: '6mb' });
 
   app.use((req: Request, res: Response, next: NextFunction) => {
-    if (req.path === '/api/articles' && req.method === 'POST') {
+    const isLargeJsonRoute =
+      (req.path === '/api/articles' && req.method === 'POST') ||
+      (/^\/api\/articles\/[a-zA-Z0-9_-]{4,64}$/.test(req.path) && req.method === 'PUT') ||
+      (req.path === '/api/case-studies' && req.method === 'POST') ||
+      (/^\/api\/case-studies\/[a-zA-Z0-9_-]{4,64}$/.test(req.path) && req.method === 'PUT');
+    if (isLargeJsonRoute) {
       articleJsonParser(req, res, next);
       return;
     }
@@ -851,74 +1323,107 @@ async function startServer(): Promise<void> {
     }
   });
 
-  app.post('/api/articles', requireAuthorAuth, async (req: Request, res: Response) => {
-    const body = req.body as
-      | {
-          title?: unknown;
-          category?: unknown;
-          summary?: unknown;
-          content?: unknown;
-          tags?: unknown;
-          coverImage?: unknown;
-          coverCaption?: unknown;
-        }
-      | undefined;
-
-    const title = typeof body?.title === 'string' ? body.title.trim() : '';
-    const category = typeof body?.category === 'string' ? body.category.trim() : '';
-    const summary = typeof body?.summary === 'string' ? body.summary.trim() : '';
-    const content = typeof body?.content === 'string' ? body.content.trim() : '';
-    const coverImage = sanitizeArticleImageUrl(body?.coverImage);
+  function validateArticlePayload(rawBody: unknown): {
+    error?: string;
+    value?: {
+      title: string;
+      category: string;
+      summary: string;
+      content: string;
+      tags: string[];
+      coverImage?: string;
+      coverCaption?: string;
+    };
+  } {
+    const body = (rawBody && typeof rawBody === 'object' ? rawBody : {}) as Record<string, unknown>;
+    const title = typeof body.title === 'string' ? body.title.trim() : '';
+    const category = typeof body.category === 'string' ? body.category.trim() : '';
+    const summary = typeof body.summary === 'string' ? body.summary.trim() : '';
+    const content = typeof body.content === 'string' ? body.content.trim() : '';
+    const rawCover = typeof body.coverImage === 'string' ? body.coverImage.trim() : '';
+    const coverImage = sanitizeArticleImageUrl(rawCover);
     const coverCaption =
-      typeof body?.coverCaption === 'string' ? body.coverCaption.trim().slice(0, 220) : '';
+      typeof body.coverCaption === 'string' ? body.coverCaption.trim().slice(0, 220) : '';
 
-    if (typeof body?.coverImage === 'string' && body.coverImage.trim().length > 0 && !coverImage) {
-      res.status(400).json({
-        error: 'Cover image must be a valid https:// URL, assets/images/ path, or PNG/JPG/WebP image under 1.5 MB.',
-      });
-      return;
+    if (rawCover.length > 0 && !coverImage) {
+      return {
+        error:
+          'Cover image must be a valid https:// URL, assets/images/ path, or PNG/JPG/WebP image under 1.5 MB.',
+      };
     }
-
     if (title.length < 3 || title.length > 160) {
-      res.status(400).json({ error: 'Title must be between 3 and 160 characters.' });
-      return;
+      return { error: 'Title must be between 3 and 160 characters.' };
     }
     if (category.length < 2 || category.length > 50) {
-      res.status(400).json({ error: 'Category must be between 2 and 50 characters.' });
-      return;
+      return { error: 'Category must be between 2 and 50 characters.' };
     }
-    if (summary.length < 10 || summary.length > 320) {
-      res.status(400).json({ error: 'Summary must be between 10 and 320 characters.' });
-      return;
+    if (summary.length < 10 || summary.length > 360) {
+      return { error: 'Summary must be between 10 and 360 characters.' };
     }
-    if (content.length < 20 || content.length > 500000) {
-      res.status(400).json({ error: 'Article content must be between 20 and 500,000 characters.' });
-      return;
+    if (content.length < 20 || content.length > 2_000_000) {
+      return { error: 'Article content must be between 20 and 2,000,000 characters.' };
     }
 
     let tags: string[] = [];
-    if (Array.isArray(body?.tags)) {
+    if (Array.isArray(body.tags)) {
       tags = body.tags
         .filter((item): item is string => typeof item === 'string')
         .map((item) => item.trim())
-        .filter((item) => item.length > 0 && item.length <= 30)
-        .slice(0, 6);
+        .filter((item) => item.length > 0 && item.length <= 36)
+        .slice(0, 8);
     }
 
-    try {
-      const article = await createArticle({
+    return {
+      value: {
         title,
         category,
         summary,
         content,
         tags,
-        coverImage,
-        coverCaption,
-      });
+        ...(coverImage ? { coverImage } : {}),
+        ...(coverCaption ? { coverCaption } : {}),
+      },
+    };
+  }
+
+  app.post('/api/articles', requireAuthorAuth, async (req: Request, res: Response) => {
+    const parsed = validateArticlePayload(req.body);
+    if (parsed.error || !parsed.value) {
+      res.status(400).json({ error: parsed.error || 'Invalid article data.' });
+      return;
+    }
+
+    try {
+      const article = await createArticle(parsed.value);
       res.status(201).json({ article });
     } catch (error) {
       console.error('Failed to create article:', error);
       res.status(500).json({ error: 'Unable to publish article right now.' });
+    }
+  });
+
+  app.put('/api/articles/:id', requireAuthorAuth, async (req: Request, res: Response) => {
+    const id = typeof req.params.id === 'string' ? req.params.id.trim() : '';
+    if (!SAFE_ID_REGEX.test(id)) {
+      res.status(400).json({ error: 'Invalid article identifier.' });
+      return;
+    }
+    const parsed = validateArticlePayload(req.body);
+    if (parsed.error || !parsed.value) {
+      res.status(400).json({ error: parsed.error || 'Invalid article data.' });
+      return;
+    }
+
+    try {
+      const updated = await updateArticleById(id, parsed.value);
+      if (!updated) {
+        res.status(404).json({ error: 'Article not found.' });
+        return;
+      }
+      res.json({ article: updated });
+    } catch (error) {
+      console.error('Failed to update article:', error);
+      res.status(500).json({ error: 'Unable to update article right now.' });
     }
   });
 
@@ -939,6 +1444,293 @@ async function startServer(): Promise<void> {
     } catch (error) {
       console.error('Failed to delete article:', error);
       res.status(500).json({ error: 'Unable to delete article right now.' });
+    }
+  });
+
+  const docPdfRawParser = express.raw({
+    type: ['application/pdf', 'application/octet-stream'],
+    limit: '10mb',
+  });
+
+  app.post(
+    '/api/articles/:id/pdf',
+    requireAuthorAuth,
+    docPdfRawParser,
+    async (req: Request, res: Response) => {
+      const id = typeof req.params.id === 'string' ? req.params.id.trim() : '';
+      if (!SAFE_ID_REGEX.test(id)) {
+        res.status(400).json({ error: 'Invalid article identifier.' });
+        return;
+      }
+      if (!isValidPdfBuffer(req.body)) {
+        res.status(400).json({ error: 'Please upload a valid PDF file (up to 10 MB).' });
+        return;
+      }
+      try {
+        const articles = await getArticles();
+        if (!articles.some((a) => a.id === id)) {
+          res.status(404).json({ error: 'Article not found.' });
+          return;
+        }
+        const rawName = req.get('x-document-filename') || `${id}.pdf`;
+        const meta = await saveDocumentPdfFile('art', id, req.body, rawName);
+        const updated = await updateArticlePdfMeta(id, meta);
+        if (!updated) {
+          await deleteDocumentPdfFile(meta.pdfPath);
+          res.status(404).json({ error: 'Article not found.' });
+          return;
+        }
+        res.status(201).json({ article: updated });
+      } catch (error) {
+        console.error('Failed to upload article PDF:', error);
+        res.status(500).json({ error: 'Unable to save attached PDF right now.' });
+      }
+    }
+  );
+
+  app.delete('/api/articles/:id/pdf', requireAuthorAuth, async (req: Request, res: Response) => {
+    const id = typeof req.params.id === 'string' ? req.params.id.trim() : '';
+    if (!SAFE_ID_REGEX.test(id)) {
+      res.status(400).json({ error: 'Invalid article identifier.' });
+      return;
+    }
+    try {
+      const updated = await updateArticlePdfMeta(id, null);
+      if (!updated) {
+        res.status(404).json({ error: 'Article not found.' });
+        return;
+      }
+      res.json({ article: updated });
+    } catch (error) {
+      console.error('Failed to remove article PDF:', error);
+      res.status(500).json({ error: 'Unable to remove attached PDF right now.' });
+    }
+  });
+
+  /* ---------- Case Studies & Architecture Briefs CRUD ---------- */
+  function validateCaseStudyPayload(rawBody: unknown): {
+    error?: string;
+    value?: {
+      title: string;
+      category: string;
+      badge: string;
+      summary: string;
+      role: string;
+      domain: string;
+      team: string;
+      governance: string;
+      content: string;
+      tags: string[];
+      coverImage?: string;
+      coverCaption?: string;
+    };
+  } {
+    const body = (rawBody && typeof rawBody === 'object' ? rawBody : {}) as Record<string, unknown>;
+    const title = typeof body.title === 'string' ? body.title.trim() : '';
+    const category = typeof body.category === 'string' ? body.category.trim() : '';
+    const badge = typeof body.badge === 'string' ? body.badge.trim().slice(0, 60) : '';
+    const summary = typeof body.summary === 'string' ? body.summary.trim() : '';
+    const role = typeof body.role === 'string' ? body.role.trim().slice(0, 80) : '';
+    const domain = typeof body.domain === 'string' ? body.domain.trim().slice(0, 80) : '';
+    const team = typeof body.team === 'string' ? body.team.trim().slice(0, 80) : '';
+    const governance = typeof body.governance === 'string' ? body.governance.trim().slice(0, 100) : '';
+    const content = typeof body.content === 'string' ? body.content.trim() : '';
+    const rawCover = typeof body.coverImage === 'string' ? body.coverImage.trim() : '';
+    const coverImage = sanitizeArticleImageUrl(rawCover);
+    const coverCaption =
+      typeof body.coverCaption === 'string' ? body.coverCaption.trim().slice(0, 220) : '';
+
+    if (rawCover.length > 0 && !coverImage) {
+      return {
+        error:
+          'Cover image must be a valid https:// URL, assets/images/ path, or PNG/JPG/WebP image under 1.5 MB.',
+      };
+    }
+    if (title.length < 3 || title.length > 160) {
+      return { error: 'Title must be between 3 and 160 characters.' };
+    }
+    if (category.length < 2 || category.length > 50) {
+      return { error: 'Category must be between 2 and 50 characters.' };
+    }
+    if (summary.length < 10 || summary.length > 360) {
+      return { error: 'Summary must be between 10 and 360 characters.' };
+    }
+    if (content.length < 20 || content.length > 2_000_000) {
+      return { error: 'Document content must be between 20 and 2,000,000 characters.' };
+    }
+
+    let tags: string[] = [];
+    if (Array.isArray(body.tags)) {
+      tags = body.tags
+        .filter((item): item is string => typeof item === 'string')
+        .map((item) => item.trim())
+        .filter((item) => item.length > 0 && item.length <= 36)
+        .slice(0, 8);
+    }
+
+    return {
+      value: {
+        title,
+        category,
+        badge: badge || 'Case Study',
+        summary,
+        role: role || 'Project / Delivery Lead',
+        domain: domain || 'Technology & Telecom',
+        team: team || 'Cross-Functional Team',
+        governance: governance || 'PMP® & Agile',
+        content,
+        tags,
+        ...(coverImage ? { coverImage } : {}),
+        ...(coverCaption ? { coverCaption } : {}),
+      },
+    };
+  }
+
+  app.get('/api/case-studies', async (_req: Request, res: Response) => {
+    try {
+      const caseStudies = await getCaseStudies();
+      res.json({ caseStudies });
+    } catch (error) {
+      console.error('Failed to read case studies:', error);
+      res.status(500).json({ error: 'Unable to load case studies right now.' });
+    }
+  });
+
+  app.post('/api/case-studies', requireAuthorAuth, async (req: Request, res: Response) => {
+    const parsed = validateCaseStudyPayload(req.body);
+    if (parsed.error || !parsed.value) {
+      res.status(400).json({ error: parsed.error || 'Invalid case study data.' });
+      return;
+    }
+    try {
+      const caseStudy = await createCaseStudy(parsed.value);
+      res.status(201).json({ caseStudy });
+    } catch (error) {
+      console.error('Failed to create case study:', error);
+      res.status(500).json({ error: 'Unable to save case study right now.' });
+    }
+  });
+
+  app.put('/api/case-studies/:id', requireAuthorAuth, async (req: Request, res: Response) => {
+    const id = typeof req.params.id === 'string' ? req.params.id.trim() : '';
+    if (!SAFE_ID_REGEX.test(id)) {
+      res.status(400).json({ error: 'Invalid case study identifier.' });
+      return;
+    }
+    const parsed = validateCaseStudyPayload(req.body);
+    if (parsed.error || !parsed.value) {
+      res.status(400).json({ error: parsed.error || 'Invalid case study data.' });
+      return;
+    }
+    try {
+      const updated = await updateCaseStudyById(id, parsed.value);
+      if (!updated) {
+        res.status(404).json({ error: 'Case study not found.' });
+        return;
+      }
+      res.json({ caseStudy: updated });
+    } catch (error) {
+      console.error('Failed to update case study:', error);
+      res.status(500).json({ error: 'Unable to update case study right now.' });
+    }
+  });
+
+  app.delete('/api/case-studies/:id', requireAuthorAuth, async (req: Request, res: Response) => {
+    const id = typeof req.params.id === 'string' ? req.params.id.trim() : '';
+    if (!SAFE_ID_REGEX.test(id)) {
+      res.status(400).json({ error: 'Invalid case study identifier.' });
+      return;
+    }
+    try {
+      const deleted = await deleteCaseStudyById(id);
+      if (!deleted) {
+        res.status(404).json({ error: 'Case study not found.' });
+        return;
+      }
+      res.json({ deleted: true, id });
+    } catch (error) {
+      console.error('Failed to delete case study:', error);
+      res.status(500).json({ error: 'Unable to delete case study right now.' });
+    }
+  });
+
+  app.post(
+    '/api/case-studies/:id/pdf',
+    requireAuthorAuth,
+    docPdfRawParser,
+    async (req: Request, res: Response) => {
+      const id = typeof req.params.id === 'string' ? req.params.id.trim() : '';
+      if (!SAFE_ID_REGEX.test(id)) {
+        res.status(400).json({ error: 'Invalid case study identifier.' });
+        return;
+      }
+      if (!isValidPdfBuffer(req.body)) {
+        res.status(400).json({ error: 'Please upload a valid PDF file (up to 10 MB).' });
+        return;
+      }
+      try {
+        const list = await getCaseStudies();
+        if (!list.some((item) => item.id === id)) {
+          res.status(404).json({ error: 'Case study not found.' });
+          return;
+        }
+        const rawName = req.get('x-document-filename') || `${id}.pdf`;
+        const meta = await saveDocumentPdfFile('cs', id, req.body, rawName);
+        const updated = await updateCaseStudyPdfMeta(id, meta);
+        if (!updated) {
+          await deleteDocumentPdfFile(meta.pdfPath);
+          res.status(404).json({ error: 'Case study not found.' });
+          return;
+        }
+        res.status(201).json({ caseStudy: updated });
+      } catch (error) {
+        console.error('Failed to upload case study PDF:', error);
+        res.status(500).json({ error: 'Unable to save attached PDF right now.' });
+      }
+    }
+  );
+
+  app.delete('/api/case-studies/:id/pdf', requireAuthorAuth, async (req: Request, res: Response) => {
+    const id = typeof req.params.id === 'string' ? req.params.id.trim() : '';
+    if (!SAFE_ID_REGEX.test(id)) {
+      res.status(400).json({ error: 'Invalid case study identifier.' });
+      return;
+    }
+    try {
+      const updated = await updateCaseStudyPdfMeta(id, null);
+      if (!updated) {
+        res.status(404).json({ error: 'Case study not found.' });
+        return;
+      }
+      res.json({ caseStudy: updated });
+    } catch (error) {
+      console.error('Failed to remove case study PDF:', error);
+      res.status(500).json({ error: 'Unable to remove attached PDF right now.' });
+    }
+  });
+
+  app.get('/api/documents/:filename', async (req: Request, res: Response) => {
+    const filename = typeof req.params.filename === 'string' ? req.params.filename.trim() : '';
+    const targetPath = resolveSafeDocPdfPath(filename);
+    if (!targetPath) {
+      res.status(400).json({ error: 'Invalid document filename.' });
+      return;
+    }
+    try {
+      const fileData = await fs.readFile(targetPath);
+      const isDownload = req.query.download === '1';
+      const safeHeaderName = filename.replace(/["\r\n]/g, '_');
+      res.setHeader('Content-Type', 'application/pdf');
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      res.setHeader('Cache-Control', 'no-cache');
+      res.setHeader(
+        'Content-Disposition',
+        `${isDownload ? 'attachment' : 'inline'}; filename="${safeHeaderName}"`
+      );
+      res.setHeader('Content-Length', String(fileData.length));
+      res.send(fileData);
+    } catch {
+      res.status(404).json({ error: 'Document PDF not found.' });
     }
   });
 
@@ -1128,6 +1920,36 @@ async function startServer(): Promise<void> {
     }
   });
 
+  // Serve uploaded document PDFs safely in both dev and production (even before rebuild)
+  app.get('/assets/documents/:filename', async (req: Request, res: Response, next: NextFunction) => {
+    const filename = typeof req.params.filename === 'string' ? req.params.filename.trim() : '';
+    const targetPath = resolveSafeDocPdfPath(filename);
+    if (!targetPath) {
+      res.status(400).json({ error: 'Invalid document filename.' });
+      return;
+    }
+    try {
+      const fileData = await fs.readFile(targetPath);
+      res.setHeader('Content-Type', 'application/pdf');
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      res.setHeader('Cache-Control', 'no-cache');
+      res.setHeader('Content-Length', String(fileData.length));
+      res.send(fileData);
+    } catch {
+      res.status(404).json({ error: 'Document PDF not found.' });
+    }
+  });
+
+  // Never allow unmatched API or uploaded-document paths (including raw `..`) to fall through
+  app.use(['/api', '/assets/documents'], (req: Request, res: Response) => {
+    const rawUrl = req.originalUrl || '';
+    if (/(?:^|\/)\.\.(?:\/|$)|%2e%2e/i.test(rawUrl)) {
+      res.status(400).json({ error: 'Invalid path.' });
+      return;
+    }
+    res.status(404).json({ error: 'Not found.' });
+  });
+
   if (process.env.NODE_ENV === 'production') {
     const distDir = path.resolve(process.cwd(), 'dist');
     app.use(express.static(distDir));
@@ -1139,6 +1961,17 @@ async function startServer(): Promise<void> {
     });
     app.use(vite.middlewares);
   }
+
+  app.use((err: unknown, req: Request, res: Response, next: NextFunction) => {
+    const statusErr = err as { type?: string; status?: number } | null;
+    if (statusErr && (statusErr.type === 'entity.too.large' || statusErr.status === 413)) {
+      if (req.path.startsWith('/api/')) {
+        res.status(413).json({ error: 'Uploaded file or payload exceeds the maximum allowed size.' });
+        return;
+      }
+    }
+    next(err);
+  });
 
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`Server running at http://0.0.0.0:${PORT}`);

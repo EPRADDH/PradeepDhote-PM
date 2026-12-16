@@ -50,7 +50,7 @@
               <span class="dropdown-icon">💼</span>
               <div>
                 <strong>Career Experience</strong>
-                <small>Enterprise Roles &amp; ROI Impact</small>
+                <small>Delivery &amp; Management Roles</small>
               </div>
             </a>
           </div>
@@ -166,18 +166,18 @@
           </div>
 
           <div class="studio-actions">
-            <button type="button" class="studio-btn studio-btn-secondary" id="openGitHubSyncBtn" title="Configure GitHub repository to auto-deploy article changes to GitHub Pages">
+            <button type="button" class="studio-btn studio-btn-secondary" id="openGitHubSyncBtn" data-owner-only style="display: none;" title="Configure GitHub repository to auto-deploy article changes to GitHub Pages">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
               <span id="openGitHubSyncLabel">GitHub Auto-Deploy</span>
             </button>
-            <button type="button" class="studio-btn studio-btn-secondary" id="exportArticlesJsonBtn" title="Download articles.json for GitHub Pages public/data/articles.json">
+            <button type="button" class="studio-btn studio-btn-secondary" id="exportArticlesJsonBtn" data-owner-only style="display: none;" title="Download articles.json for GitHub Pages public/data/articles.json">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               Export JSON
             </button>
-            <button type="button" class="studio-btn studio-btn-secondary" id="authorAuthBtn">
+            <button type="button" class="studio-btn studio-btn-secondary" id="authorAuthBtn" title="Owner only">
               Unlock Author Studio
             </button>
-            <button type="button" class="studio-btn studio-btn-primary" id="openWriteArticleBtn">
+            <button type="button" class="studio-btn studio-btn-primary" id="openWriteArticleBtn" data-owner-only style="display: none;">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
               Write Article
             </button>
@@ -220,14 +220,33 @@
       <div class="editorial-meta-line" id="readerMetaLine"></div>
       <h2 id="readerTitle" style="font-size: 1.8rem; line-height: 1.25; color: var(--text-primary); margin-bottom: 0.75rem;"></h2>
       <p id="readerSummary" style="font-size: 1.05rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 0;"></p>
+      <div class="reader-pdf-bar" id="readerPdfBar" style="display: none;">
+        <div class="reader-pdf-info">
+          <strong id="readerPdfName">Attached PDF</strong>
+          <span id="readerPdfMeta"></span>
+        </div>
+        <div class="reader-pdf-actions">
+          <a id="readerPdfOpenBtn" href="#" target="_blank" rel="noopener noreferrer" class="studio-btn studio-btn-secondary" style="display: none;">Open PDF</a>
+          <a id="readerPdfDownloadBtn" href="#" download class="studio-btn studio-btn-primary" style="display: none;">Download PDF</a>
+          <button type="button" class="studio-btn studio-btn-secondary" id="readerPdfUploadTriggerBtn" style="display: none;">Attach / Replace PDF</button>
+          <input type="file" id="readerPdfFileInput" accept="application/pdf,.pdf" hidden>
+        </div>
+      </div>
+      <div class="studio-form-feedback" id="readerPdfFeedback" role="status" aria-live="polite" style="margin-top: 0.5rem;"></div>
       <figure class="article-cover-figure" id="readerCoverFigure" style="display: none;">
-        <img id="readerCoverImg" src="" alt="">
+        <img id="readerCoverImg" src="" alt="" referrerpolicy="no-referrer">
         <figcaption id="readerCoverCaption"></figcaption>
       </figure>
       <div class="article-reader-body" id="readerBody"></div>
       <div class="editorial-tags-text" id="readerTags" style="margin-top: 1.5rem;"></div>
       <div class="reader-modal-footer">
         <div class="reader-share-actions">
+          <button type="button" class="studio-btn studio-btn-secondary" id="readerEditArticleBtn" data-owner-only style="display: none;">
+            Edit Article
+          </button>
+          <a href="case-study.html" class="studio-btn studio-btn-secondary" id="readerOpenFullPageLink">
+            Open Full Page &nearr;
+          </a>
           <button type="button" class="studio-btn studio-btn-secondary" id="copyArticleLinkBtn">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
             Copy Link
@@ -247,7 +266,7 @@
   <div class="modal-overlay" id="writeArticleModal" aria-hidden="true">
     <div class="modal-content modal-content-wide">
       <button type="button" class="modal-close" data-modal-close aria-label="Close Editor">&times;</button>
-      <h2 style="font-size: 1.6rem; color: var(--text-primary); margin-bottom: 0.4rem;">Write New Article</h2>
+      <h2 id="writeArticleModalTitle" style="font-size: 1.6rem; color: var(--text-primary); margin-bottom: 0.4rem;">Write New Article</h2>
       <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 1.4rem;">
         Publish an essay with cover images, inline diagrams, and reference image placeholders ready for GitHub Pages deployment.
       </p>
@@ -271,7 +290,7 @@
 
         <div class="form-group">
           <label class="form-label" for="articleSummaryInput">Executive Summary *</label>
-          <textarea id="articleSummaryInput" class="form-textarea" style="min-height: 76px;" placeholder="Concise 1-2 sentence takeaway shown on the article card..." maxlength="320" required></textarea>
+          <textarea id="articleSummaryInput" class="form-textarea" style="min-height: 76px;" placeholder="Concise 1-2 sentence takeaway shown on the article card..." maxlength="360" required></textarea>
         </div>
 
         <!-- Cover Image Controls -->
@@ -280,12 +299,12 @@
           <div class="editor-cover-row">
             <input type="text" id="articleCoverImageInput" class="form-input" placeholder="https://... or assets/images/telecom_5g_hero_1786021255925.jpg">
             <label class="studio-btn studio-btn-secondary" for="articleCoverFileInput" style="cursor: pointer;">
-              Upload Image
+              Upload / Replace
             </label>
             <input type="file" id="articleCoverFileInput" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
           </div>
           <div class="editor-cover-preview" id="articleCoverPreviewWrap" style="display: none;">
-            <img id="articleCoverPreviewImg" src="" alt="Cover preview">
+            <img id="articleCoverPreviewImg" src="" alt="Cover preview" referrerpolicy="no-referrer">
             <button type="button" class="studio-btn studio-btn-danger" id="articleCoverClearBtn">Remove</button>
           </div>
           <input type="text" id="articleCoverCaptionInput" class="form-input" style="margin-top: 0.45rem;" placeholder="Optional cover caption (e.g. Multi-agent NOC telemetry flow)" maxlength="220">
@@ -303,7 +322,7 @@
 
           <!-- Inline Image Insertion Sub-Panel -->
           <div class="editor-inline-popover" id="inlineImagePanel" style="display: none;">
-            <div class="editor-popover-title">Insert Image at Cursor</div>
+            <div class="editor-popover-title" id="inlineImagePanelTitle">Insert Image at Cursor</div>
             <div class="editor-cover-row">
               <input type="text" id="inlineImgUrlInput" class="form-input" placeholder="Image URL (https://...) or assets/images/...">
               <label class="studio-btn studio-btn-secondary" for="inlineImgFileInput" style="cursor: pointer;">
@@ -329,7 +348,21 @@
             </div>
           </div>
 
-          <textarea id="articleContentInput" class="form-textarea" style="min-height: 220px;" placeholder="Write your full article here. Use the toolbar above to insert ## headings, images, or [IMAGE_PLACEHOLDER: Title | Note] slots between paragraphs..." maxlength="500000" required></textarea>
+          <textarea id="articleContentInput" class="form-textarea" style="min-height: 220px;" placeholder="Write your full article here. Use the toolbar above to insert ## headings, images, or [IMAGE_PLACEHOLDER: Title | Note] slots between paragraphs..." maxlength="2000000" required></textarea>
+          <div class="editor-media-manager" id="articleInlineImagesManager" style="display: none;"></div>
+        </div>
+
+        <!-- Optional PDF Attachment -->
+        <div class="form-group">
+          <label class="form-label" for="articlePdfFileInput">Optional Attached PDF (up to 10 MB)</label>
+          <div class="doc-modal-pdf-picker">
+            <label class="studio-btn studio-btn-secondary" for="articlePdfFileInput" style="cursor: pointer;">
+              Choose PDF File
+            </label>
+            <input type="file" id="articlePdfFileInput" accept="application/pdf,.pdf" hidden>
+            <span id="articlePdfFileLabel" class="doc-modal-pdf-label">No PDF selected (optional).</span>
+            <button type="button" class="studio-btn studio-btn-danger" id="articlePdfClearBtn" style="display: none;">Clear</button>
+          </div>
         </div>
 
         <div class="studio-form-feedback" id="writeArticleFeedback" role="status" aria-live="polite"></div>
@@ -348,7 +381,7 @@
       <button type="button" class="modal-close" data-modal-close aria-label="Close">&times;</button>
       <h2 id="authorAuthTitle" style="font-size: 1.5rem; color: var(--text-primary); margin-bottom: 0.5rem;">Unlock Author Studio</h2>
       <p id="authorAuthDesc" style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.55; margin-bottom: 1.4rem;">
-        Enter your author passcode to write or delete articles.
+        Owner access: enter your author passcode to write, edit, or delete articles and update images or PDFs.
       </p>
 
       <form class="contact-form" id="authorAuthForm" novalidate>
@@ -386,7 +419,7 @@
         <div class="grid grid-2" style="gap: 1rem;">
           <div class="form-group">
             <label class="form-label" for="ghRepoInput">GitHub Repository (owner/repo) *</label>
-            <input type="text" id="ghRepoInput" class="form-input" placeholder="e.g. pradeepdhote/portfolio" maxlength="140" required>
+            <input type="text" id="ghRepoInput" class="form-input" placeholder="EPRADDH/PradeepDhote-PM" maxlength="140" required>
           </div>
           <div class="form-group">
             <label class="form-label" for="ghBranchInput">Target Branch *</label>
@@ -401,9 +434,9 @@
 
         <div class="form-group">
           <label class="form-label" for="ghTokenInput">GitHub Personal Access Token *</label>
-          <input type="password" id="ghTokenInput" class="form-input" placeholder="github_pat_... or ghp_... (session memory only)" autocomplete="off" maxlength="250">
+          <input type="password" id="ghTokenInput" class="form-input" placeholder="github_pat_... or ghp_... (page memory only)" autocomplete="off" maxlength="250">
           <small style="font-size: 0.78rem; color: var(--text-muted);">
-            Kept only in active browser session memory (never saved to repo files or permanent storage). Cleared automatically when you lock Author Studio or close the tab.
+            Kept only in active page memory (never saved to repo files or browser storage). Cleared automatically when you lock Author Studio or leave the tab.
           </small>
         </div>
 

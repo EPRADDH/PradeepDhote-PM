@@ -313,6 +313,7 @@ function initFilterTabs() {
    7. KNOWLEDGE CENTER LIVE SEARCH
    -------------------------------------------------------------------------- */
 function initKnowledgeSearch() {
+  if (document.querySelector('[data-knowledge-page]')) return;
   const searchInput = document.getElementById('knowledgeSearchInput');
   const resourceCards = document.querySelectorAll('.resource-card');
 
@@ -538,23 +539,31 @@ function initNewsletterSubscription() {
    -------------------------------------------------------------------------- */
 function initDynamicStudioPages() {
   const articlesPage = document.querySelector('[data-articles-page]');
+  const knowledgePage = document.querySelector('[data-knowledge-page]');
+  const caseStudyPage = document.querySelector('[data-case-study-page]');
   const podcastsPage = document.querySelector('[data-podcasts-page]');
   const resumePage = document.querySelector('[data-resume-page]');
-  if (!articlesPage && !podcastsPage && !resumePage) return;
+  if (!articlesPage && !knowledgePage && !caseStudyPage && !podcastsPage && !resumePage) return;
 
   // Held strictly in JS memory (never stored in localStorage or sessionStorage)
   let authorToken = null;
   let authorConfigured = false;
   let pendingAuthAction = null;
   let staticMode = false;
+  let ghMemoryToken = '';
+  const sessionPdfBlobUrls = new Map();
 
   const STATIC_AUTHOR_KEY = 'pd_static_author_v1';
   const STATIC_ARTICLES_KEY = 'pd_static_articles_v1';
   const STATIC_DELETED_ARTICLES_KEY = 'pd_static_deleted_article_ids_v1';
+  const STATIC_CASE_STUDIES_KEY = 'pd_static_case_studies_v1';
+  const STATIC_DELETED_CASE_STUDIES_KEY = 'pd_static_deleted_case_study_ids_v1';
   const STATIC_PODCASTS_KEY = 'pd_static_podcasts_v1';
   const STATIC_DELETED_PODCASTS_KEY = 'pd_static_deleted_podcast_ids_v1';
+  const GH_META_STORAGE_KEY = 'pd_gh_deploy_meta_v1';
   const SAFE_DATA_IMAGE_REGEX = /^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/i;
   const MAX_IMAGE_STR_LEN = 1500000;
+  const MAX_DOC_PDF_BYTES = 10 * 1024 * 1024;
 
   const authBtn = document.getElementById('authorAuthBtn');
   const authModal = document.getElementById('authorAuthModal');
@@ -652,7 +661,7 @@ function initDynamicStudioPages() {
     if (SAFE_DATA_IMAGE_REGEX.test(trimmed)) {
       return trimmed;
     }
-    if (/^(assets\/images\/|\/assets\/images\/)[a-zA-Z0-9._/-]+$/.test(trimmed)) {
+    if (/^(assets\/(images|aistudio)\/|\/assets\/(images|aistudio)\/)[a-zA-Z0-9._/-]+$/.test(trimmed) && !trimmed.includes('..')) {
       return trimmed.replace(/^\//, '');
     }
     try {
@@ -749,10 +758,355 @@ function initDynamicStudioPages() {
     setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
   }
 
+  function sanitizePdfSrc(rawValue) {
+    if (typeof rawValue !== 'string') return '';
+    const trimmed = rawValue.trim();
+    if (!trimmed || trimmed.includes('..')) return '';
+    if (/^(assets\/(documents|aistudio)\/|\/assets\/(documents|aistudio)\/)[a-zA-Z0-9._-]+\.pdf$/i.test(trimmed)) {
+      return trimmed.replace(/^\//, '');
+    }
+    if (/^\/api\/documents\/[a-zA-Z0-9._-]+\.pdf(\?download=1)?$/i.test(trimmed)) {
+      return trimmed;
+    }
+    if (trimmed.startsWith('blob:')) {
+      return trimmed;
+    }
+    try {
+      const parsed = new URL(trimmed);
+      if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+        return parsed.toString();
+      }
+    } catch (_err) {
+      return '';
+    }
+    return '';
+  }
+
+  function resolveDocumentPdfUrl(doc) {
+    if (!doc || typeof doc.pdfPath !== 'string' || !doc.pdfPath) return '';
+    if (sessionPdfBlobUrls.has(doc.pdfPath)) {
+      return sessionPdfBlobUrls.get(doc.pdfPath) || '';
+    }
+    return sanitizePdfSrc(doc.pdfPath);
+  }
+
+  function formatFileSize(bytes) {
+    if (typeof bytes !== 'number' || !Number.isFinite(bytes) || bytes < 0) return '';
+    if (bytes < 1024) return `${bytes} B`;
+    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+    return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+  }
+
+  function readFileAsBytes(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('Unable to read selected file.'));
+      reader.onload = () => resolve(new Uint8Array(reader.result));
+      reader.readAsArrayBuffer(file);
+    });
+  }
+
+  async function validatePdfFile(file) {
+    if (!file) return 'Please choose a PDF file.';
+    if (file.size === 0) return 'The selected PDF file is empty.';
+    if (file.size > MAX_DOC_PDF_BYTES) {
+      return `PDF file is too large (${formatFileSize(file.size)}). Maximum allowed size is 10 MB.`;
+    }
+    const headerBuf = await file.slice(0, 5).arrayBuffer();
+    const header = new Uint8Array(headerBuf);
+    const sig = String.fromCharCode(...header);
+    if (sig !== '%PDF-') {
+      return 'Unsupported file. Please select a valid PDF (.pdf) document.';
+    }
+    return '';
+  }
+
+  function bytesToBase64(bytes) {
+    let binary = '';
+    const chunkSize = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunkSize) {
+      binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+    }
+    return btoa(binary);
+  }
+
+  function utf8ToBase64(str) {
+    return bytesToBase64(new TextEncoder().encode(str));
+  }
+
+  function insertTextAtCursor(textarea, snippet) {
+    if (!textarea) return;
+    const start = typeof textarea.selectionStart === 'number' ? textarea.selectionStart : textarea.value.length;
+    const end = typeof textarea.selectionEnd === 'number' ? textarea.selectionEnd : textarea.value.length;
+    const before = textarea.value.slice(0, start);
+    const after = textarea.value.slice(end);
+    const prefix = before.length > 0 && !before.endsWith('\n\n') ? (before.endsWith('\n') ? '\n' : '\n\n') : '';
+    const suffix = after.length > 0 && !after.startsWith('\n\n') ? (after.startsWith('\n') ? '\n' : '\n\n') : '';
+    const inserted = `${prefix}${snippet}${suffix}`;
+    textarea.value = `${before}${inserted}${after}`;
+    const cursorPos = before.length + inserted.length;
+    textarea.focus();
+    textarea.setSelectionRange(cursorPos, cursorPos);
+  }
+
+  function clearEditQueryParam() {
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('edit')) {
+        url.searchParams.delete('edit');
+        window.history.replaceState(null, '', url.toString());
+      }
+    } catch (_err) {
+      // Ignore history errors
+    }
+  }
+
+  function createInlineImagesManager({
+    textarea,
+    container,
+    panel,
+    panelTitleEl,
+    urlInput,
+    captionInput,
+    confirmBtn,
+    cancelBtn,
+    placeholderPanel,
+    feedbackEl,
+    defaultInsertTitle = 'Insert Image at Cursor',
+    defaultInsertBtnLabel = 'Insert Image',
+  }) {
+    let replacingLineIndex = -1;
+    let debounceTimer = null;
+
+    function clearReplaceMode() {
+      replacingLineIndex = -1;
+      if (panelTitleEl) panelTitleEl.textContent = defaultInsertTitle;
+      if (confirmBtn) confirmBtn.textContent = defaultInsertBtnLabel;
+    }
+
+    function openForInsert() {
+      clearReplaceMode();
+      if (urlInput) urlInput.value = '';
+      if (captionInput) captionInput.value = '';
+      if (panel) panel.style.display = 'flex';
+      if (placeholderPanel) placeholderPanel.style.display = 'none';
+    }
+
+    function openForReplace(entry) {
+      replacingLineIndex = entry.lineIndex;
+      if (panelTitleEl) {
+        panelTitleEl.textContent =
+          entry.kind === 'placeholder'
+            ? 'Replace Placeholder with Image'
+            : 'Replace or Edit Inline Image';
+      }
+      if (confirmBtn) confirmBtn.textContent = 'Save Image Change';
+      if (urlInput) urlInput.value = entry.kind === 'image' ? entry.src : '';
+      if (captionInput) captionInput.value = entry.caption || '';
+      if (placeholderPanel) placeholderPanel.style.display = 'none';
+      if (panel) {
+        panel.style.display = 'flex';
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      if (urlInput) setTimeout(() => urlInput.focus(), 50);
+    }
+
+    function parseMediaLines() {
+      if (!textarea) return [];
+      const lines = textarea.value.replace(/\r\n/g, '\n').split('\n');
+      const items = [];
+      lines.forEach((rawLine, idx) => {
+        const line = rawLine.trim();
+        const imgMatch = /^\[IMAGE:\s*([^|\]]+?)(?:\s*\|\s*([^\]]*))?\]$/i.exec(line);
+        if (imgMatch) {
+          const rawSrc = imgMatch[1].trim();
+          const caption = (imgMatch[2] || '').trim();
+          if (rawSrc.toLowerCase() === 'placeholder') {
+            items.push({ lineIndex: idx, kind: 'placeholder', src: '', caption: caption || 'Reference Image Placeholder' });
+          } else {
+            items.push({ lineIndex: idx, kind: 'image', src: rawSrc, caption });
+          }
+          return;
+        }
+        const phMatch = /^\[IMAGE_PLACEHOLDER:\s*([^|\]]+?)(?:\s*\|\s*([^\]]*))?\]$/i.exec(line);
+        if (phMatch) {
+          items.push({
+            lineIndex: idx,
+            kind: 'placeholder',
+            src: '',
+            caption: phMatch[1].trim(),
+            desc: (phMatch[2] || '').trim(),
+          });
+          return;
+        }
+        const mdMatch = /^!\[([^\]]*)\]\(([^)]+)\)$/.exec(line);
+        if (mdMatch) {
+          const alt = mdMatch[1].trim();
+          const rawUrl = mdMatch[2].trim();
+          if (rawUrl.toLowerCase() === 'placeholder') {
+            items.push({ lineIndex: idx, kind: 'placeholder', src: '', caption: alt || 'Reference Image Placeholder' });
+          } else {
+            items.push({ lineIndex: idx, kind: 'image', src: rawUrl, caption: alt });
+          }
+        }
+      });
+      return items;
+    }
+
+    function removeLineAt(lineIndex) {
+      if (!textarea) return;
+      const lines = textarea.value.replace(/\r\n/g, '\n').split('\n');
+      if (lineIndex < 0 || lineIndex >= lines.length) return;
+      lines.splice(lineIndex, 1);
+      textarea.value = lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+      if (replacingLineIndex === lineIndex) {
+        clearReplaceMode();
+        if (panel) panel.style.display = 'none';
+      } else if (replacingLineIndex > lineIndex) {
+        replacingLineIndex -= 1;
+      }
+      render();
+      if (feedbackEl) setStudioFeedback(feedbackEl, 'success', 'Image block removed from content.');
+    }
+
+    function applyTag(tag) {
+      if (!textarea) return false;
+      if (replacingLineIndex >= 0) {
+        const lines = textarea.value.replace(/\r\n/g, '\n').split('\n');
+        if (replacingLineIndex < lines.length) {
+          lines[replacingLineIndex] = tag;
+          textarea.value = lines.join('\n');
+          clearReplaceMode();
+          render();
+          return true;
+        }
+        clearReplaceMode();
+      }
+      insertTextAtCursor(textarea, tag);
+      render();
+      return false;
+    }
+
+    function render() {
+      if (!container) return;
+      const items = parseMediaLines();
+      container.replaceChildren();
+      if (items.length === 0) {
+        container.style.display = 'none';
+        return;
+      }
+      container.style.display = '';
+      const header = document.createElement('div');
+      header.className = 'editor-media-manager-header';
+      const titleSpan = document.createElement('span');
+      titleSpan.textContent = `Images & Placeholders in Content (${items.length})`;
+      header.appendChild(titleSpan);
+      container.appendChild(header);
+
+      const list = document.createElement('div');
+      list.className = 'editor-media-list';
+
+      items.forEach((entry, i) => {
+        const row = document.createElement('div');
+        row.className = 'editor-media-item';
+
+        const cleanSrc = entry.kind === 'image' ? sanitizeArticleImageSrc(entry.src) : '';
+        if (cleanSrc) {
+          const img = document.createElement('img');
+          img.className = 'editor-media-thumb';
+          img.src = cleanSrc;
+          img.alt = entry.caption || `Inline image ${i + 1}`;
+          img.referrerPolicy = 'no-referrer';
+          row.appendChild(img);
+        } else {
+          const ph = document.createElement('div');
+          ph.className = 'editor-media-thumb-placeholder';
+          ph.textContent = entry.kind === 'placeholder' ? 'Slot' : 'Image';
+          row.appendChild(ph);
+        }
+
+        const info = document.createElement('div');
+        info.className = 'editor-media-info';
+        const labelEl = document.createElement('div');
+        labelEl.className = 'editor-media-title';
+        labelEl.textContent =
+          entry.caption ||
+          (entry.kind === 'placeholder' ? `Placeholder #${i + 1}` : `Inline Image #${i + 1}`);
+        const subEl = document.createElement('div');
+        subEl.className = 'editor-media-sub';
+        if (entry.kind === 'placeholder') {
+          subEl.textContent = entry.desc ? `Placeholder · ${entry.desc}` : 'Reference placeholder frame';
+        } else if (entry.src.startsWith('data:image/')) {
+          subEl.textContent = 'Uploaded image (embedded)';
+        } else {
+          subEl.textContent = entry.src;
+        }
+        info.append(labelEl, subEl);
+
+        const actions = document.createElement('div');
+        actions.className = 'editor-media-actions';
+
+        const replaceBtn = document.createElement('button');
+        replaceBtn.type = 'button';
+        replaceBtn.className = 'studio-btn studio-btn-secondary';
+        replaceBtn.textContent = entry.kind === 'placeholder' ? 'Add Image' : 'Replace / Edit';
+        replaceBtn.addEventListener('click', () => openForReplace(entry));
+
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'studio-btn studio-btn-danger';
+        removeBtn.textContent = 'Remove';
+        removeBtn.addEventListener('click', () => removeLineAt(entry.lineIndex));
+
+        actions.append(replaceBtn, removeBtn);
+        row.append(info, actions);
+        list.appendChild(row);
+      });
+
+      container.appendChild(list);
+    }
+
+    textarea?.addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(render, 200);
+    });
+    cancelBtn?.addEventListener('click', () => {
+      clearReplaceMode();
+    });
+
+    return { render, openForInsert, clearReplaceMode, applyTag };
+  }
+
+  function extractStructuredTextFromHtml(htmlString) {
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(String(htmlString || ''), 'text/html');
+    doc.querySelectorAll('script, style, iframe, object, embed, noscript, svg, template').forEach((el) => el.remove());
+    const lines = [];
+    const root = doc.body || doc.documentElement;
+    if (!root) return '';
+    const nodes = root.querySelectorAll('h1, h2, h3, p, li');
+    nodes.forEach((node) => {
+      const text = (node.textContent || '').replace(/\s+/g, ' ').trim();
+      if (!text) return;
+      const tag = node.tagName.toLowerCase();
+      if (tag === 'h1' || tag === 'h2') {
+        lines.push(`## ${text}`, '');
+      } else if (tag === 'h3') {
+        lines.push(`### ${text}`, '');
+      } else if (tag === 'li') {
+        lines.push(`- ${text}`);
+      } else {
+        lines.push(text, '');
+      }
+    });
+    return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  }
+
   function parseArticleBlocks(content) {
     const blocks = [];
     const lines = String(content || '').replace(/\r\n/g, '\n').split('\n');
     let paragraphLines = [];
+    let listItems = [];
 
     function flushParagraph() {
       if (paragraphLines.length === 0) return;
@@ -761,16 +1115,24 @@ function initDynamicStudioPages() {
       if (text) blocks.push({ type: 'p', text });
     }
 
+    function flushList() {
+      if (listItems.length === 0) return;
+      blocks.push({ type: 'ul', items: [...listItems] });
+      listItems = [];
+    }
+
     lines.forEach((rawLine) => {
       const line = rawLine.trim();
       if (!line) {
         flushParagraph();
+        flushList();
         return;
       }
 
       const h3Match = /^###\s+(.+)$/.exec(line);
       if (h3Match) {
         flushParagraph();
+        flushList();
         blocks.push({ type: 'h3', text: h3Match[1].trim() });
         return;
       }
@@ -778,13 +1140,22 @@ function initDynamicStudioPages() {
       const h2Match = /^##\s+(.+)$/.exec(line);
       if (h2Match) {
         flushParagraph();
+        flushList();
         blocks.push({ type: 'h2', text: h2Match[1].trim() });
+        return;
+      }
+
+      const bulletMatch = /^[-*•]\s+(.+)$/.exec(line);
+      if (bulletMatch) {
+        flushParagraph();
+        listItems.push(bulletMatch[1].trim());
         return;
       }
 
       const placeholderMatch = /^\[IMAGE_PLACEHOLDER:\s*([^|\]]+?)(?:\s*\|\s*([^\]]*))?\]$/i.exec(line);
       if (placeholderMatch) {
         flushParagraph();
+        flushList();
         blocks.push({
           type: 'placeholder',
           title: placeholderMatch[1].trim(),
@@ -796,6 +1167,7 @@ function initDynamicStudioPages() {
       const imageMatch = /^\[IMAGE:\s*([^|\]]+?)(?:\s*\|\s*([^\]]*))?\]$/i.exec(line);
       if (imageMatch) {
         flushParagraph();
+        flushList();
         const rawSrc = imageMatch[1].trim();
         const caption = (imageMatch[2] || '').trim();
         if (rawSrc.toLowerCase() === 'placeholder') {
@@ -822,6 +1194,7 @@ function initDynamicStudioPages() {
       const mdImgMatch = /^!\[([^\]]*)\]\(([^)]+)\)$/.exec(line);
       if (mdImgMatch) {
         flushParagraph();
+        flushList();
         const alt = mdImgMatch[1].trim();
         const rawUrl = mdImgMatch[2].trim();
         if (rawUrl.toLowerCase() === 'placeholder') {
@@ -839,35 +1212,61 @@ function initDynamicStudioPages() {
         return;
       }
 
+      flushList();
       paragraphLines.push(line);
     });
 
     flushParagraph();
+    flushList();
     return blocks;
   }
 
-  function renderArticleBlocksToDom(container, content) {
+  function renderArticleBlocksToDom(container, content, options = {}) {
     container.innerHTML = '';
     const blocks = parseArticleBlocks(content);
+    const headings = [];
+    let headingCounter = 0;
 
     blocks.forEach((block) => {
       if (block.type === 'h2') {
-        const h3 = document.createElement('h3');
-        h3.className = 'article-reader-h2';
-        h3.textContent = block.text;
-        container.appendChild(h3);
+        const el = document.createElement(options.assignHeadingIds ? 'h2' : 'h3');
+        el.className = 'article-reader-h2';
+        el.textContent = block.text;
+        if (options.assignHeadingIds) {
+          headingCounter += 1;
+          const id = `sec-${headingCounter}-${slugifyFilename(block.text).slice(0, 36)}`;
+          el.id = id;
+          headings.push({ id, text: block.text, level: 2 });
+        }
+        container.appendChild(el);
       } else if (block.type === 'h3') {
-        const h4 = document.createElement('h4');
-        h4.className = 'article-reader-h3';
-        h4.textContent = block.text;
-        container.appendChild(h4);
+        const el = document.createElement(options.assignHeadingIds ? 'h3' : 'h4');
+        el.className = 'article-reader-h3';
+        el.textContent = block.text;
+        if (options.assignHeadingIds) {
+          headingCounter += 1;
+          const id = `sec-${headingCounter}-${slugifyFilename(block.text).slice(0, 36)}`;
+          el.id = id;
+          headings.push({ id, text: block.text, level: 3 });
+        }
+        container.appendChild(el);
+      } else if (block.type === 'ul') {
+        const ul = document.createElement('ul');
+        ul.className = 'article-reader-list';
+        block.items.forEach((itemText) => {
+          const li = document.createElement('li');
+          li.textContent = itemText;
+          ul.appendChild(li);
+        });
+        container.appendChild(ul);
       } else if (block.type === 'image') {
         const fig = document.createElement('figure');
         fig.className = 'article-inline-figure';
         const img = document.createElement('img');
         img.src = block.src;
-        img.alt = block.caption || 'Article architecture illustration';
+        img.alt = block.caption || 'Document architecture illustration';
         img.loading = 'lazy';
+        img.referrerPolicy = 'no-referrer';
         fig.appendChild(img);
         if (block.caption) {
           const cap = document.createElement('figcaption');
@@ -907,10 +1306,17 @@ function initDynamicStudioPages() {
         container.appendChild(p);
       }
     });
+
+    return headings;
   }
 
-  function buildStandaloneArticleHtml(article) {
+  function buildStandaloneArticleHtml(article, options = {}) {
     const cleanCover = sanitizeArticleImageSrc(article.coverImage || '');
+    const rawPdfPath = typeof article.pdfPath === 'string' && !article.pdfPath.startsWith('blob:')
+      ? sanitizePdfSrc(article.pdfPath)
+      : '';
+    const backHref = options.backHref || 'articles.html';
+    const backLabel = options.backLabel || 'Back to All Articles';
     const blocks = parseArticleBlocks(article.content);
     const tagsHtml =
       Array.isArray(article.tags) && article.tags.length > 0
@@ -923,10 +1329,29 @@ function initDynamicStudioPages() {
         }</figure>`
       : '';
 
+    const metaStripHtml =
+      Array.isArray(options.metaCells) && options.metaCells.length > 0
+        ? `<div class="meta-strip">${options.metaCells
+            .map(
+              (cell) =>
+                `<div class="meta-cell"><div class="meta-label">${escapeHtml(cell.label)}</div><div class="meta-val">${escapeHtml(cell.value)}</div></div>`
+            )
+            .join('')}</div>`
+        : '';
+
+    const pdfHtml = rawPdfPath
+      ? `<div class="pdf-bar"><div><strong>Attached PDF:</strong> ${escapeHtml(article.pdfName || 'document.pdf')}${
+          article.pdfSizeBytes ? ` (${escapeHtml(formatFileSize(article.pdfSizeBytes))})` : ''
+        }</div><a class="pdf-btn" href="${escapeHtml(rawPdfPath)}" download>Download PDF</a></div>`
+      : '';
+
     const bodyHtml = blocks
       .map((block) => {
         if (block.type === 'h2') return `<h2>${escapeHtml(block.text)}</h2>`;
         if (block.type === 'h3') return `<h3>${escapeHtml(block.text)}</h3>`;
+        if (block.type === 'ul') {
+          return `<ul>${block.items.map((it) => `<li>${escapeHtml(it)}</li>`).join('')}</ul>`;
+        }
         if (block.type === 'image') {
           return `<figure class="figure"><img src="${escapeHtml(block.src)}" alt="${escapeHtml(
             block.caption || article.title
@@ -956,19 +1381,26 @@ function initDynamicStudioPages() {
     * { box-sizing: border-box; }
     body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; }
     .topbar { border-bottom: 1px solid var(--border); background: var(--surface); padding: 1rem 1.5rem; }
-    .topbar-inner { max-width: 820px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .topbar-inner { max-width: 860px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
     .brand { font-weight: 700; text-decoration: none; color: var(--text); letter-spacing: 0.02em; }
     .back-link { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.92rem; }
     .back-link:hover { text-decoration: underline; }
-    main { max-width: 820px; margin: 2.5rem auto 4rem auto; padding: 0 1.5rem; }
+    main { max-width: 860px; margin: 2.5rem auto 4rem auto; padding: 0 1.5rem; }
     article { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 2.5rem; }
     .meta { font-size: 0.88rem; color: var(--muted); font-weight: 500; margin-bottom: 0.75rem; }
     .cat { color: var(--accent); font-weight: 700; }
     h1 { font-size: clamp(1.75rem, 3vw, 2.35rem); line-height: 1.22; margin: 0 0 0.9rem 0; }
     .summary { font-size: 1.08rem; color: var(--muted); margin: 0 0 1.5rem 0; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+    .meta-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; padding: 1rem 1.25rem; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); margin-bottom: 1.5rem; }
+    .meta-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .meta-val { font-size: 0.92rem; font-weight: 600; margin-top: 0.15rem; }
+    .pdf-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 0.9rem 1.15rem; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); margin-bottom: 1.5rem; font-size: 0.92rem; }
+    .pdf-btn { display: inline-block; padding: 0.45rem 0.95rem; border-radius: 8px; background: var(--accent); color: #ffffff; text-decoration: none; font-weight: 600; font-size: 0.86rem; }
     h2 { font-size: 1.32rem; margin: 1.85rem 0 0.6rem 0; }
     h3 { font-size: 1.12rem; margin: 1.4rem 0 0.5rem 0; }
     p { margin: 0 0 1.15rem 0; }
+    ul { margin: 0.25rem 0 1.2rem 1.3rem; padding: 0; }
+    li { margin-bottom: 0.4rem; }
     .figure { margin: 1.5rem 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
     .figure img { width: 100%; max-height: 430px; object-fit: cover; display: block; }
     .figure figcaption { padding: 0.7rem 1rem; font-size: 0.86rem; color: var(--muted); border-top: 1px solid var(--border); }
@@ -984,7 +1416,7 @@ function initDynamicStudioPages() {
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="index.html">PRADEEP DHOTE</a>
-      <a class="back-link" href="articles.html">&larr; Back to All Articles</a>
+      <a class="back-link" href="${escapeHtml(backHref)}">&larr; ${escapeHtml(backLabel)}</a>
     </div>
   </header>
   <main>
@@ -994,6 +1426,8 @@ function initDynamicStudioPages() {
       )} &middot; ${escapeHtml(article.readTime)} &middot; ${escapeHtml(article.author || 'Pradeep Dhote')}</div>
       <h1>${escapeHtml(article.title)}</h1>
       <p class="summary">${escapeHtml(article.summary)}</p>
+      ${metaStripHtml}
+      ${pdfHtml}
       ${coverHtml}
       ${bodyHtml}
       ${tagsHtml}
@@ -1005,13 +1439,22 @@ function initDynamicStudioPages() {
   }
 
   function updateAuthButtonUI() {
-    if (!authBtn) return;
-    if (authorToken) {
-      authBtn.textContent = 'Lock Author Studio';
-      authBtn.setAttribute('aria-pressed', 'true');
-    } else {
-      authBtn.textContent = authorConfigured ? 'Unlock Author Studio' : 'Set Author Passcode';
-      authBtn.setAttribute('aria-pressed', 'false');
+    const isOwner = Boolean(authorToken);
+    if (authBtn) {
+      if (isOwner) {
+        authBtn.textContent = 'Lock Author Studio';
+        authBtn.setAttribute('aria-pressed', 'true');
+      } else {
+        authBtn.textContent = authorConfigured ? 'Unlock Author Studio' : 'Set Author Passcode';
+        authBtn.setAttribute('aria-pressed', 'false');
+      }
+    }
+    document.querySelectorAll('[data-owner-only]').forEach((el) => {
+      el.style.display = isOwner ? '' : 'none';
+    });
+    if (!isOwner) {
+      document.getElementById('writeArticleModal')?.classList.remove('active');
+      document.getElementById('writeCaseStudyModal')?.classList.remove('active');
     }
   }
 
@@ -1040,6 +1483,9 @@ function initDynamicStudioPages() {
 
     showStaticBannerIfNeeded();
     updateAuthButtonUI();
+    if (typeof window.__refreshStudioRender === 'function') {
+      window.__refreshStudioRender();
+    }
   }
 
   function openAuthModal(onUnlocked) {
@@ -1050,8 +1496,8 @@ function initDynamicStudioPages() {
       if (authTitle) authTitle.textContent = 'Set Your Author Passcode';
       if (authDesc) {
         authDesc.textContent = staticMode
-          ? 'Create a browser-local passcode (min 6 characters) to write or delete articles in GitHub Pages Static Mode.'
-          : 'Create an author passcode (minimum 6 characters) once to protect writing and deleting articles or videos.';
+          ? 'Owner access: create a browser-local passcode (min 6 characters). Live GitHub Pages updates also require your private GitHub token.'
+          : 'Owner access: create your author passcode (minimum 6 characters) once to protect adding, editing, and deleting content, images, and PDFs.';
       }
       if (authLabel) authLabel.textContent = 'New Author Passcode *';
       if (authInput) authInput.setAttribute('autocomplete', 'new-password');
@@ -1060,7 +1506,7 @@ function initDynamicStudioPages() {
       if (authTitle) authTitle.textContent = 'Unlock Author Studio';
       if (authDesc) {
         authDesc.textContent =
-          'Enter your author passcode to write new posts or delete existing items.';
+          'Owner access: enter your author passcode to add, edit, or delete content and update images or PDFs.';
       }
       if (authLabel) authLabel.textContent = 'Author Passcode *';
       if (authInput) authInput.setAttribute('autocomplete', 'current-password');
@@ -1233,143 +1679,208 @@ function initDynamicStudioPages() {
 
   refreshAuthorStatus();
 
-  /* -------------------- ARTICLES PAGE CONTROLLER -------------------- */
-  if (articlesPage) {
-    let allArticles = [];
-    let activeCategory = 'all';
-    let searchQuery = '';
-    let activeReaderArticle = null;
+  /* -------------------- SHARED GITHUB AUTO-DEPLOY (MEMORY-ONLY TOKEN) -------------------- */
+  function getGitHubToken() {
+    return ghMemoryToken || '';
+  }
 
-    const gridEl = document.getElementById('articlesGrid');
-    const filterRowEl = document.getElementById('articleCategoryFilters');
-    const searchInput = document.getElementById('articleSearchInput');
-    const openGitHubSyncBtn = document.getElementById('openGitHubSyncBtn');
-    const openGitHubSyncLabel = document.getElementById('openGitHubSyncLabel');
-    const githubSyncStatusBar = document.getElementById('githubSyncStatusBar');
-    const githubDeployModal = document.getElementById('githubDeployModal');
-    const githubDeployForm = document.getElementById('githubDeployForm');
-    const ghRepoInput = document.getElementById('ghRepoInput');
-    const ghBranchInput = document.getElementById('ghBranchInput');
-    const ghFilePathInput = document.getElementById('ghFilePathInput');
-    const ghTokenInput = document.getElementById('ghTokenInput');
-    const ghAutoSyncCheckbox = document.getElementById('ghAutoSyncCheckbox');
-    const ghDisconnectBtn = document.getElementById('ghDisconnectBtn');
-    const ghPushNowBtn = document.getElementById('ghPushNowBtn');
-    const ghSaveConnectBtn = document.getElementById('ghSaveConnectBtn');
-    const githubDeployFeedback = document.getElementById('githubDeployFeedback');
+  function setGitHubToken(token) {
+    ghMemoryToken = typeof token === 'string' ? token : '';
+  }
 
-    const exportJsonBtn = document.getElementById('exportArticlesJsonBtn');
-    const openWriteBtn = document.getElementById('openWriteArticleBtn');
-    const writeModal = document.getElementById('writeArticleModal');
-    const writeForm = document.getElementById('writeArticleForm');
-    const writeFeedback = document.getElementById('writeArticleFeedback');
-    const publishBtn = document.getElementById('publishArticleBtn');
-
-    const GH_META_STORAGE_KEY = 'pd_gh_deploy_meta_v1';
-    const GH_SESSION_TOKEN_KEY = 'pd_gh_session_pat_v1';
-    let ghMemoryToken = '';
-
-    function getGitHubToken() {
-      if (ghMemoryToken) return ghMemoryToken;
-      try {
-        const stored = sessionStorage.getItem(GH_SESSION_TOKEN_KEY) || '';
-        if (stored) ghMemoryToken = stored;
-        return stored;
-      } catch (_err) {
-        return '';
-      }
-    }
-
-    function setGitHubToken(token) {
-      ghMemoryToken = token || '';
-      try {
-        if (ghMemoryToken) {
-          sessionStorage.setItem(GH_SESSION_TOKEN_KEY, ghMemoryToken);
-        } else {
-          sessionStorage.removeItem(GH_SESSION_TOKEN_KEY);
-        }
-      } catch (_err) {
-        // Ignore sessionStorage restrictions
-      }
-    }
-
-    window.__clearGitHubTokenSession = () => {
-      setGitHubToken('');
-      updateGitHubButtonUI();
-    };
-
-    function getGitHubMeta() {
-      const saved = readLocalJson(GH_META_STORAGE_KEY, null);
-      if (saved && typeof saved === 'object') {
-        return {
-          repo: typeof saved.repo === 'string' ? saved.repo : '',
-          branch: typeof saved.branch === 'string' && saved.branch ? saved.branch : 'main',
-          filePath:
-            typeof saved.filePath === 'string' && saved.filePath
-              ? saved.filePath
-              : 'public/data/articles.json',
-          autoSync: saved.autoSync !== false,
-        };
-      }
+  function getGitHubMeta(defaultFilePath) {
+    const saved = readLocalJson(GH_META_STORAGE_KEY, null);
+    if (saved && typeof saved === 'object') {
       return {
-        repo: '',
-        branch: 'main',
-        filePath: 'public/data/articles.json',
-        autoSync: true,
+        repo: typeof saved.repo === 'string' ? saved.repo : '',
+        branch: typeof saved.branch === 'string' && saved.branch ? saved.branch : 'main',
+        filePath:
+          typeof saved.filePath === 'string' && saved.filePath
+            ? saved.filePath
+            : defaultFilePath,
+        autoSync: saved.autoSync !== false,
       };
     }
+    return {
+      repo: '',
+      branch: 'main',
+      filePath: defaultFilePath,
+      autoSync: true,
+    };
+  }
 
-    function saveGitHubMeta(meta) {
-      writeLocalJson(GH_META_STORAGE_KEY, meta);
+  function saveGitHubMeta(meta) {
+    writeLocalJson(GH_META_STORAGE_KEY, meta);
+  }
+
+  function isValidGitHubRepo(repo) {
+    return /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo);
+  }
+
+  function isValidGitHubBranch(branch) {
+    return /^[A-Za-z0-9._/-]{1,80}$/.test(branch) && !branch.includes('..');
+  }
+
+  function isValidGitHubJsonPath(filePath) {
+    return (
+      /^[A-Za-z0-9._/-]{3,180}\.json$/i.test(filePath) &&
+      !filePath.startsWith('/') &&
+      !filePath.includes('..')
+    );
+  }
+
+  function isValidGitHubRepoPath(filePath) {
+    return (
+      /^[A-Za-z0-9._/-]{3,200}\.(json|pdf)$/i.test(filePath) &&
+      !filePath.startsWith('/') &&
+      !filePath.includes('..')
+    );
+  }
+
+  async function pushRepoFileToGitHub(repo, branch, filePath, base64Content, commitMessage, attempt = 1) {
+    const token = getGitHubToken();
+    if (!isValidGitHubRepo(repo) || !isValidGitHubBranch(branch) || !isValidGitHubRepoPath(filePath)) {
+      throw new Error('Please configure a valid GitHub repository, branch, and file path.');
+    }
+    if (!token) {
+      throw new Error('GitHub Personal Access Token is missing for this page session.');
     }
 
-    function isValidGitHubRepo(repo) {
-      return /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo);
-    }
+    const encodedPath = filePath
+      .split('/')
+      .map((seg) => encodeURIComponent(seg))
+      .join('/');
+    const apiBase = `https://api.github.com/repos/${repo}/contents/${encodedPath}`;
+    const headers = {
+      Accept: 'application/vnd.github+json',
+      Authorization: `Bearer ${token}`,
+      'X-GitHub-Api-Version': '2022-11-28',
+    };
 
-    function isValidGitHubBranch(branch) {
-      return /^[A-Za-z0-9._/-]{1,80}$/.test(branch) && !branch.includes('..');
-    }
-
-    function isValidGitHubFilePath(filePath) {
-      return (
-        /^[A-Za-z0-9._/-]{3,180}\.json$/i.test(filePath) &&
-        !filePath.startsWith('/') &&
-        !filePath.includes('..')
-      );
-    }
-
-    function utf8ToBase64(str) {
-      const bytes = new TextEncoder().encode(str);
-      let binary = '';
-      const chunkSize = 0x8000;
-      for (let i = 0; i < bytes.length; i += chunkSize) {
-        binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+    let existingSha;
+    const getRes = await fetch(`${apiBase}?ref=${encodeURIComponent(branch)}`, { headers });
+    if (getRes.ok) {
+      const fileData = await getRes.json();
+      if (fileData && typeof fileData.sha === 'string') {
+        existingSha = fileData.sha;
       }
-      return btoa(binary);
+    } else if (getRes.status !== 404) {
+      const errData = await getRes.json().catch(() => ({}));
+      throw new Error(errData.message || `GitHub lookup failed (${getRes.status}).`);
     }
 
-    function updateGitHubButtonUI() {
-      const meta = getGitHubMeta();
+    const putRes = await fetch(apiBase, {
+      method: 'PUT',
+      headers: {
+        ...headers,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        message: commitMessage.slice(0, 120),
+        content: base64Content,
+        branch,
+        ...(existingSha ? { sha: existingSha } : {}),
+      }),
+    });
+
+    if ((putRes.status === 409 || putRes.status === 422) && attempt === 1) {
+      return pushRepoFileToGitHub(repo, branch, filePath, base64Content, commitMessage, 2);
+    }
+
+    const putData = await putRes.json().catch(() => ({}));
+    if (!putRes.ok) {
+      throw new Error(putData.message || `GitHub commit failed (${putRes.status}).`);
+    }
+
+    const shortSha = putData?.commit?.sha ? putData.commit.sha.slice(0, 7) : 'committed';
+    return { shortSha, repo };
+  }
+
+  async function deleteRepoFileFromGitHub(repo, branch, filePath, commitMessage) {
+    const token = getGitHubToken();
+    if (!token || !isValidGitHubRepo(repo) || !isValidGitHubBranch(branch) || !isValidGitHubRepoPath(filePath)) {
+      return;
+    }
+    const encodedPath = filePath.split('/').map((seg) => encodeURIComponent(seg)).join('/');
+    const apiBase = `https://api.github.com/repos/${repo}/contents/${encodedPath}`;
+    const headers = {
+      Accept: 'application/vnd.github+json',
+      Authorization: `Bearer ${token}`,
+      'X-GitHub-Api-Version': '2022-11-28',
+    };
+    const getRes = await fetch(`${apiBase}?ref=${encodeURIComponent(branch)}`, { headers });
+    if (!getRes.ok) return;
+    const fileData = await getRes.json().catch(() => ({}));
+    if (!fileData || typeof fileData.sha !== 'string') return;
+    await fetch(apiBase, {
+      method: 'DELETE',
+      headers: { ...headers, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: commitMessage.slice(0, 120),
+        sha: fileData.sha,
+        branch,
+      }),
+    });
+  }
+
+  function createGitHubSyncController(config) {
+    const openBtn = document.getElementById('openGitHubSyncBtn');
+    const openLabel = document.getElementById('openGitHubSyncLabel');
+    const statusBar = document.getElementById('githubSyncStatusBar');
+    const modal = document.getElementById('githubDeployModal');
+    const form = document.getElementById('githubDeployForm');
+    const repoInput = document.getElementById('ghRepoInput');
+    const branchInput = document.getElementById('ghBranchInput');
+    const filePathInput = document.getElementById('ghFilePathInput');
+    const tokenInput = document.getElementById('ghTokenInput');
+    const autoSyncCheckbox = document.getElementById('ghAutoSyncCheckbox');
+    const disconnectBtn = document.getElementById('ghDisconnectBtn');
+    const pushNowBtn = document.getElementById('ghPushNowBtn');
+    const saveConnectBtn = document.getElementById('ghSaveConnectBtn');
+    const feedbackEl = document.getElementById('githubDeployFeedback');
+
+    function getDefaultPath() {
+      return typeof config.getDefaultFilePath === 'function'
+        ? config.getDefaultFilePath()
+        : config.defaultFilePath;
+    }
+
+    function getEntityLabel() {
+      return typeof config.getEntityLabel === 'function'
+        ? config.getEntityLabel()
+        : config.entityLabel;
+    }
+
+    function getMeta() {
+      return getGitHubMeta(getDefaultPath());
+    }
+
+    function isConnected() {
+      const meta = getMeta();
+      return Boolean(isValidGitHubRepo(meta.repo) && getGitHubToken());
+    }
+
+    function updateButtonUI() {
+      const meta = getMeta();
       const connected = Boolean(isValidGitHubRepo(meta.repo) && getGitHubToken());
-      if (openGitHubSyncLabel) {
-        openGitHubSyncLabel.textContent = connected ? `GitHub: ${meta.repo.split('/')[1]}` : 'GitHub Auto-Deploy';
+      if (openLabel) {
+        openLabel.textContent = connected ? `GitHub: ${meta.repo.split('/')[1]}` : 'GitHub Auto-Deploy';
       }
-      if (ghDisconnectBtn) {
-        ghDisconnectBtn.style.display = meta.repo || getGitHubToken() ? '' : 'none';
+      if (disconnectBtn) {
+        disconnectBtn.style.display = meta.repo || getGitHubToken() ? '' : 'none';
       }
     }
 
-    function renderGitHubStatusBar(type, message, repoForActions) {
-      if (!githubSyncStatusBar) return;
-      githubSyncStatusBar.className = 'github-sync-status-bar';
-      if (type === 'success') githubSyncStatusBar.classList.add('is-success');
-      if (type === 'error') githubSyncStatusBar.classList.add('is-error');
-      githubSyncStatusBar.innerHTML = '';
+    function renderStatusBar(type, message, repoForActions) {
+      if (!statusBar) return;
+      statusBar.className = 'github-sync-status-bar';
+      if (type === 'success') statusBar.classList.add('is-success');
+      if (type === 'error') statusBar.classList.add('is-error');
+      statusBar.innerHTML = '';
 
       const msgSpan = document.createElement('span');
       msgSpan.textContent = message;
-      githubSyncStatusBar.appendChild(msgSpan);
+      statusBar.appendChild(msgSpan);
 
       if (repoForActions && isValidGitHubRepo(repoForActions)) {
         const actionsLink = document.createElement('a');
@@ -1377,94 +1888,613 @@ function initDynamicStudioPages() {
         actionsLink.target = '_blank';
         actionsLink.rel = 'noopener noreferrer';
         actionsLink.textContent = 'View GitHub Pages Build →';
-        githubSyncStatusBar.appendChild(actionsLink);
+        statusBar.appendChild(actionsLink);
       }
 
-      githubSyncStatusBar.style.display = message ? 'flex' : 'none';
+      statusBar.style.display = message ? 'flex' : 'none';
     }
 
-    async function pushArticlesToGitHub(articlesList, commitMessage, attempt = 1) {
-      const meta = getGitHubMeta();
-      const token = getGitHubToken();
-      if (!isValidGitHubRepo(meta.repo) || !isValidGitHubBranch(meta.branch) || !isValidGitHubFilePath(meta.filePath)) {
-        throw new Error('Please configure a valid GitHub repository, branch, and JSON path.');
-      }
-      if (!token) {
-        throw new Error('GitHub Personal Access Token is missing for this session.');
-      }
-
-      const encodedPath = meta.filePath
-        .split('/')
-        .map((seg) => encodeURIComponent(seg))
-        .join('/');
-      const apiBase = `https://api.github.com/repos/${meta.repo}/contents/${encodedPath}`;
-      const headers = {
-        Accept: 'application/vnd.github+json',
-        Authorization: `Bearer ${token}`,
-        'X-GitHub-Api-Version': '2022-11-28',
-      };
-
-      let existingSha;
-      const getRes = await fetch(`${apiBase}?ref=${encodeURIComponent(meta.branch)}`, { headers });
-      if (getRes.ok) {
-        const fileData = await getRes.json();
-        if (fileData && typeof fileData.sha === 'string') {
-          existingSha = fileData.sha;
-        }
-      } else if (getRes.status !== 404) {
-        const errData = await getRes.json().catch(() => ({}));
-        throw new Error(errData.message || `GitHub lookup failed (${getRes.status}).`);
-      }
-
-      const jsonBody = `${JSON.stringify(articlesList, null, 2)}\n`;
-      const putRes = await fetch(apiBase, {
-        method: 'PUT',
-        headers: {
-          ...headers,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          message: commitMessage.slice(0, 120),
-          content: utf8ToBase64(jsonBody),
-          branch: meta.branch,
-          ...(existingSha ? { sha: existingSha } : {}),
-        }),
-      });
-
-      if ((putRes.status === 409 || putRes.status === 422) && attempt === 1) {
-        return pushArticlesToGitHub(articlesList, commitMessage, 2);
-      }
-
-      const putData = await putRes.json().catch(() => ({}));
-      if (!putRes.ok) {
-        throw new Error(putData.message || `GitHub commit failed (${putRes.status}).`);
-      }
-
-      const shortSha = putData?.commit?.sha ? putData.commit.sha.slice(0, 7) : 'committed';
-      return { shortSha, repo: meta.repo };
+    function resolveJsonTargetPath() {
+      const meta = getMeta();
+      const def = getDefaultPath();
+      if (config.lockDefaultPath) return def;
+      return isValidGitHubJsonPath(meta.filePath) ? meta.filePath : def;
     }
 
-    async function maybeAutoSyncToGitHub(commitMessage) {
-      const meta = getGitHubMeta();
-      const token = getGitHubToken();
-      if (!meta.autoSync || !token || !isValidGitHubRepo(meta.repo)) {
-        return;
-      }
+    async function pushJson(list, commitMessage) {
+      const meta = getMeta();
+      const targetPath = resolveJsonTargetPath();
+      const jsonBody = `${JSON.stringify(list, null, 2)}\n`;
+      return pushRepoFileToGitHub(meta.repo, meta.branch, targetPath, utf8ToBase64(jsonBody), commitMessage);
+    }
 
-      renderGitHubStatusBar('', `Syncing article update to ${meta.repo} (${meta.branch})...`, null);
+    async function maybeSyncJson(list, commitMessage) {
+      const meta = getMeta();
+      if (!meta.autoSync || !isConnected()) return false;
+      renderStatusBar('', `Syncing ${getEntityLabel()} update to ${meta.repo} (${meta.branch})...`, null);
       try {
-        const result = await pushArticlesToGitHub(allArticles, commitMessage);
-        renderGitHubStatusBar(
+        const result = await pushJson(list, commitMessage);
+        renderStatusBar(
           'success',
           `Auto-synced to GitHub (${result.shortSha}). GitHub Pages is rebuilding now (~45s).`,
           result.repo
         );
+        return true;
       } catch (err) {
-        renderGitHubStatusBar(
+        renderStatusBar(
           'error',
           `Saved locally, but GitHub sync failed: ${err instanceof Error ? err.message : 'Unknown error'}`,
           meta.repo
         );
+        return false;
+      }
+    }
+
+    async function syncPdfAndJson(repoPdfPath, pdfBytes, list, commitMessage) {
+      const meta = getMeta();
+      if (!meta.autoSync || !isConnected()) return { synced: false };
+      renderStatusBar('', `Uploading PDF & updating ${getEntityLabel()} in ${meta.repo}...`, null);
+      try {
+        await pushRepoFileToGitHub(
+          meta.repo,
+          meta.branch,
+          repoPdfPath,
+          bytesToBase64(pdfBytes),
+          `docs: attach PDF ${repoPdfPath.split('/').pop()}`
+        );
+        const result = await pushJson(list, commitMessage);
+        renderStatusBar(
+          'success',
+          `PDF and catalog committed to GitHub (${result.shortSha}). GitHub Pages is rebuilding (~45s).`,
+          result.repo
+        );
+        return { synced: true, shortSha: result.shortSha };
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : 'Unknown error';
+        renderStatusBar('error', `GitHub sync failed: ${msg}`, meta.repo);
+        return { synced: false, error: msg };
+      }
+    }
+
+    async function removePdfAndSyncJson(repoPdfPath, list, commitMessage) {
+      const meta = getMeta();
+      if (!meta.autoSync || !isConnected()) return false;
+      renderStatusBar('', `Updating ${getEntityLabel()} in ${meta.repo}...`, null);
+      try {
+        if (repoPdfPath) {
+          await deleteRepoFileFromGitHub(
+            meta.repo,
+            meta.branch,
+            repoPdfPath,
+            `docs: remove PDF ${repoPdfPath.split('/').pop()}`
+          ).catch(() => undefined);
+        }
+        const result = await pushJson(list, commitMessage);
+        renderStatusBar(
+          'success',
+          `Updated on GitHub (${result.shortSha}). GitHub Pages is rebuilding (~45s).`,
+          result.repo
+        );
+        return true;
+      } catch (err) {
+        renderStatusBar(
+          'error',
+          `Saved locally, but GitHub sync failed: ${err instanceof Error ? err.message : 'Unknown error'}`,
+          meta.repo
+        );
+        return false;
+      }
+    }
+
+    window.__clearGitHubTokenSession = () => {
+      setGitHubToken('');
+      updateButtonUI();
+    };
+
+    if (openBtn && modal) {
+      openBtn.addEventListener('click', () => {
+        ensureAuthorUnlocked(() => {
+          const meta = getMeta();
+          if (repoInput) repoInput.value = meta.repo;
+          if (branchInput) branchInput.value = meta.branch;
+          if (filePathInput) {
+            filePathInput.value = config.lockDefaultPath ? getDefaultPath() : meta.filePath;
+            filePathInput.readOnly = Boolean(config.lockDefaultPath);
+          }
+          if (tokenInput) tokenInput.value = getGitHubToken();
+          if (autoSyncCheckbox) autoSyncCheckbox.checked = meta.autoSync;
+          setStudioFeedback(feedbackEl, '', '');
+          updateButtonUI();
+          modal.classList.add('active');
+        });
+      });
+    }
+
+    if (form) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const repo = repoInput?.value.trim() || '';
+        const branch = branchInput?.value.trim() || 'main';
+        const filePath = (filePathInput?.value.trim() || getDefaultPath()).replace(/^\/+/, '');
+        const token = tokenInput?.value.trim() || '';
+        const autoSync = autoSyncCheckbox ? autoSyncCheckbox.checked : true;
+
+        if (!isValidGitHubRepo(repo)) {
+          setStudioFeedback(feedbackEl, 'error', 'Enter a valid repository in owner/repo format.');
+          repoInput?.focus();
+          return;
+        }
+        if (!isValidGitHubBranch(branch)) {
+          setStudioFeedback(feedbackEl, 'error', 'Enter a valid branch name (e.g. main).');
+          branchInput?.focus();
+          return;
+        }
+        if (!isValidGitHubJsonPath(filePath)) {
+          setStudioFeedback(feedbackEl, 'error', `File path must end with .json (e.g. ${getDefaultPath()}).`);
+          filePathInput?.focus();
+          return;
+        }
+        if (token.length < 10) {
+          setStudioFeedback(feedbackEl, 'error', 'Enter a valid GitHub Personal Access Token.');
+          tokenInput?.focus();
+          return;
+        }
+
+        if (saveConnectBtn) {
+          saveConnectBtn.disabled = true;
+          saveConnectBtn.textContent = 'Verifying...';
+        }
+        setStudioFeedback(feedbackEl, '', 'Checking GitHub repository access...');
+
+        try {
+          const verifyRes = await fetch(`https://api.github.com/repos/${repo}`, {
+            headers: {
+              Accept: 'application/vnd.github+json',
+              Authorization: `Bearer ${token}`,
+              'X-GitHub-Api-Version': '2022-11-28',
+            },
+          });
+          const repoInfo = await verifyRes.json().catch(() => ({}));
+          if (!verifyRes.ok) {
+            setStudioFeedback(
+              feedbackEl,
+              'error',
+              repoInfo.message || `Unable to access ${repo} (${verifyRes.status}).`
+            );
+            return;
+          }
+          if (repoInfo.permissions && repoInfo.permissions.push === false) {
+            setStudioFeedback(
+              feedbackEl,
+              'error',
+              'Token has read-only access. Grant Contents: Read and write permission.'
+            );
+            return;
+          }
+
+          const existingMeta = getMeta();
+          saveGitHubMeta({
+            repo,
+            branch,
+            filePath: config.lockDefaultPath ? existingMeta.filePath : filePath,
+            autoSync,
+          });
+          setGitHubToken(token);
+          updateButtonUI();
+          setStudioFeedback(
+            feedbackEl,
+            'success',
+            `Connected to ${repo} (${branch}). Changes and PDF uploads will auto-sync during this page session.`
+          );
+          renderStatusBar(
+            'success',
+            `Connected to ${repo} (${branch}) for automatic GitHub Pages updates.`,
+            repo
+          );
+        } catch (_err) {
+          setStudioFeedback(feedbackEl, 'error', 'Network error while verifying GitHub repository.');
+        } finally {
+          if (saveConnectBtn) {
+            saveConnectBtn.disabled = false;
+            saveConnectBtn.textContent = 'Connect GitHub';
+          }
+        }
+      });
+    }
+
+    if (pushNowBtn) {
+      pushNowBtn.addEventListener('click', async () => {
+        const repo = repoInput?.value.trim() || '';
+        const branch = branchInput?.value.trim() || 'main';
+        const filePath = (filePathInput?.value.trim() || getDefaultPath()).replace(/^\/+/, '');
+        const token = tokenInput?.value.trim() || getGitHubToken();
+        const autoSync = autoSyncCheckbox ? autoSyncCheckbox.checked : true;
+
+        if (!isValidGitHubRepo(repo) || !isValidGitHubBranch(branch) || !isValidGitHubJsonPath(filePath) || token.length < 10) {
+          setStudioFeedback(feedbackEl, 'error', 'Please fill in valid repository, branch, path, and token first.');
+          return;
+        }
+
+        const existingMeta = getMeta();
+        saveGitHubMeta({
+          repo,
+          branch,
+          filePath: config.lockDefaultPath ? existingMeta.filePath : filePath,
+          autoSync,
+        });
+        setGitHubToken(token);
+        updateButtonUI();
+
+        pushNowBtn.disabled = true;
+        pushNowBtn.textContent = 'Pushing...';
+        setStudioFeedback(feedbackEl, '', `Committing ${getDefaultPath()} to GitHub...`);
+
+        try {
+          const list = config.getList();
+          const result = await pushJson(list, `chore(${getEntityLabel()}): sync ${list.length} entries via UI`);
+          setStudioFeedback(
+            feedbackEl,
+            'success',
+            `Pushed commit ${result.shortSha} to ${result.repo}. GitHub Pages is now rebuilding.`
+          );
+          renderStatusBar(
+            'success',
+            `Synced ${list.length} ${getEntityLabel()} entries (${result.shortSha}). GitHub Pages deploy triggered.`,
+            result.repo
+          );
+        } catch (err) {
+          setStudioFeedback(
+            feedbackEl,
+            'error',
+            err instanceof Error ? err.message : 'Unable to push to GitHub.'
+          );
+        } finally {
+          pushNowBtn.disabled = false;
+          pushNowBtn.textContent = 'Push & Deploy Now';
+        }
+      });
+    }
+
+    if (disconnectBtn) {
+      disconnectBtn.addEventListener('click', () => {
+        saveGitHubMeta({ repo: '', branch: 'main', filePath: getDefaultPath(), autoSync: true });
+        setGitHubToken('');
+        if (repoInput) repoInput.value = '';
+        if (tokenInput) tokenInput.value = '';
+        updateButtonUI();
+        setStudioFeedback(feedbackEl, 'success', 'GitHub Auto-Deploy disconnected.');
+        renderStatusBar('', '', null);
+      });
+    }
+
+    return {
+      updateButtonUI,
+      renderStatusBar,
+      maybeSyncJson,
+      syncPdfAndJson,
+      removePdfAndSyncJson,
+      isConnected,
+    };
+  }
+
+  /* -------------------- SHARED DATA & PDF HELPERS -------------------- */
+  function getEntryOrderTimestamp(item) {
+    if (!item || typeof item !== 'object') return 0;
+    const added = item.addedAt ? Date.parse(item.addedAt) : Number.NaN;
+    if (!Number.isNaN(added)) return added;
+    const created = item.createdAt ? Date.parse(item.createdAt) : Number.NaN;
+    if (!Number.isNaN(created)) return created;
+    const published = item.publishedAt ? Date.parse(item.publishedAt) : Number.NaN;
+    return Number.isNaN(published) ? 0 : published;
+  }
+
+  function sortNewestEntryFirst(items) {
+    return items
+      .map((item, index) => ({ item, index }))
+      .sort((a, b) => {
+        const diff = getEntryOrderTimestamp(b.item) - getEntryOrderTimestamp(a.item);
+        if (diff !== 0) return diff;
+        const pubA = a.item && a.item.publishedAt ? Date.parse(a.item.publishedAt) : 0;
+        const pubB = b.item && b.item.publishedAt ? Date.parse(b.item.publishedAt) : 0;
+        const pubDiff = (Number.isNaN(pubB) ? 0 : pubB) - (Number.isNaN(pubA) ? 0 : pubA);
+        if (pubDiff !== 0) return pubDiff;
+        return a.index - b.index;
+      })
+      .map((entry) => entry.item);
+  }
+
+  async function fetchArticlesList() {
+    let loadedFromBackend = false;
+    let list = [];
+    try {
+      const res = await fetch('/api/articles');
+      if (isJsonResponse(res)) {
+        const data = await res.json();
+        list = Array.isArray(data.articles) ? data.articles : [];
+        loadedFromBackend = true;
+      }
+    } catch (_err) {
+      loadedFromBackend = false;
+    }
+
+    if (!loadedFromBackend) {
+      staticMode = true;
+      showStaticBannerIfNeeded();
+      let base = [];
+      try {
+        const staticRes = await fetch(`data/articles.json?v=${Date.now()}`, { cache: 'no-store' });
+        if (isJsonResponse(staticRes)) {
+          const parsed = await staticRes.json();
+          if (Array.isArray(parsed)) base = parsed;
+        }
+      } catch (_err) {
+        base = [];
+      }
+      const custom = readLocalJson(STATIC_ARTICLES_KEY, []);
+      const deletedIds = new Set(readLocalJson(STATIC_DELETED_ARTICLES_KEY, []));
+      const byId = new Map();
+      [...base, ...(Array.isArray(custom) ? custom : [])].forEach((art) => {
+        if (art && typeof art.id === 'string' && !deletedIds.has(art.id)) {
+          byId.set(art.id, art);
+        }
+      });
+      list = Array.from(byId.values());
+    }
+
+    return sortNewestEntryFirst(list);
+  }
+
+  async function fetchCaseStudiesList() {
+    let loadedFromBackend = false;
+    let list = [];
+    try {
+      const res = await fetch('/api/case-studies');
+      if (isJsonResponse(res)) {
+        const data = await res.json();
+        list = Array.isArray(data.caseStudies) ? data.caseStudies : [];
+        loadedFromBackend = true;
+      }
+    } catch (_err) {
+      loadedFromBackend = false;
+    }
+
+    if (!loadedFromBackend) {
+      staticMode = true;
+      showStaticBannerIfNeeded();
+      let base = [];
+      try {
+        const staticRes = await fetch(`data/case-studies.json?v=${Date.now()}`, { cache: 'no-store' });
+        if (isJsonResponse(staticRes)) {
+          const parsed = await staticRes.json();
+          if (Array.isArray(parsed)) base = parsed;
+        }
+      } catch (_err) {
+        base = [];
+      }
+      const custom = readLocalJson(STATIC_CASE_STUDIES_KEY, []);
+      const deletedIds = new Set(readLocalJson(STATIC_DELETED_CASE_STUDIES_KEY, []));
+      const byId = new Map();
+      [...base, ...(Array.isArray(custom) ? custom : [])].forEach((item) => {
+        if (item && typeof item.id === 'string' && !deletedIds.has(item.id)) {
+          byId.set(item.id, item);
+        }
+      });
+      list = Array.from(byId.values());
+    }
+
+    return sortNewestEntryFirst(list);
+  }
+
+  function upsertLocalRecord(storageKey, record) {
+    const existing = readLocalJson(storageKey, []);
+    const arr = Array.isArray(existing) ? existing.filter((it) => it && it.id !== record.id) : [];
+    return writeLocalJson(storageKey, [record, ...arr]);
+  }
+
+  async function attachPdfToRecord({ kind, id, file, list, ghSync }) {
+    const validationErr = await validatePdfFile(file);
+    if (validationErr) return { ok: false, error: validationErr };
+
+    const isArticle = kind === 'article';
+    const prefix = isArticle ? 'art' : 'cs';
+    const storedName = `${prefix}-${id}.pdf`;
+    const pdfPath = `assets/documents/${storedName}`;
+    const repoPdfPath = `public/${pdfPath}`;
+    const storageKey = isArticle ? STATIC_ARTICLES_KEY : STATIC_CASE_STUDIES_KEY;
+    const responseKey = isArticle ? 'article' : 'caseStudy';
+    const endpoint = isArticle
+      ? `/api/articles/${encodeURIComponent(id)}/pdf`
+      : `/api/case-studies/${encodeURIComponent(id)}/pdf`;
+
+    if (staticMode) {
+      const target = list.find((item) => item.id === id);
+      if (!target) return { ok: false, error: 'Document not found.' };
+      const bytes = await readFileAsBytes(file);
+      const prevBlob = sessionPdfBlobUrls.get(pdfPath);
+      if (prevBlob) URL.revokeObjectURL(prevBlob);
+      sessionPdfBlobUrls.set(pdfPath, URL.createObjectURL(file));
+
+      const updated = {
+        ...target,
+        pdfPath,
+        pdfName: file.name.replace(/[^a-zA-Z0-9._ -]/g, '_').slice(0, 100) || storedName,
+        pdfSizeBytes: file.size,
+        pdfUpdatedAt: new Date().toISOString(),
+      };
+      upsertLocalRecord(storageKey, updated);
+      const nextList = list.map((item) => (item.id === id ? updated : item));
+
+      if (ghSync && ghSync.isConnected()) {
+        const syncRes = await ghSync.syncPdfAndJson(
+          repoPdfPath,
+          bytes,
+          nextList,
+          `docs(${kind}): attach PDF to "${updated.title.slice(0, 50)}"`
+        );
+        if (syncRes.synced) {
+          return {
+            ok: true,
+            record: updated,
+            nextList,
+            message: `PDF attached and committed to GitHub (${syncRes.shortSha}).`,
+          };
+        }
+        return {
+          ok: true,
+          record: updated,
+          nextList,
+          message: `PDF previewed locally, but GitHub upload failed: ${syncRes.error || 'check token/permissions'}.`,
+        };
+      }
+
+      return {
+        ok: true,
+        record: updated,
+        nextList,
+        message: `PDF ready for preview in this session. Connect GitHub Auto-Deploy to commit public/assets/documents/${storedName} to your live site.`,
+      };
+    }
+
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${authorToken}`,
+        'Content-Type': 'application/pdf',
+        'X-Document-Filename': encodeURIComponent(file.name),
+      },
+      body: file,
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 401) {
+      authorToken = null;
+      updateAuthButtonUI();
+      return { ok: false, unauthorized: true, error: 'Author session expired. Please unlock Author Studio again.' };
+    }
+    if (!res.ok || !data[responseKey]) {
+      return { ok: false, error: data.error || 'Unable to upload PDF right now.' };
+    }
+
+    const updated = data[responseKey];
+    const nextList = list.map((item) => (item.id === id ? updated : item));
+    if (ghSync && ghSync.isConnected()) {
+      const bytes = await readFileAsBytes(file);
+      await ghSync.syncPdfAndJson(
+        repoPdfPath,
+        bytes,
+        nextList,
+        `docs(${kind}): attach PDF to "${updated.title.slice(0, 50)}"`
+      );
+    }
+    return { ok: true, record: updated, nextList, message: `Attached ${updated.pdfName || 'PDF'}.` };
+  }
+
+  async function removePdfFromRecord({ kind, id, list, ghSync }) {
+    const isArticle = kind === 'article';
+    const storageKey = isArticle ? STATIC_ARTICLES_KEY : STATIC_CASE_STUDIES_KEY;
+    const responseKey = isArticle ? 'article' : 'caseStudy';
+    const endpoint = isArticle
+      ? `/api/articles/${encodeURIComponent(id)}/pdf`
+      : `/api/case-studies/${encodeURIComponent(id)}/pdf`;
+    const target = list.find((item) => item.id === id);
+    const oldPdfPath = target?.pdfPath || '';
+    const repoPdfPath = oldPdfPath.startsWith('assets/documents/') ? `public/${oldPdfPath}` : '';
+
+    if (staticMode) {
+      if (!target) return { ok: false, error: 'Document not found.' };
+      if (oldPdfPath && sessionPdfBlobUrls.has(oldPdfPath)) {
+        URL.revokeObjectURL(sessionPdfBlobUrls.get(oldPdfPath));
+        sessionPdfBlobUrls.delete(oldPdfPath);
+      }
+      const updated = { ...target };
+      delete updated.pdfPath;
+      delete updated.pdfName;
+      delete updated.pdfSizeBytes;
+      delete updated.pdfUpdatedAt;
+      upsertLocalRecord(storageKey, updated);
+      const nextList = list.map((item) => (item.id === id ? updated : item));
+      if (ghSync && ghSync.isConnected()) {
+        await ghSync.removePdfAndSyncJson(
+          repoPdfPath,
+          nextList,
+          `docs(${kind}): remove PDF from "${updated.title.slice(0, 50)}"`
+        );
+      }
+      return { ok: true, record: updated, nextList, message: 'Attached PDF removed.' };
+    }
+
+    const res = await fetch(endpoint, {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${authorToken}` },
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 401) {
+      authorToken = null;
+      updateAuthButtonUI();
+      return { ok: false, unauthorized: true, error: 'Author session expired.' };
+    }
+    if (!res.ok || !data[responseKey]) {
+      return { ok: false, error: data.error || 'Unable to remove attached PDF.' };
+    }
+    const updated = data[responseKey];
+    const nextList = list.map((item) => (item.id === id ? updated : item));
+    if (ghSync && ghSync.isConnected()) {
+      await ghSync.removePdfAndSyncJson(
+        repoPdfPath,
+        nextList,
+        `docs(${kind}): remove PDF from "${updated.title.slice(0, 50)}"`
+      );
+    }
+    return { ok: true, record: updated, nextList, message: 'Attached PDF removed.' };
+  }
+
+  /* -------------------- ARTICLES PAGE CONTROLLER -------------------- */
+  if (articlesPage) {
+    let allArticles = [];
+    let activeCategory = 'all';
+    let searchQuery = '';
+    let activeReaderArticle = null;
+
+    let selectedNewArticlePdf = null;
+    let editingArticleId = null;
+
+    const gridEl = document.getElementById('articlesGrid');
+    const filterRowEl = document.getElementById('articleCategoryFilters');
+    const searchInput = document.getElementById('articleSearchInput');
+
+    const exportJsonBtn = document.getElementById('exportArticlesJsonBtn');
+    const openWriteBtn = document.getElementById('openWriteArticleBtn');
+    const writeModal = document.getElementById('writeArticleModal');
+    const writeModalTitle = document.getElementById('writeArticleModalTitle');
+    const writeForm = document.getElementById('writeArticleForm');
+    const writeFeedback = document.getElementById('writeArticleFeedback');
+    const publishBtn = document.getElementById('publishArticleBtn');
+
+    const articlePdfFileInput = document.getElementById('articlePdfFileInput');
+    const articlePdfFileLabel = document.getElementById('articlePdfFileLabel');
+    const articlePdfClearBtn = document.getElementById('articlePdfClearBtn');
+
+    const ghSync = createGitHubSyncController({
+      defaultFilePath: 'public/data/articles.json',
+      entityLabel: 'articles',
+      getList: () => allArticles,
+    });
+
+    function setSelectedNewArticlePdf(file, existingName) {
+      selectedNewArticlePdf = file || null;
+      if (articlePdfFileLabel) {
+        if (selectedNewArticlePdf) {
+          articlePdfFileLabel.textContent = `${selectedNewArticlePdf.name} (${formatFileSize(selectedNewArticlePdf.size)})`;
+        } else if (existingName) {
+          articlePdfFileLabel.textContent = `Current PDF: ${existingName} (pick a new file to replace, or leave blank to keep).`;
+        } else {
+          articlePdfFileLabel.textContent = 'No PDF selected (optional).';
+        }
+      }
+      if (articlePdfClearBtn) {
+        articlePdfClearBtn.style.display = selectedNewArticlePdf ? '' : 'none';
+      }
+      if (!selectedNewArticlePdf && articlePdfFileInput) {
+        articlePdfFileInput.value = '';
       }
     }
 
@@ -1496,11 +2526,21 @@ function initDynamicStudioPages() {
     const readerMeta = document.getElementById('readerMetaLine');
     const readerTitle = document.getElementById('readerTitle');
     const readerSummary = document.getElementById('readerSummary');
+    const readerPdfBar = document.getElementById('readerPdfBar');
+    const readerPdfName = document.getElementById('readerPdfName');
+    const readerPdfMeta = document.getElementById('readerPdfMeta');
+    const readerPdfOpenBtn = document.getElementById('readerPdfOpenBtn');
+    const readerPdfDownloadBtn = document.getElementById('readerPdfDownloadBtn');
+    const readerPdfUploadTriggerBtn = document.getElementById('readerPdfUploadTriggerBtn');
+    const readerPdfFileInput = document.getElementById('readerPdfFileInput');
+    const readerPdfFeedback = document.getElementById('readerPdfFeedback');
     const readerCoverFigure = document.getElementById('readerCoverFigure');
     const readerCoverImg = document.getElementById('readerCoverImg');
     const readerCoverCaption = document.getElementById('readerCoverCaption');
     const readerBody = document.getElementById('readerBody');
     const readerTags = document.getElementById('readerTags');
+    const readerOpenFullPageLink = document.getElementById('readerOpenFullPageLink');
+    const readerEditArticleBtn = document.getElementById('readerEditArticleBtn');
     const copyLinkBtn = document.getElementById('copyArticleLinkBtn');
     const downloadHtmlBtn = document.getElementById('downloadArticleHtmlBtn');
     const readerShareFeedback = document.getElementById('readerShareFeedback');
@@ -1517,25 +2557,101 @@ function initDynamicStudioPages() {
       }
     }
 
-    function insertTextAtCursor(textarea, snippet) {
-      if (!textarea) return;
-      const start = typeof textarea.selectionStart === 'number' ? textarea.selectionStart : textarea.value.length;
-      const end = typeof textarea.selectionEnd === 'number' ? textarea.selectionEnd : textarea.value.length;
-      const before = textarea.value.slice(0, start);
-      const after = textarea.value.slice(end);
-      const prefix = before.length > 0 && !before.endsWith('\n\n') ? (before.endsWith('\n') ? '\n' : '\n\n') : '';
-      const suffix = after.length > 0 && !after.startsWith('\n\n') ? (after.startsWith('\n') ? '\n' : '\n\n') : '';
-      const inserted = `${prefix}${snippet}${suffix}`;
-      textarea.value = `${before}${inserted}${after}`;
-      const cursorPos = before.length + inserted.length;
-      textarea.focus();
-      textarea.setSelectionRange(cursorPos, cursorPos);
+    const articleMediaManager = createInlineImagesManager({
+      textarea: contentTextarea,
+      container: document.getElementById('articleInlineImagesManager'),
+      panel: inlineImgPanel,
+      panelTitleEl: document.getElementById('inlineImagePanelTitle'),
+      urlInput: inlineImgUrlInput,
+      captionInput: inlineImgCaptionInput,
+      confirmBtn: confirmInsertImgBtn,
+      cancelBtn: cancelInlineImgBtn,
+      placeholderPanel,
+      feedbackEl: writeFeedback,
+      defaultInsertTitle: 'Insert Image at Cursor',
+      defaultInsertBtnLabel: 'Insert Image Block',
+    });
+
+    function openArticleModal(existingArticle) {
+      editingArticleId = existingArticle ? existingArticle.id : null;
+      if (writeModalTitle) {
+        writeModalTitle.textContent = existingArticle ? 'Edit Article' : 'Write New Article';
+      }
+      if (publishBtn) {
+        publishBtn.textContent = existingArticle ? 'Save Changes' : 'Publish Article';
+      }
+      if (writeForm) writeForm.reset();
+      const titleField = document.getElementById('articleTitleInput');
+      const categoryField = document.getElementById('articleCategoryInput');
+      const tagsField = document.getElementById('articleTagsInput');
+      const summaryField = document.getElementById('articleSummaryInput');
+      if (existingArticle) {
+        if (titleField) titleField.value = existingArticle.title || '';
+        if (categoryField) categoryField.value = existingArticle.category || '';
+        if (tagsField) tagsField.value = Array.isArray(existingArticle.tags) ? existingArticle.tags.join(', ') : '';
+        if (summaryField) summaryField.value = existingArticle.summary || '';
+        if (coverUrlInput) coverUrlInput.value = existingArticle.coverImage || '';
+        if (coverCaptionInput) coverCaptionInput.value = existingArticle.coverCaption || '';
+        if (contentTextarea) contentTextarea.value = existingArticle.content || '';
+        updateCoverPreview(existingArticle.coverImage || '');
+        setSelectedNewArticlePdf(null, existingArticle.pdfName || '');
+      } else {
+        updateCoverPreview('');
+        setSelectedNewArticlePdf(null, '');
+      }
+      articleMediaManager.clearReplaceMode();
+      articleMediaManager.render();
+      if (inlineImgPanel) inlineImgPanel.style.display = 'none';
+      if (placeholderPanel) placeholderPanel.style.display = 'none';
+      setStudioFeedback(writeFeedback, '', '');
+      writeModal?.classList.add('active');
+      if (titleField) setTimeout(() => titleField.focus(), 50);
+    }
+
+    function updateReaderPdfBar(article) {
+      if (!readerPdfBar || !article) return;
+      const pdfUrl = resolveDocumentPdfUrl(article);
+      const hasPdf = Boolean(pdfUrl);
+      const isAuthor = Boolean(authorToken);
+      readerPdfBar.style.display = hasPdf || isAuthor ? 'flex' : 'none';
+      if (readerPdfName) {
+        readerPdfName.textContent = hasPdf ? article.pdfName || 'Attached PDF' : 'No PDF attached yet';
+      }
+      if (readerPdfMeta) {
+        if (hasPdf) {
+          const parts = [];
+          if (article.pdfSizeBytes) parts.push(formatFileSize(article.pdfSizeBytes));
+          if (article.pdfUpdatedAt) parts.push(`Updated ${formatDisplayDate(article.pdfUpdatedAt)}`);
+          readerPdfMeta.textContent = parts.join(' · ') || 'PDF Document';
+        } else {
+          readerPdfMeta.textContent = 'Attach a supporting PDF (up to 10 MB) for readers to download.';
+        }
+      }
+      if (readerPdfOpenBtn) {
+        readerPdfOpenBtn.style.display = hasPdf ? '' : 'none';
+        if (hasPdf) readerPdfOpenBtn.href = pdfUrl;
+      }
+      if (readerPdfDownloadBtn) {
+        readerPdfDownloadBtn.style.display = hasPdf ? '' : 'none';
+        if (hasPdf) {
+          readerPdfDownloadBtn.href = pdfUrl;
+          readerPdfDownloadBtn.setAttribute('download', article.pdfName || `${slugifyFilename(article.title)}.pdf`);
+        }
+      }
+      if (readerPdfUploadTriggerBtn) {
+        readerPdfUploadTriggerBtn.style.display = isAuthor ? '' : 'none';
+        readerPdfUploadTriggerBtn.textContent = hasPdf ? 'Replace PDF' : 'Attach PDF';
+      }
+      if (readerEditArticleBtn) {
+        readerEditArticleBtn.style.display = isAuthor ? '' : 'none';
+      }
     }
 
     function openArticleReader(article) {
       if (!readerModal || !readerTitle || !readerBody || !readerMeta) return;
       activeReaderArticle = article;
       setStudioFeedback(readerShareFeedback, '', '');
+      setStudioFeedback(readerPdfFeedback, '', '');
       readerMeta.innerHTML = '';
 
       const catSpan = document.createElement('span');
@@ -1566,6 +2682,10 @@ function initDynamicStudioPages() {
       readerMeta.append(catSpan, sep1, dateSpan, sep2, readSpan, sep3, authorSpan);
       readerTitle.textContent = article.title;
       if (readerSummary) readerSummary.textContent = article.summary;
+      if (readerOpenFullPageLink) {
+        readerOpenFullPageLink.href = `case-study.html?type=article&id=${encodeURIComponent(article.id)}`;
+      }
+      updateReaderPdfBar(article);
 
       const cleanCover = sanitizeArticleImageSrc(article.coverImage || '');
       if (readerCoverFigure && readerCoverImg && readerCoverCaption) {
@@ -1643,7 +2763,7 @@ function initDynamicStudioPages() {
         allArticles = allArticles.filter((item) => item.id !== id);
         renderArticleFilters();
         renderArticles();
-        await maybeAutoSyncToGitHub(commitSummary);
+        await ghSync.maybeSyncJson(allArticles, commitSummary);
         return;
       }
 
@@ -1666,7 +2786,7 @@ function initDynamicStudioPages() {
         allArticles = allArticles.filter((item) => item.id !== id);
         renderArticleFilters();
         renderArticles();
-        await maybeAutoSyncToGitHub(commitSummary);
+        await ghSync.maybeSyncJson(allArticles, commitSummary);
       } catch (_err) {
         if (feedbackTarget) feedbackTarget.textContent = 'Network error deleting article.';
       }
@@ -1710,8 +2830,9 @@ function initDynamicStudioPages() {
         actionBtn.className = 'studio-btn studio-btn-primary';
         if (allArticles.length === 0) {
           actionBtn.textContent = 'Write First Article';
+          actionBtn.style.display = authorToken ? '' : 'none';
           actionBtn.addEventListener('click', () => {
-            ensureAuthorUnlocked(() => writeModal?.classList.add('active'));
+            ensureAuthorUnlocked(() => openArticleModal(null));
           });
         } else {
           actionBtn.textContent = 'Show All Articles';
@@ -1743,6 +2864,7 @@ function initDynamicStudioPages() {
           thumbImg.src = cleanCover;
           thumbImg.alt = article.coverCaption || article.title;
           thumbImg.loading = 'lazy';
+          thumbImg.referrerPolicy = 'no-referrer';
           thumbWrap.appendChild(thumbImg);
           topWrap.appendChild(thumbWrap);
         }
@@ -1769,6 +2891,13 @@ function initDynamicStudioPages() {
         readSpan.textContent = article.readTime;
 
         metaLine.append(catSpan, dot1, dateSpan, dot2, readSpan);
+        const pdfUrl = resolveDocumentPdfUrl(article);
+        if (pdfUrl) {
+          const pdfBadge = document.createElement('span');
+          pdfBadge.className = 'doc-pdf-badge';
+          pdfBadge.textContent = 'PDF';
+          metaLine.appendChild(pdfBadge);
+        }
 
         const titleEl = document.createElement('h2');
         titleEl.className = 'editorial-card-title';
@@ -1790,50 +2919,77 @@ function initDynamicStudioPages() {
         const footerEl = document.createElement('div');
         footerEl.className = 'editorial-card-footer';
 
+        const leftActions = document.createElement('div');
+        leftActions.className = 'doc-card-actions';
+
         const readBtn = document.createElement('button');
         readBtn.type = 'button';
         readBtn.className = 'studio-btn studio-btn-secondary';
         readBtn.textContent = 'Read Article';
         readBtn.addEventListener('click', () => openArticleReader(article));
+        leftActions.appendChild(readBtn);
 
-        const deleteControls = document.createElement('div');
-        deleteControls.className = 'delete-confirm-inline';
+        const fullPageLink = document.createElement('a');
+        fullPageLink.className = 'studio-btn studio-btn-secondary';
+        fullPageLink.href = `case-study.html?type=article&id=${encodeURIComponent(article.id)}`;
+        fullPageLink.textContent = 'Full Page';
+        fullPageLink.title = 'Open article in full-page view with embedded PDF section';
+        leftActions.appendChild(fullPageLink);
 
-        const deleteBtn = document.createElement('button');
-        deleteBtn.type = 'button';
-        deleteBtn.className = 'studio-btn studio-btn-danger';
-        deleteBtn.textContent = 'Delete';
-        deleteBtn.setAttribute('aria-label', `Delete article ${article.title}`);
+        footerEl.appendChild(leftActions);
 
-        deleteBtn.addEventListener('click', () => {
-          ensureAuthorUnlocked(() => {
-            deleteControls.innerHTML = '';
+        if (authorToken) {
+          const authorActions = document.createElement('div');
+          authorActions.className = 'doc-card-author-actions';
 
-            const confirmBtn = document.createElement('button');
-            confirmBtn.type = 'button';
-            confirmBtn.className = 'studio-btn studio-btn-danger';
-            confirmBtn.textContent = 'Confirm';
-            confirmBtn.addEventListener('click', () => {
-              confirmBtn.disabled = true;
-              confirmBtn.textContent = 'Deleting...';
-              deleteArticle(article.id, null);
-            });
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'studio-btn studio-btn-secondary';
+          editBtn.textContent = 'Edit';
+          editBtn.setAttribute('aria-label', `Edit article ${article.title}`);
+          editBtn.addEventListener('click', () => ensureAuthorUnlocked(() => openArticleModal(article)));
+          authorActions.appendChild(editBtn);
 
-            const cancelBtn = document.createElement('button');
-            cancelBtn.type = 'button';
-            cancelBtn.className = 'studio-btn studio-btn-secondary';
-            cancelBtn.textContent = 'Cancel';
-            cancelBtn.addEventListener('click', () => {
+          const deleteControls = document.createElement('div');
+          deleteControls.className = 'delete-confirm-inline';
+
+          const deleteBtn = document.createElement('button');
+          deleteBtn.type = 'button';
+          deleteBtn.className = 'studio-btn studio-btn-danger';
+          deleteBtn.textContent = 'Delete';
+          deleteBtn.setAttribute('aria-label', `Delete article ${article.title}`);
+
+          deleteBtn.addEventListener('click', () => {
+            ensureAuthorUnlocked(() => {
               deleteControls.innerHTML = '';
-              deleteControls.appendChild(deleteBtn);
+
+              const confirmBtn = document.createElement('button');
+              confirmBtn.type = 'button';
+              confirmBtn.className = 'studio-btn studio-btn-danger';
+              confirmBtn.textContent = 'Confirm';
+              confirmBtn.addEventListener('click', () => {
+                confirmBtn.disabled = true;
+                confirmBtn.textContent = 'Deleting...';
+                deleteArticle(article.id, null);
+              });
+
+              const cancelBtn = document.createElement('button');
+              cancelBtn.type = 'button';
+              cancelBtn.className = 'studio-btn studio-btn-secondary';
+              cancelBtn.textContent = 'Cancel';
+              cancelBtn.addEventListener('click', () => {
+                deleteControls.innerHTML = '';
+                deleteControls.appendChild(deleteBtn);
+              });
+
+              deleteControls.append(confirmBtn, cancelBtn);
             });
-
-            deleteControls.append(confirmBtn, cancelBtn);
           });
-        });
 
-        deleteControls.appendChild(deleteBtn);
-        footerEl.append(readBtn, deleteControls);
+          deleteControls.appendChild(deleteBtn);
+          authorActions.appendChild(deleteControls);
+          footerEl.appendChild(authorActions);
+        }
 
         card.append(topWrap, footerEl);
         gridEl.appendChild(card);
@@ -1841,217 +2997,105 @@ function initDynamicStudioPages() {
     }
 
     async function loadArticles() {
-      let loadedFromBackend = false;
-      try {
-        const res = await fetch('/api/articles');
-        if (isJsonResponse(res)) {
-          const data = await res.json();
-          allArticles = Array.isArray(data.articles) ? data.articles : [];
-          loadedFromBackend = true;
-        }
-      } catch (_err) {
-        loadedFromBackend = false;
-      }
-
-      if (!loadedFromBackend) {
-        staticMode = true;
-        showStaticBannerIfNeeded();
-        let baseArticles = [];
-        try {
-          const staticRes = await fetch(`data/articles.json?v=${Date.now()}`, { cache: 'no-store' });
-          if (isJsonResponse(staticRes)) {
-            const parsed = await staticRes.json();
-            if (Array.isArray(parsed)) baseArticles = parsed;
-          }
-        } catch (_err) {
-          baseArticles = [];
-        }
-        const customArticles = readLocalJson(STATIC_ARTICLES_KEY, []);
-        const deletedIds = new Set(readLocalJson(STATIC_DELETED_ARTICLES_KEY, []));
-        const byId = new Map();
-        [...baseArticles, ...(Array.isArray(customArticles) ? customArticles : [])].forEach((art) => {
-          if (art && typeof art.id === 'string' && !deletedIds.has(art.id)) {
-            byId.set(art.id, art);
-          }
-        });
-        allArticles = Array.from(byId.values()).sort(
-          (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
-        );
-      }
-
-      updateGitHubButtonUI();
+      allArticles = await fetchArticlesList();
+      ghSync.updateButtonUI();
       renderArticleFilters();
       renderArticles();
 
-      const requestedArticleId = new URLSearchParams(window.location.search).get('article');
+      const urlParams = new URLSearchParams(window.location.search);
+      const requestedArticleId = urlParams.get('article');
       if (requestedArticleId) {
         const matched = allArticles.find((a) => a.id === requestedArticleId);
         if (matched) openArticleReader(matched);
       }
+      const editId = urlParams.get('edit');
+      if (editId) {
+        const match = allArticles.find((a) => a.id === editId);
+        if (match) {
+          ensureAuthorUnlocked(() => {
+            readerModal?.classList.remove('active');
+            openArticleModal(match);
+            clearEditQueryParam();
+          });
+        }
+      }
     }
 
-    window.__refreshStudioRender = renderArticles;
-
-    if (openGitHubSyncBtn && githubDeployModal) {
-      openGitHubSyncBtn.addEventListener('click', () => {
+    if (readerEditArticleBtn) {
+      readerEditArticleBtn.addEventListener('click', () => {
+        if (!activeReaderArticle) return;
+        const target = allArticles.find((a) => a.id === activeReaderArticle.id) || activeReaderArticle;
         ensureAuthorUnlocked(() => {
-          const meta = getGitHubMeta();
-          if (ghRepoInput) ghRepoInput.value = meta.repo;
-          if (ghBranchInput) ghBranchInput.value = meta.branch;
-          if (ghFilePathInput) ghFilePathInput.value = meta.filePath;
-          if (ghTokenInput) ghTokenInput.value = getGitHubToken();
-          if (ghAutoSyncCheckbox) ghAutoSyncCheckbox.checked = meta.autoSync;
-          setStudioFeedback(githubDeployFeedback, '', '');
-          updateGitHubButtonUI();
-          githubDeployModal.classList.add('active');
+          readerModal?.classList.remove('active');
+          openArticleModal(target);
         });
       });
     }
 
-    if (githubDeployForm) {
-      githubDeployForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const repo = ghRepoInput?.value.trim() || '';
-        const branch = ghBranchInput?.value.trim() || 'main';
-        const filePath = (ghFilePathInput?.value.trim() || 'public/data/articles.json').replace(/^\/+/, '');
-        const token = ghTokenInput?.value.trim() || '';
-        const autoSync = ghAutoSyncCheckbox ? ghAutoSyncCheckbox.checked : true;
+    window.__refreshStudioRender = () => {
+      renderArticles();
+      if (activeReaderArticle && readerModal?.classList.contains('active')) {
+        const latest = allArticles.find((a) => a.id === activeReaderArticle.id) || activeReaderArticle;
+        activeReaderArticle = latest;
+        updateReaderPdfBar(latest);
+      }
+    };
 
-        if (!isValidGitHubRepo(repo)) {
-          setStudioFeedback(githubDeployFeedback, 'error', 'Enter a valid repository in owner/repo format.');
-          ghRepoInput?.focus();
+    if (articlePdfFileInput) {
+      articlePdfFileInput.addEventListener('change', async () => {
+        const file = articlePdfFileInput.files && articlePdfFileInput.files[0];
+        if (!file) {
+          setSelectedNewArticlePdf(null);
           return;
         }
-        if (!isValidGitHubBranch(branch)) {
-          setStudioFeedback(githubDeployFeedback, 'error', 'Enter a valid branch name (e.g. main).');
-          ghBranchInput?.focus();
+        const err = await validatePdfFile(file);
+        if (err) {
+          setStudioFeedback(writeFeedback, 'error', err);
+          setSelectedNewArticlePdf(null);
           return;
         }
-        if (!isValidGitHubFilePath(filePath)) {
-          setStudioFeedback(githubDeployFeedback, 'error', 'File path must end with .json (e.g. public/data/articles.json).');
-          ghFilePathInput?.focus();
-          return;
-        }
-        if (token.length < 10) {
-          setStudioFeedback(githubDeployFeedback, 'error', 'Enter a valid GitHub Personal Access Token.');
-          ghTokenInput?.focus();
-          return;
-        }
+        setStudioFeedback(writeFeedback, '', '');
+        setSelectedNewArticlePdf(file);
+      });
+    }
 
-        if (ghSaveConnectBtn) {
-          ghSaveConnectBtn.disabled = true;
-          ghSaveConnectBtn.textContent = 'Verifying...';
-        }
-        setStudioFeedback(githubDeployFeedback, '', 'Checking GitHub repository access...');
+    if (articlePdfClearBtn) {
+      articlePdfClearBtn.addEventListener('click', () => setSelectedNewArticlePdf(null));
+    }
 
+    if (readerPdfUploadTriggerBtn && readerPdfFileInput) {
+      readerPdfUploadTriggerBtn.addEventListener('click', () => {
+        ensureAuthorUnlocked(() => readerPdfFileInput.click());
+      });
+      readerPdfFileInput.addEventListener('change', async () => {
+        const file = readerPdfFileInput.files && readerPdfFileInput.files[0];
+        readerPdfFileInput.value = '';
+        if (!file || !activeReaderArticle) return;
+        setStudioFeedback(readerPdfFeedback, '', 'Uploading PDF...');
+        readerPdfUploadTriggerBtn.disabled = true;
         try {
-          const verifyRes = await fetch(`https://api.github.com/repos/${repo}`, {
-            headers: {
-              Accept: 'application/vnd.github+json',
-              Authorization: `Bearer ${token}`,
-              'X-GitHub-Api-Version': '2022-11-28',
-            },
+          const result = await attachPdfToRecord({
+            kind: 'article',
+            id: activeReaderArticle.id,
+            file,
+            list: allArticles,
+            ghSync,
           });
-          const repoInfo = await verifyRes.json().catch(() => ({}));
-          if (!verifyRes.ok) {
-            setStudioFeedback(
-              githubDeployFeedback,
-              'error',
-              repoInfo.message || `Unable to access ${repo} (${verifyRes.status}).`
-            );
+          if (!result.ok) {
+            if (result.unauthorized) {
+              openAuthModal(() => {});
+            }
+            setStudioFeedback(readerPdfFeedback, 'error', result.error || 'PDF upload failed.');
             return;
           }
-          if (repoInfo.permissions && repoInfo.permissions.push === false) {
-            setStudioFeedback(
-              githubDeployFeedback,
-              'error',
-              'Token has read-only access. Grant Contents: Read and write permission.'
-            );
-            return;
-          }
-
-          saveGitHubMeta({ repo, branch, filePath, autoSync });
-          setGitHubToken(token);
-          updateGitHubButtonUI();
-          setStudioFeedback(
-            githubDeployFeedback,
-            'success',
-            `Connected to ${repo} (${branch}). New or deleted articles will auto-sync to GitHub Pages.`
-          );
-          renderGitHubStatusBar(
-            'success',
-            `Connected to ${repo} (${branch}) for automatic GitHub Pages article updates.`,
-            repo
-          );
-        } catch (_err) {
-          setStudioFeedback(githubDeployFeedback, 'error', 'Network error while verifying GitHub repository.');
+          allArticles = result.nextList;
+          activeReaderArticle = result.record;
+          updateReaderPdfBar(activeReaderArticle);
+          renderArticles();
+          setStudioFeedback(readerPdfFeedback, 'success', result.message || 'PDF attached.');
         } finally {
-          if (ghSaveConnectBtn) {
-            ghSaveConnectBtn.disabled = false;
-            ghSaveConnectBtn.textContent = 'Connect GitHub';
-          }
+          readerPdfUploadTriggerBtn.disabled = false;
         }
-      });
-    }
-
-    if (ghPushNowBtn) {
-      ghPushNowBtn.addEventListener('click', async () => {
-        const repo = ghRepoInput?.value.trim() || '';
-        const branch = ghBranchInput?.value.trim() || 'main';
-        const filePath = (ghFilePathInput?.value.trim() || 'public/data/articles.json').replace(/^\/+/, '');
-        const token = ghTokenInput?.value.trim() || getGitHubToken();
-        const autoSync = ghAutoSyncCheckbox ? ghAutoSyncCheckbox.checked : true;
-
-        if (!isValidGitHubRepo(repo) || !isValidGitHubBranch(branch) || !isValidGitHubFilePath(filePath) || token.length < 10) {
-          setStudioFeedback(githubDeployFeedback, 'error', 'Please fill in valid repository, branch, path, and token first.');
-          return;
-        }
-
-        saveGitHubMeta({ repo, branch, filePath, autoSync });
-        setGitHubToken(token);
-        updateGitHubButtonUI();
-
-        ghPushNowBtn.disabled = true;
-        ghPushNowBtn.textContent = 'Pushing...';
-        setStudioFeedback(githubDeployFeedback, '', 'Committing articles.json to GitHub...');
-
-        try {
-          const result = await pushArticlesToGitHub(
-            allArticles,
-            `chore(articles): sync ${allArticles.length} articles via UI`
-          );
-          setStudioFeedback(
-            githubDeployFeedback,
-            'success',
-            `Pushed commit ${result.shortSha} to ${result.repo}. GitHub Pages is now rebuilding.`
-          );
-          renderGitHubStatusBar(
-            'success',
-            `Synced ${allArticles.length} articles (${result.shortSha}). GitHub Pages deploy triggered.`,
-            result.repo
-          );
-        } catch (err) {
-          setStudioFeedback(
-            githubDeployFeedback,
-            'error',
-            err instanceof Error ? err.message : 'Unable to push to GitHub.'
-          );
-        } finally {
-          ghPushNowBtn.disabled = false;
-          ghPushNowBtn.textContent = 'Push & Deploy Now';
-        }
-      });
-    }
-
-    if (ghDisconnectBtn) {
-      ghDisconnectBtn.addEventListener('click', () => {
-        saveGitHubMeta({ repo: '', branch: 'main', filePath: 'public/data/articles.json', autoSync: true });
-        setGitHubToken('');
-        if (ghRepoInput) ghRepoInput.value = '';
-        if (ghTokenInput) ghTokenInput.value = '';
-        updateGitHubButtonUI();
-        setStudioFeedback(githubDeployFeedback, 'success', 'GitHub Auto-Deploy disconnected.');
-        renderGitHubStatusBar('', '', null);
       });
     }
 
@@ -2140,13 +3184,18 @@ function initDynamicStudioPages() {
     if (toggleInlineImgBtn && inlineImgPanel) {
       toggleInlineImgBtn.addEventListener('click', () => {
         const willOpen = inlineImgPanel.style.display === 'none';
-        inlineImgPanel.style.display = willOpen ? 'flex' : 'none';
-        if (placeholderPanel) placeholderPanel.style.display = 'none';
+        if (willOpen) {
+          articleMediaManager.openForInsert();
+        } else {
+          articleMediaManager.clearReplaceMode();
+          inlineImgPanel.style.display = 'none';
+        }
       });
     }
 
     if (cancelInlineImgBtn && inlineImgPanel) {
       cancelInlineImgBtn.addEventListener('click', () => {
+        articleMediaManager.clearReplaceMode();
         inlineImgPanel.style.display = 'none';
       });
     }
@@ -2159,7 +3208,7 @@ function initDynamicStudioPages() {
           setStudioFeedback(writeFeedback, '', 'Optimizing inline image...');
           const dataUrl = await compressImageFileToDataUrl(file);
           inlineImgUrlInput.value = dataUrl;
-          setStudioFeedback(writeFeedback, 'success', 'Inline image ready to insert.');
+          setStudioFeedback(writeFeedback, 'success', 'Inline image ready to apply.');
         } catch (err) {
           setStudioFeedback(writeFeedback, 'error', err instanceof Error ? err.message : 'Unable to process image.');
         } finally {
@@ -2179,13 +3228,17 @@ function initDynamicStudioPages() {
           );
           return;
         }
-        const caption = (inlineImgCaptionInput?.value || '').trim().replace(/\]/g, ')').replace(/\|/g, '-');
+        const caption = (inlineImgCaptionInput?.value || '').trim().replace(/[\r\n]+/g, ' ').replace(/\]/g, ')').replace(/\|/g, '-');
         const tag = caption ? `[IMAGE: ${cleanSrc} | ${caption}]` : `[IMAGE: ${cleanSrc}]`;
-        insertTextAtCursor(contentTextarea, tag);
+        const wasReplaced = articleMediaManager.applyTag(tag);
         inlineImgUrlInput.value = '';
         if (inlineImgCaptionInput) inlineImgCaptionInput.value = '';
         if (inlineImgPanel) inlineImgPanel.style.display = 'none';
-        setStudioFeedback(writeFeedback, 'success', 'Image block inserted into article.');
+        setStudioFeedback(
+          writeFeedback,
+          'success',
+          wasReplaced ? 'Inline image updated in article.' : 'Image block inserted into article.'
+        );
       });
     }
 
@@ -2206,13 +3259,14 @@ function initDynamicStudioPages() {
     if (confirmPlaceholderBtn && placeholderTitleInput && contentTextarea) {
       confirmPlaceholderBtn.addEventListener('click', () => {
         const pTitle =
-          placeholderTitleInput.value.trim().replace(/\]/g, ')').replace(/\|/g, '-') ||
+          placeholderTitleInput.value.trim().replace(/[\r\n]+/g, ' ').replace(/\]/g, ')').replace(/\|/g, '-') ||
           'Reference Architecture Diagram';
-        const pDesc = (placeholderDescInput?.value || '').trim().replace(/\]/g, ')').replace(/\|/g, '-');
+        const pDesc = (placeholderDescInput?.value || '').trim().replace(/[\r\n]+/g, ' ').replace(/\]/g, ')').replace(/\|/g, '-');
         const tag = pDesc
           ? `[IMAGE_PLACEHOLDER: ${pTitle} | ${pDesc}]`
           : `[IMAGE_PLACEHOLDER: ${pTitle}]`;
         insertTextAtCursor(contentTextarea, tag);
+        articleMediaManager.render();
         placeholderTitleInput.value = '';
         if (placeholderDescInput) placeholderDescInput.value = '';
         if (placeholderPanel) placeholderPanel.style.display = 'none';
@@ -2222,13 +3276,7 @@ function initDynamicStudioPages() {
 
     if (openWriteBtn) {
       openWriteBtn.addEventListener('click', () => {
-        ensureAuthorUnlocked(() => {
-          setStudioFeedback(writeFeedback, '', '');
-          updateCoverPreview(coverUrlInput?.value || '');
-          writeModal?.classList.add('active');
-          const titleField = document.getElementById('articleTitleInput');
-          if (titleField) setTimeout(() => titleField.focus(), 50);
-        });
+        ensureAuthorUnlocked(() => openArticleModal(null));
       });
     }
 
@@ -2267,7 +3315,7 @@ function initDynamicStudioPages() {
               .split(',')
               .map((t) => t.trim())
               .filter(Boolean)
-              .slice(0, 6)
+              .slice(0, 8)
           : [];
 
         if (!authorToken) {
@@ -2275,102 +3323,124 @@ function initDynamicStudioPages() {
           return;
         }
 
+        const isEdit = Boolean(editingArticleId);
+        const pendingPdf = selectedNewArticlePdf;
         publishBtn.disabled = true;
-        publishBtn.textContent = 'Publishing...';
+        publishBtn.textContent = isEdit ? 'Saving...' : 'Publishing...';
         setStudioFeedback(writeFeedback, '', '');
 
-        if (staticMode) {
-          const words = content.replace(/\[IMAGE(?:_PLACEHOLDER)?:[^\]]+\]/g, '').trim().split(/\s+/).filter(Boolean).length;
-          const mins = Math.max(1, Math.ceil(words / 200));
-          const created = {
-            id: `art_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
-            title,
-            category,
-            summary,
-            content,
-            tags,
-            ...(coverImage ? { coverImage } : {}),
-            ...(coverCaption ? { coverCaption } : {}),
-            readTime: `${mins} min read`,
-            author: 'Pradeep Dhote',
-            publishedAt: new Date().toISOString(),
-          };
-
-          const existingCustom = readLocalJson(STATIC_ARTICLES_KEY, []);
-          const nextCustom = [created, ...(Array.isArray(existingCustom) ? existingCustom : [])];
-          if (!writeLocalJson(STATIC_ARTICLES_KEY, nextCustom)) {
-            setStudioFeedback(
-              writeFeedback,
-              'error',
-              'Browser storage limit reached. Try smaller images or export articles.json first.'
-            );
-            publishBtn.disabled = false;
-            publishBtn.textContent = 'Publish Article';
-            return;
-          }
-
-          allArticles = [created, ...allArticles];
-          activeCategory = 'all';
-          writeForm.reset();
-          updateCoverPreview('');
-          if (inlineImgPanel) inlineImgPanel.style.display = 'none';
-          if (placeholderPanel) placeholderPanel.style.display = 'none';
-          writeModal?.classList.remove('active');
-          renderArticleFilters();
-          renderArticles();
-          publishBtn.disabled = false;
-          publishBtn.textContent = 'Publish Article';
-          await maybeAutoSyncToGitHub(`feat(articles): publish "${created.title.slice(0, 60)}"`);
-          return;
-        }
+        const payload = {
+          title,
+          category,
+          summary,
+          content,
+          tags,
+          ...(coverImage ? { coverImage } : {}),
+          ...(coverCaption ? { coverCaption } : {}),
+        };
 
         try {
-          const payload = {
-            title,
-            category,
-            summary,
-            content,
-            tags,
-            ...(coverImage ? { coverImage } : {}),
-            ...(coverCaption ? { coverCaption } : {}),
-          };
-          const res = await fetch('/api/articles', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              Authorization: `Bearer ${authorToken}`,
-            },
-            body: JSON.stringify(payload),
-          });
+          let savedArticle;
+          if (staticMode) {
+            const words = content.replace(/\[IMAGE(?:_PLACEHOLDER)?:[^\]]+\]/g, '').trim().split(/\s+/).filter(Boolean).length;
+            const readTime = `${Math.max(1, Math.ceil(words / 200))} min read`;
+            if (isEdit) {
+              const existing = allArticles.find((a) => a.id === editingArticleId);
+              if (!existing) throw new Error('Article not found.');
+              savedArticle = {
+                ...existing,
+                ...payload,
+                readTime,
+                updatedAt: new Date().toISOString(),
+              };
+              if (!coverImage) delete savedArticle.coverImage;
+              if (!coverCaption) delete savedArticle.coverCaption;
+              allArticles = allArticles.map((a) => (a.id === savedArticle.id ? savedArticle : a));
+            } else {
+              savedArticle = {
+                id: `art_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+                ...payload,
+                readTime,
+                author: 'Pradeep Dhote',
+                publishedAt: new Date().toISOString(),
+                addedAt: new Date().toISOString(),
+              };
+              allArticles = [savedArticle, ...allArticles];
+            }
+            if (!upsertLocalRecord(STATIC_ARTICLES_KEY, savedArticle)) {
+              throw new Error('Browser storage limit reached. Try smaller images or export articles.json first.');
+            }
+          } else {
+            const endpoint = isEdit
+              ? `/api/articles/${encodeURIComponent(editingArticleId)}`
+              : '/api/articles';
+            const res = await fetch(endpoint, {
+              method: isEdit ? 'PUT' : 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${authorToken}`,
+              },
+              body: JSON.stringify(payload),
+            });
 
-          const data = await res.json().catch(() => ({}));
-          if (res.status === 401) {
-            authorToken = null;
-            updateAuthButtonUI();
-            writeModal?.classList.remove('active');
-            openAuthModal(() => writeModal?.classList.add('active'));
-            return;
-          }
-          if (!res.ok || !data.article) {
-            setStudioFeedback(writeFeedback, 'error', data.error || 'Unable to publish article.');
-            return;
+            const data = await res.json().catch(() => ({}));
+            if (res.status === 401) {
+              authorToken = null;
+              updateAuthButtonUI();
+              writeModal?.classList.remove('active');
+              openAuthModal(() => writeModal?.classList.add('active'));
+              return;
+            }
+            if (!res.ok || !data.article) {
+              throw new Error(data.error || 'Unable to save article.');
+            }
+            savedArticle = data.article;
+            allArticles = isEdit
+              ? allArticles.map((a) => (a.id === savedArticle.id ? savedArticle : a))
+              : [savedArticle, ...allArticles];
           }
 
-          allArticles = [data.article, ...allArticles];
-          activeCategory = 'all';
+          if (pendingPdf) {
+            publishBtn.textContent = 'Attaching PDF...';
+            const pdfRes = await attachPdfToRecord({
+              kind: 'article',
+              id: savedArticle.id,
+              file: pendingPdf,
+              list: allArticles,
+              ghSync,
+            });
+            if (pdfRes.ok) {
+              allArticles = pdfRes.nextList;
+              savedArticle = pdfRes.record || savedArticle;
+            }
+          } else {
+            await ghSync.maybeSyncJson(
+              allArticles,
+              `${isEdit ? 'chore' : 'feat'}(articles): ${isEdit ? 'update' : 'publish'} "${savedArticle.title.slice(0, 55)}"`
+            );
+          }
+
+          if (activeReaderArticle && activeReaderArticle.id === savedArticle.id) {
+            activeReaderArticle = savedArticle;
+          }
+          editingArticleId = null;
+          if (!isEdit) activeCategory = 'all';
           writeForm.reset();
           updateCoverPreview('');
+          setSelectedNewArticlePdf(null, '');
+          articleMediaManager.clearReplaceMode();
+          articleMediaManager.render();
           if (inlineImgPanel) inlineImgPanel.style.display = 'none';
           if (placeholderPanel) placeholderPanel.style.display = 'none';
           writeModal?.classList.remove('active');
+          clearEditQueryParam();
           renderArticleFilters();
           renderArticles();
-          await maybeAutoSyncToGitHub(`feat(articles): publish "${data.article.title.slice(0, 60)}"`);
-        } catch (_err) {
-          setStudioFeedback(writeFeedback, 'error', 'Network error while publishing article.');
+        } catch (err) {
+          setStudioFeedback(writeFeedback, 'error', err instanceof Error ? err.message : 'Unable to save article.');
         } finally {
           publishBtn.disabled = false;
-          publishBtn.textContent = 'Publish Article';
+          publishBtn.textContent = editingArticleId ? 'Save Changes' : 'Publish Article';
         }
       });
     }
@@ -3172,6 +4242,1324 @@ function initDynamicStudioPages() {
     }
 
     loadResumeStatus();
+  }
+
+  /* -------------------- KNOWLEDGE CENTER HUB CONTROLLER -------------------- */
+  if (knowledgePage) {
+    let allCaseStudies = [];
+    let allArticlesPreview = [];
+    let activeCategory = 'all';
+    let searchQuery = '';
+    let editingCaseStudyId = null;
+    let selectedPdfFile = null;
+
+    const gridEl = document.getElementById('caseStudiesGrid');
+    const articlesGridEl = document.getElementById('kcArticlesPreviewGrid');
+    const filterRowEl = document.getElementById('kcCategoryFilters');
+    const searchInput = document.getElementById('knowledgeSearchInput');
+    const resumeStrip = document.getElementById('kcResumeStrip');
+    const exportJsonBtn = document.getElementById('exportCaseStudiesJsonBtn');
+    const openWriteBtn = document.getElementById('openWriteCaseStudyBtn');
+
+    const modal = document.getElementById('writeCaseStudyModal');
+    const modalTitle = document.getElementById('writeCaseStudyModalTitle');
+    const form = document.getElementById('writeCaseStudyForm');
+    const saveBtn = document.getElementById('saveCaseStudyBtn');
+    const feedbackEl = document.getElementById('writeCaseStudyFeedback');
+
+    const titleInput = document.getElementById('csTitleInput');
+    const categoryInput = document.getElementById('csCategoryInput');
+    const badgeInput = document.getElementById('csBadgeInput');
+    const summaryInput = document.getElementById('csSummaryInput');
+    const roleInput = document.getElementById('csRoleInput');
+    const domainInput = document.getElementById('csDomainInput');
+    const teamInput = document.getElementById('csTeamInput');
+    const governanceInput = document.getElementById('csGovernanceInput');
+    const tagsInput = document.getElementById('csTagsInput');
+    const coverUrlInput = document.getElementById('csCoverImageInput');
+    const coverFileInput = document.getElementById('csCoverFileInput');
+    const coverPreviewWrap = document.getElementById('csCoverPreviewWrap');
+    const coverPreviewImg = document.getElementById('csCoverPreviewImg');
+    const coverClearBtn = document.getElementById('csCoverClearBtn');
+    const coverCaptionInput = document.getElementById('csCoverCaptionInput');
+    const contentInput = document.getElementById('csContentInput');
+    const pdfFileInput = document.getElementById('csPdfFileInput');
+    const pdfFileLabel = document.getElementById('csPdfFileLabel');
+    const pdfClearBtn = document.getElementById('csPdfClearBtn');
+
+    const inlineImgPanel = document.getElementById('csInlineImagePanel');
+    const inlineImgUrlInput = document.getElementById('csInlineImgUrlInput');
+    const inlineImgFileInput = document.getElementById('csInlineImgFileInput');
+    const inlineImgCaptionInput = document.getElementById('csInlineImgCaptionInput');
+    const placeholderPanel = document.getElementById('csPlaceholderPanel');
+    const placeholderTitleInput = document.getElementById('csPlaceholderTitleInput');
+    const placeholderDescInput = document.getElementById('csPlaceholderDescInput');
+    const importHtmlInput = document.getElementById('csImportHtmlInput');
+
+    const ghSync = createGitHubSyncController({
+      defaultFilePath: 'public/data/case-studies.json',
+      entityLabel: 'case-studies',
+      lockDefaultPath: true,
+      getList: () => allCaseStudies,
+    });
+
+    function updateCoverPreview(rawSrc) {
+      if (!coverPreviewWrap || !coverPreviewImg) return;
+      const clean = sanitizeArticleImageSrc(rawSrc);
+      if (clean) {
+        coverPreviewImg.src = clean;
+        coverPreviewWrap.style.display = 'flex';
+      } else {
+        coverPreviewImg.removeAttribute('src');
+        coverPreviewWrap.style.display = 'none';
+      }
+    }
+
+    function setSelectedPdf(file, existingName) {
+      selectedPdfFile = file || null;
+      if (pdfFileLabel) {
+        if (selectedPdfFile) {
+          pdfFileLabel.textContent = `${selectedPdfFile.name} (${formatFileSize(selectedPdfFile.size)})`;
+        } else if (existingName) {
+          pdfFileLabel.textContent = `Current PDF: ${existingName} (pick a new file to replace, or leave blank to keep).`;
+        } else {
+          pdfFileLabel.textContent = 'No new PDF selected (you can also attach or replace it later on the document page).';
+        }
+      }
+      if (pdfClearBtn) {
+        pdfClearBtn.style.display = selectedPdfFile ? '' : 'none';
+      }
+      if (!selectedPdfFile && pdfFileInput) {
+        pdfFileInput.value = '';
+      }
+    }
+
+    const csMediaManager = createInlineImagesManager({
+      textarea: contentInput,
+      container: document.getElementById('csInlineImagesManager'),
+      panel: inlineImgPanel,
+      panelTitleEl: document.getElementById('csInlineImagePanelTitle'),
+      urlInput: inlineImgUrlInput,
+      captionInput: inlineImgCaptionInput,
+      confirmBtn: document.getElementById('csConfirmInlineImgBtn'),
+      cancelBtn: document.getElementById('csCancelInlineImgBtn'),
+      placeholderPanel,
+      feedbackEl,
+      defaultInsertTitle: 'Insert Image at Cursor',
+      defaultInsertBtnLabel: 'Insert Image',
+    });
+
+    function openCaseStudyModal(existingItem) {
+      editingCaseStudyId = existingItem ? existingItem.id : null;
+      if (modalTitle) {
+        modalTitle.textContent = existingItem ? 'Edit Case Study / Document' : 'Add Case Study / Document';
+      }
+      if (saveBtn) {
+        saveBtn.textContent = existingItem ? 'Save Changes' : 'Publish Case Study';
+      }
+      if (form) form.reset();
+      if (existingItem) {
+        if (titleInput) titleInput.value = existingItem.title || '';
+        if (categoryInput) categoryInput.value = existingItem.category || 'Case Studies';
+        if (badgeInput) badgeInput.value = existingItem.badge || 'Case Study';
+        if (summaryInput) summaryInput.value = existingItem.summary || '';
+        if (roleInput) roleInput.value = existingItem.role || '';
+        if (domainInput) domainInput.value = existingItem.domain || '';
+        if (teamInput) teamInput.value = existingItem.team || '';
+        if (governanceInput) governanceInput.value = existingItem.governance || '';
+        if (tagsInput) tagsInput.value = Array.isArray(existingItem.tags) ? existingItem.tags.join(', ') : '';
+        if (coverUrlInput) coverUrlInput.value = existingItem.coverImage || '';
+        if (coverCaptionInput) coverCaptionInput.value = existingItem.coverCaption || '';
+        if (contentInput) contentInput.value = existingItem.content || '';
+        updateCoverPreview(existingItem.coverImage || '');
+        setSelectedPdf(null, existingItem.pdfName || '');
+      } else {
+        if (categoryInput) categoryInput.value = 'Case Studies';
+        if (badgeInput) badgeInput.value = 'Professional Initiative';
+        if (contentInput) {
+          contentInput.value = '## Problem\n\n\n## Objective\n\n\n## My Role & Responsibilities\n\n- \n\n## Execution Approach\n\n- \n\n## Risks & Mitigation\n\n- \n\n## Outcome & Value\n\n\n## Key Learnings\n\n- ';
+        }
+        updateCoverPreview('');
+        setSelectedPdf(null, '');
+      }
+      csMediaManager.clearReplaceMode();
+      csMediaManager.render();
+      if (inlineImgPanel) inlineImgPanel.style.display = 'none';
+      if (placeholderPanel) placeholderPanel.style.display = 'none';
+      setStudioFeedback(feedbackEl, '', '');
+      modal?.classList.add('active');
+      if (titleInput) setTimeout(() => titleInput.focus(), 50);
+    }
+
+    function renderFilters() {
+      if (!filterRowEl) return;
+      const categories = ['all', ...new Set(allCaseStudies.map((c) => c.category || 'Case Studies')), 'Resume'];
+      if (!categories.includes(activeCategory)) activeCategory = 'all';
+      filterRowEl.innerHTML = '';
+      categories.forEach((cat) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `studio-filter-tab${activeCategory === cat ? ' active' : ''}`;
+        btn.textContent = cat === 'all' ? 'All Documents' : cat;
+        btn.addEventListener('click', () => {
+          activeCategory = cat;
+          renderFilters();
+          renderCaseStudies();
+        });
+        filterRowEl.appendChild(btn);
+      });
+    }
+
+    async function deleteCaseStudy(id) {
+      const target = allCaseStudies.find((item) => item.id === id);
+      const commitSummary = target
+        ? `chore(case-studies): remove "${target.title.slice(0, 55)}"`
+        : 'chore(case-studies): remove document';
+
+      if (staticMode) {
+        const custom = readLocalJson(STATIC_CASE_STUDIES_KEY, []);
+        writeLocalJson(
+          STATIC_CASE_STUDIES_KEY,
+          Array.isArray(custom) ? custom.filter((item) => item && item.id !== id) : []
+        );
+        const deletedIds = readLocalJson(STATIC_DELETED_CASE_STUDIES_KEY, []);
+        if (Array.isArray(deletedIds) && !deletedIds.includes(id)) {
+          writeLocalJson(STATIC_DELETED_CASE_STUDIES_KEY, [...deletedIds, id]);
+        }
+        allCaseStudies = allCaseStudies.filter((item) => item.id !== id);
+        renderFilters();
+        renderCaseStudies();
+        await ghSync.maybeSyncJson(allCaseStudies, commitSummary);
+        return;
+      }
+
+      const res = await fetch(`/api/case-studies/${encodeURIComponent(id)}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${authorToken}` },
+      });
+      if (res.status === 401) {
+        authorToken = null;
+        updateAuthButtonUI();
+        openAuthModal(() => deleteCaseStudy(id));
+        return;
+      }
+      if (!res.ok) return;
+      allCaseStudies = allCaseStudies.filter((item) => item.id !== id);
+      renderFilters();
+      renderCaseStudies();
+      await ghSync.maybeSyncJson(allCaseStudies, commitSummary);
+    }
+
+    function renderCaseStudies() {
+      if (!gridEl) return;
+      gridEl.innerHTML = '';
+      const q = searchQuery.toLowerCase().trim();
+
+      if (resumeStrip) {
+        const resumeMatches =
+          !q ||
+          'executive resume cv curriculum vitae pdf 14+ years download pradeep dhote'.includes(q);
+        resumeStrip.style.display =
+          (activeCategory === 'all' || activeCategory === 'Resume') && resumeMatches ? '' : 'none';
+      }
+
+      if (activeCategory === 'Resume') {
+        const info = document.createElement('div');
+        info.className = 'studio-empty-state';
+        const h3 = document.createElement('h3');
+        h3.textContent = 'Showing Executive Resume';
+        const p = document.createElement('p');
+        p.textContent = 'Use the resume highlight banner below to view or download the latest PDF.';
+        info.append(h3, p);
+        gridEl.appendChild(info);
+        return;
+      }
+
+      const filtered = allCaseStudies.filter((item) => {
+        if (activeCategory !== 'all' && item.category !== activeCategory) return false;
+        if (!q) return true;
+        const hay = [
+          item.title,
+          item.category,
+          item.badge,
+          item.summary,
+          item.role,
+          item.domain,
+          item.governance,
+          ...(Array.isArray(item.tags) ? item.tags : []),
+        ]
+          .join(' ')
+          .toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (filtered.length === 0) {
+        const emptyBox = document.createElement('div');
+        emptyBox.className = 'studio-empty-state';
+        const h3 = document.createElement('h3');
+        h3.textContent = allCaseStudies.length === 0 ? 'No case studies published yet' : 'No matching case studies';
+        const p = document.createElement('p');
+        p.textContent =
+          allCaseStudies.length === 0
+            ? 'Add your first structured case study or architecture brief.'
+            : 'Try another search term or switch back to All Documents.';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'studio-btn studio-btn-primary';
+        if (allCaseStudies.length === 0) {
+          btn.textContent = 'Add First Case Study';
+          btn.addEventListener('click', () => ensureAuthorUnlocked(() => openCaseStudyModal(null)));
+        } else {
+          btn.textContent = 'Show All Documents';
+          btn.addEventListener('click', () => {
+            activeCategory = 'all';
+            searchQuery = '';
+            if (searchInput) searchInput.value = '';
+            renderFilters();
+            renderCaseStudies();
+            renderArticlesPreview();
+          });
+        }
+        emptyBox.append(h3, p, btn);
+        gridEl.appendChild(emptyBox);
+        return;
+      }
+
+      const isAuthor = Boolean(authorToken);
+      filtered.forEach((item) => {
+        const card = document.createElement('article');
+        card.className = 'card editorial-card';
+
+        const topWrap = document.createElement('div');
+        const cleanCover = sanitizeArticleImageSrc(item.coverImage || '');
+        if (cleanCover) {
+          const thumb = document.createElement('div');
+          thumb.className = 'editorial-card-thumb';
+          const img = document.createElement('img');
+          img.src = cleanCover;
+          img.alt = item.coverCaption || item.title;
+          img.loading = 'lazy';
+          img.referrerPolicy = 'no-referrer';
+          thumb.appendChild(img);
+          topWrap.appendChild(thumb);
+        }
+
+        const metaLine = document.createElement('div');
+        metaLine.className = 'editorial-meta-line';
+
+        const catSpan = document.createElement('span');
+        catSpan.className = 'editorial-meta-category';
+        catSpan.textContent = item.badge || item.category;
+        metaLine.appendChild(catSpan);
+
+        const pdfUrl = resolveDocumentPdfUrl(item);
+        if (pdfUrl) {
+          const pdfBadge = document.createElement('span');
+          pdfBadge.className = 'doc-pdf-badge';
+          pdfBadge.textContent = 'PDF';
+          metaLine.appendChild(pdfBadge);
+        }
+
+        const titleEl = document.createElement('h3');
+        titleEl.className = 'editorial-card-title';
+        titleEl.textContent = item.title;
+
+        const summaryEl = document.createElement('p');
+        summaryEl.className = 'editorial-card-summary';
+        summaryEl.textContent = item.summary;
+
+        const miniMeta = document.createElement('div');
+        miniMeta.className = 'doc-card-meta-mini';
+        const miniParts = [item.domain, item.readTime].filter(Boolean);
+        miniMeta.textContent = miniParts.join(' · ');
+
+        topWrap.append(metaLine, titleEl, summaryEl, miniMeta);
+
+        const footerEl = document.createElement('div');
+        footerEl.className = 'editorial-card-footer';
+
+        const primaryActions = document.createElement('div');
+        primaryActions.className = 'doc-card-actions';
+
+        const readLink = document.createElement('a');
+        readLink.className = 'studio-btn studio-btn-primary';
+        readLink.href = `case-study.html?id=${encodeURIComponent(item.id)}`;
+        readLink.textContent = 'Read Case Study →';
+        primaryActions.appendChild(readLink);
+
+        if (pdfUrl) {
+          const pdfLink = document.createElement('a');
+          pdfLink.className = 'studio-btn studio-btn-secondary';
+          pdfLink.href = pdfUrl;
+          pdfLink.setAttribute('download', item.pdfName || `${slugifyFilename(item.title)}.pdf`);
+          pdfLink.textContent = 'PDF';
+          pdfLink.title = `Download ${item.pdfName || 'PDF'}`;
+          primaryActions.appendChild(pdfLink);
+        }
+
+        footerEl.appendChild(primaryActions);
+
+        if (isAuthor) {
+          const authorActions = document.createElement('div');
+          authorActions.className = 'doc-card-author-actions';
+
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'studio-btn studio-btn-secondary';
+          editBtn.textContent = 'Edit';
+          editBtn.addEventListener('click', () => openCaseStudyModal(item));
+          authorActions.appendChild(editBtn);
+
+          const delWrap = document.createElement('div');
+          delWrap.className = 'delete-confirm-inline';
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'studio-btn studio-btn-danger';
+          delBtn.textContent = 'Delete';
+          delBtn.addEventListener('click', () => {
+            delWrap.innerHTML = '';
+            const confirmBtn = document.createElement('button');
+            confirmBtn.type = 'button';
+            confirmBtn.className = 'studio-btn studio-btn-danger';
+            confirmBtn.textContent = 'Confirm';
+            confirmBtn.addEventListener('click', () => {
+              confirmBtn.disabled = true;
+              confirmBtn.textContent = 'Deleting...';
+              deleteCaseStudy(item.id);
+            });
+            const cancelBtn = document.createElement('button');
+            cancelBtn.type = 'button';
+            cancelBtn.className = 'studio-btn studio-btn-secondary';
+            cancelBtn.textContent = 'Cancel';
+            cancelBtn.addEventListener('click', () => {
+              delWrap.innerHTML = '';
+              delWrap.appendChild(delBtn);
+            });
+            delWrap.append(confirmBtn, cancelBtn);
+          });
+          delWrap.appendChild(delBtn);
+          authorActions.appendChild(delWrap);
+          footerEl.appendChild(authorActions);
+        }
+
+        card.append(topWrap, footerEl);
+        gridEl.appendChild(card);
+      });
+    }
+
+    function renderArticlesPreview() {
+      if (!articlesGridEl) return;
+      articlesGridEl.innerHTML = '';
+      const q = searchQuery.toLowerCase().trim();
+      const matched = allArticlesPreview
+        .filter((art) => {
+          if (!q) return true;
+          return [art.title, art.category, art.summary, ...(Array.isArray(art.tags) ? art.tags : [])]
+            .join(' ')
+            .toLowerCase()
+            .includes(q);
+        })
+        .slice(0, 3);
+
+      if (matched.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'studio-empty-state';
+        const h3 = document.createElement('h3');
+        h3.textContent = 'No matching articles';
+        const p = document.createElement('p');
+        p.textContent = 'Visit the Articles page to browse all published essays.';
+        empty.append(h3, p);
+        articlesGridEl.appendChild(empty);
+        return;
+      }
+
+      matched.forEach((art) => {
+        const card = document.createElement('article');
+        card.className = 'card editorial-card';
+
+        const topWrap = document.createElement('div');
+        const metaLine = document.createElement('div');
+        metaLine.className = 'editorial-meta-line';
+        const cat = document.createElement('span');
+        cat.className = 'editorial-meta-category';
+        cat.textContent = art.category;
+        const dot = document.createElement('span');
+        dot.setAttribute('aria-hidden', 'true');
+        dot.textContent = '·';
+        const readSpan = document.createElement('span');
+        readSpan.textContent = art.readTime;
+        metaLine.append(cat, dot, readSpan);
+        if (resolveDocumentPdfUrl(art)) {
+          const pdfBadge = document.createElement('span');
+          pdfBadge.className = 'doc-pdf-badge';
+          pdfBadge.textContent = 'PDF';
+          metaLine.appendChild(pdfBadge);
+        }
+
+        const h3 = document.createElement('h3');
+        h3.className = 'editorial-card-title';
+        h3.textContent = art.title;
+
+        const p = document.createElement('p');
+        p.className = 'editorial-card-summary';
+        p.textContent = art.summary;
+
+        topWrap.append(metaLine, h3, p);
+
+        const footer = document.createElement('div');
+        footer.className = 'editorial-card-footer';
+        const link = document.createElement('a');
+        link.className = 'studio-btn studio-btn-secondary';
+        link.href = `case-study.html?type=article&id=${encodeURIComponent(art.id)}`;
+        link.textContent = 'Read Full Page →';
+        footer.appendChild(link);
+        if (authorToken) {
+          const editLink = document.createElement('a');
+          editLink.className = 'studio-btn studio-btn-secondary';
+          editLink.href = `articles.html?edit=${encodeURIComponent(art.id)}`;
+          editLink.textContent = 'Edit';
+          editLink.setAttribute('aria-label', `Edit article ${art.title}`);
+          footer.appendChild(editLink);
+        }
+
+        card.append(topWrap, footer);
+        articlesGridEl.appendChild(card);
+      });
+    }
+
+    async function loadKnowledgeHub() {
+      const [studies, arts] = await Promise.all([fetchCaseStudiesList(), fetchArticlesList()]);
+      allCaseStudies = studies;
+      allArticlesPreview = arts;
+      ghSync.updateButtonUI();
+      renderFilters();
+      renderCaseStudies();
+      renderArticlesPreview();
+
+      const editId = new URLSearchParams(window.location.search).get('edit');
+      if (editId) {
+        const match = allCaseStudies.find((c) => c.id === editId);
+        if (match) {
+          ensureAuthorUnlocked(() => {
+            openCaseStudyModal(match);
+            clearEditQueryParam();
+          });
+        }
+      }
+    }
+
+    window.__refreshStudioRender = () => {
+      renderCaseStudies();
+      renderArticlesPreview();
+    };
+
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderCaseStudies();
+        renderArticlesPreview();
+      });
+    }
+
+    if (exportJsonBtn) {
+      exportJsonBtn.addEventListener('click', () => {
+        downloadBlobFile(
+          'case-studies.json',
+          `${JSON.stringify(allCaseStudies, null, 2)}\n`,
+          'application/json'
+        );
+      });
+    }
+
+    if (openWriteBtn) {
+      openWriteBtn.addEventListener('click', () => {
+        ensureAuthorUnlocked(() => openCaseStudyModal(null));
+      });
+    }
+
+    coverUrlInput?.addEventListener('input', () => updateCoverPreview(coverUrlInput.value));
+    coverClearBtn?.addEventListener('click', () => {
+      if (coverUrlInput) coverUrlInput.value = '';
+      updateCoverPreview('');
+    });
+    coverFileInput?.addEventListener('change', async () => {
+      const file = coverFileInput.files && coverFileInput.files[0];
+      coverFileInput.value = '';
+      if (!file) return;
+      try {
+        setStudioFeedback(feedbackEl, '', 'Optimizing cover image...');
+        const dataUrl = await compressImageFileToDataUrl(file);
+        if (coverUrlInput) coverUrlInput.value = dataUrl;
+        updateCoverPreview(dataUrl);
+        setStudioFeedback(feedbackEl, 'success', 'Cover image ready.');
+      } catch (err) {
+        setStudioFeedback(feedbackEl, 'error', err instanceof Error ? err.message : 'Unable to process image.');
+      }
+    });
+
+    document.getElementById('csInsertHeadingBtn')?.addEventListener('click', () => {
+      insertTextAtCursor(contentInput, '## Section Heading');
+    });
+    document.getElementById('csInsertBulletsBtn')?.addEventListener('click', () => {
+      insertTextAtCursor(contentInput, '- First key point\n- Second key point');
+    });
+    document.getElementById('csToggleInlineImgBtn')?.addEventListener('click', () => {
+      if (!inlineImgPanel) return;
+      if (inlineImgPanel.style.display === 'none') {
+        csMediaManager.openForInsert();
+      } else {
+        csMediaManager.clearReplaceMode();
+        inlineImgPanel.style.display = 'none';
+      }
+    });
+    document.getElementById('csCancelInlineImgBtn')?.addEventListener('click', () => {
+      csMediaManager.clearReplaceMode();
+      if (inlineImgPanel) inlineImgPanel.style.display = 'none';
+    });
+    inlineImgFileInput?.addEventListener('change', async () => {
+      const file = inlineImgFileInput.files && inlineImgFileInput.files[0];
+      inlineImgFileInput.value = '';
+      if (!file) return;
+      try {
+        setStudioFeedback(feedbackEl, '', 'Optimizing inline image...');
+        const dataUrl = await compressImageFileToDataUrl(file);
+        if (inlineImgUrlInput) inlineImgUrlInput.value = dataUrl;
+        setStudioFeedback(feedbackEl, 'success', 'Inline image ready to apply.');
+      } catch (err) {
+        setStudioFeedback(feedbackEl, 'error', err instanceof Error ? err.message : 'Unable to process image.');
+      }
+    });
+    document.getElementById('csConfirmInlineImgBtn')?.addEventListener('click', () => {
+      const cleanSrc = sanitizeArticleImageSrc(inlineImgUrlInput?.value || '');
+      if (!cleanSrc) {
+        setStudioFeedback(feedbackEl, 'error', 'Please enter a valid image URL or upload an image file.');
+        return;
+      }
+      const caption = (inlineImgCaptionInput?.value || '').trim().replace(/[\r\n]+/g, ' ').replace(/\]/g, ')').replace(/\|/g, '-');
+      const tag = caption ? `[IMAGE: ${cleanSrc} | ${caption}]` : `[IMAGE: ${cleanSrc}]`;
+      const wasReplaced = csMediaManager.applyTag(tag);
+      if (inlineImgUrlInput) inlineImgUrlInput.value = '';
+      if (inlineImgCaptionInput) inlineImgCaptionInput.value = '';
+      if (inlineImgPanel) inlineImgPanel.style.display = 'none';
+      setStudioFeedback(feedbackEl, 'success', wasReplaced ? 'Inline image updated.' : 'Image inserted.');
+    });
+
+    document.getElementById('csTogglePlaceholderBtn')?.addEventListener('click', () => {
+      if (!placeholderPanel) return;
+      placeholderPanel.style.display = placeholderPanel.style.display === 'none' ? 'flex' : 'none';
+      if (inlineImgPanel) inlineImgPanel.style.display = 'none';
+    });
+    document.getElementById('csCancelPlaceholderBtn')?.addEventListener('click', () => {
+      if (placeholderPanel) placeholderPanel.style.display = 'none';
+    });
+    document.getElementById('csConfirmPlaceholderBtn')?.addEventListener('click', () => {
+      const pTitle = (placeholderTitleInput?.value || '').trim().replace(/[\r\n]+/g, ' ').replace(/\]/g, ')').replace(/\|/g, '-') || 'Reference Diagram';
+      const pDesc = (placeholderDescInput?.value || '').trim().replace(/[\r\n]+/g, ' ').replace(/\]/g, ')').replace(/\|/g, '-');
+      insertTextAtCursor(
+        contentInput,
+        pDesc ? `[IMAGE_PLACEHOLDER: ${pTitle} | ${pDesc}]` : `[IMAGE_PLACEHOLDER: ${pTitle}]`
+      );
+      csMediaManager.render();
+      if (placeholderTitleInput) placeholderTitleInput.value = '';
+      if (placeholderDescInput) placeholderDescInput.value = '';
+      if (placeholderPanel) placeholderPanel.style.display = 'none';
+      setStudioFeedback(feedbackEl, 'success', 'Placeholder frame inserted.');
+    });
+
+    importHtmlInput?.addEventListener('change', async () => {
+      const file = importHtmlInput.files && importHtmlInput.files[0];
+      importHtmlInput.value = '';
+      if (!file || !contentInput) return;
+      if (file.size > 2 * 1024 * 1024) {
+        setStudioFeedback(feedbackEl, 'error', 'HTML file is too large (max 2 MB).');
+        return;
+      }
+      try {
+        const text = await file.text();
+        const extracted = extractStructuredTextFromHtml(text);
+        if (!extracted) {
+          setStudioFeedback(feedbackEl, 'error', 'No headings or paragraphs found in that HTML file.');
+          return;
+        }
+        contentInput.value = extracted;
+        csMediaManager.render();
+        setStudioFeedback(feedbackEl, 'success', `Imported text structure from ${file.name}. Review before saving.`);
+      } catch (_err) {
+        setStudioFeedback(feedbackEl, 'error', 'Unable to read HTML file.');
+      }
+    });
+
+    pdfFileInput?.addEventListener('change', async () => {
+      const file = pdfFileInput.files && pdfFileInput.files[0];
+      if (!file) {
+        setSelectedPdf(null, '');
+        return;
+      }
+      const err = await validatePdfFile(file);
+      if (err) {
+        setStudioFeedback(feedbackEl, 'error', err);
+        setSelectedPdf(null, '');
+        return;
+      }
+      setStudioFeedback(feedbackEl, '', '');
+      setSelectedPdf(file, '');
+    });
+    pdfClearBtn?.addEventListener('click', () => setSelectedPdf(null, ''));
+
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const title = titleInput?.value.trim() || '';
+      const category = categoryInput?.value.trim() || '';
+      const badge = badgeInput?.value.trim() || 'Case Study';
+      const summary = summaryInput?.value.trim() || '';
+      const role = roleInput?.value.trim() || 'Project / Delivery Lead';
+      const domain = domainInput?.value.trim() || 'Technology & Telecom';
+      const team = teamInput?.value.trim() || 'Cross-Functional Team';
+      const governance = governanceInput?.value.trim() || 'PMP® & Agile';
+      const content = contentInput?.value.trim() || '';
+      const rawCover = coverUrlInput?.value.trim() || '';
+      const coverImage = rawCover ? sanitizeArticleImageSrc(rawCover) : '';
+      const coverCaption = (coverCaptionInput?.value || '').trim().slice(0, 220);
+      const tags = (tagsInput?.value || '')
+        .split(',')
+        .map((t) => t.trim())
+        .filter(Boolean)
+        .slice(0, 8);
+
+      if (rawCover && !coverImage) {
+        setStudioFeedback(feedbackEl, 'error', 'Cover image must be a valid https:// URL, assets/images/ path, or uploaded image.');
+        return;
+      }
+      if (title.length < 3 || category.length < 2 || summary.length < 10 || content.length < 20) {
+        setStudioFeedback(feedbackEl, 'error', 'Please fill in title, category, overview (10+ chars), and content (20+ chars).');
+        return;
+      }
+      if (!authorToken) {
+        openAuthModal(() => form.requestSubmit());
+        return;
+      }
+
+      if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.textContent = 'Saving...';
+      }
+      setStudioFeedback(feedbackEl, '', '');
+
+      const payload = {
+        title,
+        category,
+        badge,
+        summary,
+        role,
+        domain,
+        team,
+        governance,
+        content,
+        tags,
+        ...(coverImage ? { coverImage } : {}),
+        ...(coverCaption ? { coverCaption } : {}),
+      };
+
+      const isEdit = Boolean(editingCaseStudyId);
+      const pendingPdf = selectedPdfFile;
+
+      try {
+        let savedRecord;
+        if (staticMode) {
+          const words = content.replace(/\[IMAGE(?:_PLACEHOLDER)?:[^\]]+\]/g, '').trim().split(/\s+/).filter(Boolean).length;
+          const readTime = `${Math.max(1, Math.ceil(words / 200))} min read`;
+          if (isEdit) {
+            const existing = allCaseStudies.find((c) => c.id === editingCaseStudyId);
+            if (!existing) throw new Error('Case study not found.');
+            savedRecord = {
+              ...existing,
+              ...payload,
+              readTime,
+              updatedAt: new Date().toISOString(),
+            };
+            if (!coverImage) delete savedRecord.coverImage;
+            if (!coverCaption) delete savedRecord.coverCaption;
+            allCaseStudies = allCaseStudies.map((c) => (c.id === savedRecord.id ? savedRecord : c));
+          } else {
+            savedRecord = {
+              id: `cs_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+              ...payload,
+              readTime,
+              author: 'Pradeep Dhote',
+              publishedAt: new Date().toISOString(),
+              addedAt: new Date().toISOString(),
+            };
+            allCaseStudies = [savedRecord, ...allCaseStudies];
+          }
+          if (!upsertLocalRecord(STATIC_CASE_STUDIES_KEY, savedRecord)) {
+            throw new Error('Browser storage limit reached. Try smaller images or export JSON.');
+          }
+        } else {
+          const url = isEdit
+            ? `/api/case-studies/${encodeURIComponent(editingCaseStudyId)}`
+            : '/api/case-studies';
+          const res = await fetch(url, {
+            method: isEdit ? 'PUT' : 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${authorToken}`,
+            },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.status === 401) {
+            authorToken = null;
+            updateAuthButtonUI();
+            modal?.classList.remove('active');
+            openAuthModal(() => modal?.classList.add('active'));
+            return;
+          }
+          if (!res.ok || !data.caseStudy) {
+            throw new Error(data.error || 'Unable to save case study.');
+          }
+          savedRecord = data.caseStudy;
+          allCaseStudies = isEdit
+            ? allCaseStudies.map((c) => (c.id === savedRecord.id ? savedRecord : c))
+            : [savedRecord, ...allCaseStudies];
+        }
+
+        if (pendingPdf) {
+          if (saveBtn) saveBtn.textContent = 'Attaching PDF...';
+          const pdfRes = await attachPdfToRecord({
+            kind: 'case-study',
+            id: savedRecord.id,
+            file: pendingPdf,
+            list: allCaseStudies,
+            ghSync,
+          });
+          if (pdfRes.ok) {
+            allCaseStudies = pdfRes.nextList;
+          } else {
+            setStudioFeedback(feedbackEl, 'error', pdfRes.error || 'Saved text, but PDF attachment failed.');
+          }
+        } else {
+          await ghSync.maybeSyncJson(
+            allCaseStudies,
+            `${isEdit ? 'chore' : 'feat'}(case-studies): ${isEdit ? 'update' : 'add'} "${savedRecord.title.slice(0, 50)}"`
+          );
+        }
+
+        editingCaseStudyId = null;
+        setSelectedPdf(null, '');
+        csMediaManager.clearReplaceMode();
+        csMediaManager.render();
+        modal?.classList.remove('active');
+        clearEditQueryParam();
+        renderFilters();
+        renderCaseStudies();
+      } catch (err) {
+        setStudioFeedback(feedbackEl, 'error', err instanceof Error ? err.message : 'Unable to save case study.');
+      } finally {
+        if (saveBtn) {
+          saveBtn.disabled = false;
+          saveBtn.textContent = editingCaseStudyId ? 'Save Changes' : 'Publish Case Study';
+        }
+      }
+    });
+
+    loadKnowledgeHub();
+  }
+
+  /* -------------------- DEDICATED CASE STUDY / DOCUMENT PAGE CONTROLLER -------------------- */
+  if (caseStudyPage) {
+    const params = new URLSearchParams(window.location.search);
+    const isArticleDoc = params.get('type') === 'article';
+    const requestedId = params.get('id') || '';
+
+    let allItems = [];
+    let currentDoc = null;
+    let pendingPdfFile = null;
+    let tocObserver = null;
+
+    const navArticlesLink = document.getElementById('navArticlesLink');
+    const navInsightsLink = document.getElementById('navInsightsLink');
+    const backLink = document.getElementById('docBackLink');
+    const notFoundState = document.getElementById('docNotFoundState');
+    const contentShell = document.getElementById('docContentShell');
+
+    const badgeEl = document.getElementById('docBadge');
+    const metaLineEl = document.getElementById('docMetaLine');
+    const titleEl = document.getElementById('docTitle');
+    const summaryEl = document.getElementById('docSummary');
+    const downloadPdfBtn = document.getElementById('docDownloadPdfBtn');
+    const jumpPdfBtn = document.getElementById('docJumpPdfBtn');
+    const headerUploadPdfBtn = document.getElementById('docHeaderUploadPdfBtn');
+    const editInHubLink = document.getElementById('docEditInHubLink');
+    const pdfStatusNote = document.getElementById('docPdfStatusNote');
+    const coverFigure = document.getElementById('docCoverFigure');
+    const coverImg = document.getElementById('docCoverImg');
+    const coverCaption = document.getElementById('docCoverCaption');
+
+    const metaLabels = [1, 2, 3, 4].map((i) => document.getElementById(`docMetaLabel${i}`));
+    const metaValues = [1, 2, 3, 4].map((i) => document.getElementById(`docMetaValue${i}`));
+
+    const tocListEl = document.getElementById('docTocList');
+    const bodyEl = document.getElementById('docBody');
+    const tagsEl = document.getElementById('docTags');
+    const copyLinkBtn = document.getElementById('docCopyLinkBtn');
+    const downloadHtmlBtn = document.getElementById('docDownloadHtmlBtn');
+    const shareFeedback = document.getElementById('docShareFeedback');
+
+    const pdfFileMeta = document.getElementById('docPdfFileMeta');
+    const pdfOpenTabBtn = document.getElementById('docPdfOpenTabBtn');
+    const pdfToolbarDownloadBtn = document.getElementById('docPdfToolbarDownloadBtn');
+    const pdfRemoveBtn = document.getElementById('docPdfRemoveBtn');
+    const pdfViewerWrap = document.getElementById('docPdfViewerWrap');
+    const pdfFrame = document.getElementById('docPdfFrame');
+    const pdfEmptyState = document.getElementById('docPdfEmptyState');
+    const authorLockedHint = document.getElementById('docAuthorLockedHint');
+    const unlockToUploadBtn = document.getElementById('docUnlockToUploadBtn');
+    const authorUploadWrap = document.getElementById('docAuthorUploadWrap');
+    const pdfDropzone = document.getElementById('docPdfDropzone');
+    const pdfFileInput = document.getElementById('docPdfFileInput');
+    const pdfDropzoneTitle = document.getElementById('docPdfDropzoneTitle');
+    const pdfDropzoneHint = document.getElementById('docPdfDropzoneHint');
+    const pdfUploadSubmitBtn = document.getElementById('docPdfUploadSubmitBtn');
+    const pdfUploadClearBtn = document.getElementById('docPdfUploadClearBtn');
+    const pdfUploadFeedback = document.getElementById('docPdfUploadFeedback');
+
+    const prevLink = document.getElementById('docPrevLink');
+    const prevTitle = document.getElementById('docPrevTitle');
+    const allLink = document.getElementById('docAllLink');
+    const nextLink = document.getElementById('docNextLink');
+    const nextTitle = document.getElementById('docNextTitle');
+
+    const ghSync = createGitHubSyncController({
+      defaultFilePath: isArticleDoc ? 'public/data/articles.json' : 'public/data/case-studies.json',
+      entityLabel: isArticleDoc ? 'articles' : 'case-studies',
+      lockDefaultPath: true,
+      getList: () => allItems,
+    });
+
+    if (isArticleDoc) {
+      navArticlesLink?.classList.add('active');
+      navInsightsLink?.classList.remove('active');
+      if (backLink) {
+        backLink.href = 'articles.html';
+        backLink.textContent = '← Back to Articles';
+      }
+      if (allLink) {
+        allLink.href = 'articles.html';
+        allLink.textContent = 'All Articles';
+      }
+    }
+
+    function setPendingPdf(file) {
+      pendingPdfFile = file || null;
+      if (pdfDropzoneTitle) {
+        pdfDropzoneTitle.textContent = pendingPdfFile
+          ? pendingPdfFile.name
+          : 'Drop a PDF file here, or click to browse';
+      }
+      if (pdfDropzoneHint) {
+        pdfDropzoneHint.textContent = pendingPdfFile
+          ? `${formatFileSize(pendingPdfFile.size)} · Ready to upload & attach`
+          : 'Attaching a new PDF replaces the previous PDF for this document.';
+      }
+      if (pdfUploadSubmitBtn) pdfUploadSubmitBtn.disabled = !pendingPdfFile;
+      if (pdfUploadClearBtn) pdfUploadClearBtn.style.display = pendingPdfFile ? '' : 'none';
+      if (!pendingPdfFile && pdfFileInput) pdfFileInput.value = '';
+    }
+
+    function getMetaCells(doc) {
+      if (isArticleDoc) {
+        return [
+          { label: 'Category', value: doc.category || 'Article' },
+          { label: 'Author', value: doc.author || 'Pradeep Dhote' },
+          { label: 'Published', value: formatDisplayDate(doc.publishedAt) },
+          { label: 'Read Time', value: doc.readTime || '—' },
+        ];
+      }
+      return [
+        { label: 'Role', value: doc.role || '—' },
+        { label: 'Domain', value: doc.domain || '—' },
+        { label: 'Team', value: doc.team || '—' },
+        { label: 'Governance', value: doc.governance || '—' },
+      ];
+    }
+
+    function renderPdfSection(doc) {
+      const pdfUrl = resolveDocumentPdfUrl(doc);
+      const hasPdf = Boolean(pdfUrl);
+      const isAuthor = Boolean(authorToken);
+      const downloadName = doc.pdfName || `${slugifyFilename(doc.title)}.pdf`;
+
+      if (downloadPdfBtn) {
+        downloadPdfBtn.style.display = hasPdf ? '' : 'none';
+        if (hasPdf) {
+          downloadPdfBtn.href = pdfUrl;
+          downloadPdfBtn.setAttribute('download', downloadName);
+        }
+      }
+      if (jumpPdfBtn) {
+        jumpPdfBtn.textContent = hasPdf ? 'View Embedded PDF' : 'PDF Section';
+      }
+      if (headerUploadPdfBtn) {
+        headerUploadPdfBtn.style.display = isAuthor ? '' : 'none';
+        headerUploadPdfBtn.textContent = hasPdf ? 'Replace PDF' : 'Upload PDF';
+      }
+      if (editInHubLink) {
+        editInHubLink.style.display = isAuthor ? '' : 'none';
+        editInHubLink.textContent = isArticleDoc ? 'Edit Article' : 'Edit Case Study';
+        editInHubLink.href = isArticleDoc
+          ? `articles.html?edit=${encodeURIComponent(doc.id)}`
+          : `knowledge-center.html?edit=${encodeURIComponent(doc.id)}`;
+      }
+      if (pdfStatusNote) {
+        pdfStatusNote.textContent = hasPdf
+          ? `${downloadName}${doc.pdfSizeBytes ? ` · ${formatFileSize(doc.pdfSizeBytes)}` : ''}`
+          : 'No PDF attached yet';
+      }
+
+      if (pdfFileMeta) {
+        if (hasPdf) {
+          const parts = [downloadName];
+          if (doc.pdfSizeBytes) parts.push(formatFileSize(doc.pdfSizeBytes));
+          if (doc.pdfUpdatedAt) parts.push(`Updated ${formatDisplayDate(doc.pdfUpdatedAt)}`);
+          pdfFileMeta.textContent = parts.join(' · ');
+        } else {
+          pdfFileMeta.textContent = 'No PDF attached yet';
+        }
+      }
+
+      if (pdfOpenTabBtn) {
+        pdfOpenTabBtn.style.display = hasPdf ? '' : 'none';
+        if (hasPdf) pdfOpenTabBtn.href = pdfUrl;
+      }
+      if (pdfToolbarDownloadBtn) {
+        pdfToolbarDownloadBtn.style.display = hasPdf ? '' : 'none';
+        if (hasPdf) {
+          pdfToolbarDownloadBtn.href = pdfUrl;
+          pdfToolbarDownloadBtn.setAttribute('download', downloadName);
+        }
+      }
+      if (pdfRemoveBtn) {
+        pdfRemoveBtn.style.display = hasPdf && isAuthor ? '' : 'none';
+        pdfRemoveBtn.dataset.confirmStep = '';
+        pdfRemoveBtn.textContent = 'Remove PDF';
+      }
+
+      if (pdfViewerWrap && pdfFrame && pdfEmptyState) {
+        if (hasPdf) {
+          const frameSrc = pdfUrl.startsWith('blob:') ? pdfUrl : `${pdfUrl}#view=FitH`;
+          if (pdfFrame.dataset.loadedSrc !== frameSrc) {
+            pdfFrame.src = frameSrc;
+            pdfFrame.dataset.loadedSrc = frameSrc;
+          }
+          pdfViewerWrap.style.display = '';
+          pdfEmptyState.style.display = 'none';
+        } else {
+          pdfFrame.removeAttribute('src');
+          pdfFrame.dataset.loadedSrc = '';
+          pdfViewerWrap.style.display = 'none';
+          pdfEmptyState.style.display = '';
+        }
+      }
+
+      if (authorUploadWrap) authorUploadWrap.style.display = isAuthor ? '' : 'none';
+      if (authorLockedHint) authorLockedHint.style.display = isAuthor ? 'none' : 'flex';
+    }
+
+    function renderDocument(doc) {
+      currentDoc = doc;
+      document.title = `${doc.title} | Pradeep Dhote`;
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc && doc.summary) metaDesc.setAttribute('content', doc.summary);
+
+      if (notFoundState) notFoundState.style.display = 'none';
+      if (contentShell) contentShell.style.display = '';
+
+      if (badgeEl) badgeEl.textContent = isArticleDoc ? doc.category || 'Article' : doc.badge || doc.category || 'Case Study';
+      if (metaLineEl) {
+        metaLineEl.innerHTML = '';
+        const parts = [
+          !isArticleDoc ? doc.category : null,
+          formatDisplayDate(doc.publishedAt),
+          doc.readTime,
+          doc.author || 'Pradeep Dhote',
+        ].filter(Boolean);
+        parts.forEach((part, idx) => {
+          if (idx > 0) {
+            const dot = document.createElement('span');
+            dot.setAttribute('aria-hidden', 'true');
+            dot.textContent = '·';
+            metaLineEl.appendChild(dot);
+          }
+          const span = document.createElement('span');
+          span.textContent = part;
+          metaLineEl.appendChild(span);
+        });
+      }
+      if (titleEl) titleEl.textContent = doc.title;
+      if (summaryEl) summaryEl.textContent = doc.summary || '';
+
+      const cleanCover = sanitizeArticleImageSrc(doc.coverImage || '');
+      if (coverFigure && coverImg && coverCaption) {
+        if (cleanCover) {
+          coverImg.src = cleanCover;
+          coverImg.alt = doc.coverCaption || doc.title;
+          coverCaption.textContent = doc.coverCaption || '';
+          coverCaption.style.display = doc.coverCaption ? '' : 'none';
+          coverFigure.style.display = '';
+        } else {
+          coverImg.removeAttribute('src');
+          coverFigure.style.display = 'none';
+        }
+      }
+
+      const cells = getMetaCells(doc);
+      cells.forEach((cell, idx) => {
+        if (metaLabels[idx]) metaLabels[idx].textContent = cell.label;
+        if (metaValues[idx]) metaValues[idx].textContent = cell.value;
+      });
+
+      const headings = bodyEl ? renderArticleBlocksToDom(bodyEl, doc.content, { assignHeadingIds: true }) : [];
+      if (tocListEl) {
+        tocListEl.innerHTML = '';
+        const tocEntries = [...headings, { id: 'attached-pdf', text: 'Attached PDF Document', level: 2 }];
+        tocEntries.forEach((entry, idx) => {
+          const a = document.createElement('a');
+          a.className = `doc-toc-link${entry.level === 3 ? ' is-sub' : ''}${idx === 0 ? ' is-active' : ''}`;
+          a.href = `#${entry.id}`;
+          a.textContent = entry.text;
+          a.dataset.tocTarget = entry.id;
+          tocListEl.appendChild(a);
+        });
+
+        if (tocObserver) tocObserver.disconnect();
+        if ('IntersectionObserver' in window) {
+          tocObserver = new IntersectionObserver(
+            (entries) => {
+              const visible = entries
+                .filter((en) => en.isIntersecting)
+                .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+              if (visible.length === 0) return;
+              const activeId = visible[0].target.id;
+              tocListEl.querySelectorAll('.doc-toc-link').forEach((link) => {
+                link.classList.toggle('is-active', link.dataset.tocTarget === activeId);
+              });
+            },
+            { rootMargin: '-100px 0px -60% 0px', threshold: 0.05 }
+          );
+          tocEntries.forEach((entry) => {
+            const targetEl = document.getElementById(entry.id);
+            if (targetEl) tocObserver.observe(targetEl);
+          });
+        }
+      }
+
+      if (tagsEl) {
+        tagsEl.textContent =
+          Array.isArray(doc.tags) && doc.tags.length > 0 ? `Topics: ${doc.tags.join(' · ')}` : '';
+      }
+
+      renderPdfSection(doc);
+
+      const currentIdx = allItems.findIndex((it) => it.id === doc.id);
+      const prevItem = currentIdx > 0 ? allItems[currentIdx - 1] : null;
+      const nextItem = currentIdx >= 0 && currentIdx < allItems.length - 1 ? allItems[currentIdx + 1] : null;
+      const typePrefix = isArticleDoc ? 'type=article&' : '';
+
+      if (prevLink && prevTitle) {
+        if (prevItem) {
+          prevLink.href = `case-study.html?${typePrefix}id=${encodeURIComponent(prevItem.id)}`;
+          prevTitle.textContent = prevItem.title;
+          prevLink.style.visibility = 'visible';
+        } else {
+          prevLink.style.visibility = 'hidden';
+        }
+      }
+      if (nextLink && nextTitle) {
+        if (nextItem) {
+          nextLink.href = `case-study.html?${typePrefix}id=${encodeURIComponent(nextItem.id)}`;
+          nextTitle.textContent = nextItem.title;
+          nextLink.style.visibility = 'visible';
+        } else {
+          nextLink.style.visibility = 'hidden';
+        }
+      }
+    }
+
+    async function loadDocumentPage() {
+      allItems = isArticleDoc ? await fetchArticlesList() : await fetchCaseStudiesList();
+      ghSync.updateButtonUI();
+      if (allItems.length === 0) {
+        if (contentShell) contentShell.style.display = 'none';
+        if (notFoundState) notFoundState.style.display = '';
+        return;
+      }
+      const matched = requestedId ? allItems.find((it) => it.id === requestedId) : allItems[0];
+      if (!matched) {
+        if (contentShell) contentShell.style.display = 'none';
+        if (notFoundState) notFoundState.style.display = '';
+        return;
+      }
+      renderDocument(matched);
+    }
+
+    window.__refreshStudioRender = () => {
+      if (currentDoc) renderPdfSection(currentDoc);
+    };
+
+    headerUploadPdfBtn?.addEventListener('click', () => {
+      ensureAuthorUnlocked(() => {
+        if (currentDoc) renderPdfSection(currentDoc);
+        document.getElementById('attached-pdf')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => pdfFileInput?.focus(), 250);
+      });
+    });
+
+    unlockToUploadBtn?.addEventListener('click', () => {
+      openAuthModal(() => {
+        if (currentDoc) renderPdfSection(currentDoc);
+      });
+    });
+
+    pdfFileInput?.addEventListener('change', async () => {
+      const file = pdfFileInput.files && pdfFileInput.files[0];
+      if (!file) {
+        setPendingPdf(null);
+        return;
+      }
+      const err = await validatePdfFile(file);
+      if (err) {
+        setStudioFeedback(pdfUploadFeedback, 'error', err);
+        setPendingPdf(null);
+        return;
+      }
+      setStudioFeedback(pdfUploadFeedback, '', '');
+      setPendingPdf(file);
+    });
+
+    if (pdfDropzone) {
+      ['dragenter', 'dragover'].forEach((evt) => {
+        pdfDropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          pdfDropzone.classList.add('is-dragover');
+        });
+      });
+      ['dragleave', 'drop'].forEach((evt) => {
+        pdfDropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          pdfDropzone.classList.remove('is-dragover');
+        });
+      });
+      pdfDropzone.addEventListener('drop', async (e) => {
+        const file = e.dataTransfer?.files && e.dataTransfer.files[0];
+        if (!file) return;
+        const err = await validatePdfFile(file);
+        if (err) {
+          setStudioFeedback(pdfUploadFeedback, 'error', err);
+          return;
+        }
+        setStudioFeedback(pdfUploadFeedback, '', '');
+        setPendingPdf(file);
+      });
+    }
+
+    pdfUploadClearBtn?.addEventListener('click', () => {
+      setPendingPdf(null);
+      setStudioFeedback(pdfUploadFeedback, '', '');
+    });
+
+    pdfUploadSubmitBtn?.addEventListener('click', async () => {
+      if (!pendingPdfFile || !currentDoc) return;
+      if (!authorToken) {
+        openAuthModal(() => pdfUploadSubmitBtn.click());
+        return;
+      }
+      pdfUploadSubmitBtn.disabled = true;
+      pdfUploadSubmitBtn.textContent = 'Uploading...';
+      setStudioFeedback(pdfUploadFeedback, '', 'Uploading PDF...');
+      try {
+        const result = await attachPdfToRecord({
+          kind: isArticleDoc ? 'article' : 'case-study',
+          id: currentDoc.id,
+          file: pendingPdfFile,
+          list: allItems,
+          ghSync,
+        });
+        if (!result.ok) {
+          if (result.unauthorized) {
+            openAuthModal(() => {});
+          }
+          setStudioFeedback(pdfUploadFeedback, 'error', result.error || 'PDF upload failed.');
+          return;
+        }
+        allItems = result.nextList;
+        currentDoc = result.record;
+        setPendingPdf(null);
+        renderPdfSection(currentDoc);
+        setStudioFeedback(pdfUploadFeedback, 'success', result.message || 'PDF attached.');
+      } finally {
+        pdfUploadSubmitBtn.textContent = 'Upload & Attach PDF';
+        pdfUploadSubmitBtn.disabled = !pendingPdfFile;
+      }
+    });
+
+    pdfRemoveBtn?.addEventListener('click', async () => {
+      if (!currentDoc) return;
+      if (pdfRemoveBtn.dataset.confirmStep !== '1') {
+        pdfRemoveBtn.dataset.confirmStep = '1';
+        pdfRemoveBtn.textContent = 'Confirm Remove PDF';
+        return;
+      }
+      pdfRemoveBtn.disabled = true;
+      pdfRemoveBtn.textContent = 'Removing...';
+      try {
+        const result = await removePdfFromRecord({
+          kind: isArticleDoc ? 'article' : 'case-study',
+          id: currentDoc.id,
+          list: allItems,
+          ghSync,
+        });
+        if (!result.ok) {
+          if (result.unauthorized) openAuthModal(() => {});
+          setStudioFeedback(pdfUploadFeedback, 'error', result.error || 'Unable to remove PDF.');
+          return;
+        }
+        allItems = result.nextList;
+        currentDoc = result.record;
+        renderPdfSection(currentDoc);
+        setStudioFeedback(pdfUploadFeedback, 'success', result.message || 'Attached PDF removed.');
+      } finally {
+        pdfRemoveBtn.disabled = false;
+        pdfRemoveBtn.dataset.confirmStep = '';
+        pdfRemoveBtn.textContent = 'Remove PDF';
+      }
+    });
+
+    copyLinkBtn?.addEventListener('click', async () => {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(window.location.href);
+          setStudioFeedback(shareFeedback, 'success', 'Link copied to clipboard.');
+        } else {
+          setStudioFeedback(shareFeedback, 'success', window.location.href);
+        }
+      } catch (_err) {
+        setStudioFeedback(shareFeedback, 'error', 'Copy unavailable in this browser.');
+      }
+    });
+
+    downloadHtmlBtn?.addEventListener('click', () => {
+      if (!currentDoc) return;
+      const htmlDoc = buildStandaloneArticleHtml(currentDoc, {
+        backHref: isArticleDoc ? 'articles.html' : 'knowledge-center.html',
+        backLabel: isArticleDoc ? 'Back to All Articles' : 'Back to Knowledge Center',
+        metaCells: getMetaCells(currentDoc),
+      });
+      const filename = `${slugifyFilename(currentDoc.title)}.html`;
+      downloadBlobFile(filename, htmlDoc, 'text/html;charset=utf-8');
+      setStudioFeedback(shareFeedback, 'success', `Downloaded ${filename}`);
+    });
+
+    loadDocumentPage();
   }
 }
 

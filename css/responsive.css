@@ -484,3 +484,103 @@
     text-align: center;
   }
 }
+
+/* Responsive rules for Dedicated Case Study / Document Page & Knowledge Center */
+@media (max-width: 960px) {
+  .doc-layout-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .doc-toc-card {
+    position: static;
+  }
+
+  .doc-toc-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .doc-toc-link {
+    border-left: none;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 0.32rem 0.65rem;
+    font-size: 0.82rem;
+  }
+
+  .doc-toc-link.is-sub {
+    padding-left: 0.65rem;
+  }
+
+  .doc-meta-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .doc-meta-cell:nth-child(2n) {
+    border-right: none;
+  }
+
+  .doc-meta-cell:nth-child(-n+2) {
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .doc-pdf-frame {
+    height: 520px;
+  }
+}
+
+@media (max-width: 640px) {
+  .doc-hero-card,
+  .doc-body-card {
+    padding: 1.35rem;
+  }
+
+  .doc-pdf-toolbar,
+  .doc-pdf-viewer-wrap,
+  .doc-author-upload-wrap {
+    padding: 1.1rem;
+  }
+
+  .doc-action-row .btn,
+  .doc-action-row .studio-btn,
+  .doc-topbar-actions .studio-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .doc-pdf-frame {
+    height: 400px;
+  }
+
+  .doc-pager {
+    grid-template-columns: 1fr;
+  }
+
+  .doc-pager-link[style*="hidden"] {
+    display: none;
+  }
+
+  .doc-pager-all {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .doc-pager-next {
+    text-align: left;
+    align-items: flex-start;
+  }
+
+  .kc-resume-strip {
+    padding: 1.35rem;
+  }
+
+  .kc-resume-strip-actions,
+  .kc-resume-strip-actions .btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+

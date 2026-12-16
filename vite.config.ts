@@ -26,6 +26,7 @@ export default defineConfig(() => {
           articles: path.resolve(__dirname, 'articles.html'),
           podcasts: path.resolve(__dirname, 'podcasts.html'),
           knowledgeCenter: path.resolve(__dirname, 'knowledge-center.html'),
+          caseStudy: path.resolve(__dirname, 'case-study.html'),
           resume: path.resolve(__dirname, 'resume.html'),
           contact: path.resolve(__dirname, 'contact.html'),
         },
