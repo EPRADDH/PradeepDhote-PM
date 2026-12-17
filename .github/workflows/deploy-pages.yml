@@ -28,11 +28,32 @@ jobs:
           node-version: 20
           
 
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
       - name: Install dependencies
         run: npm install
 
       - name: Build static site
         run: npm run build
+
+      - name: Verify published catalog data
+        run: |
+          node -e "
+            const fs = require('fs');
+            for (const f of ['dist/data/articles.json', 'dist/data/case-studies.json']) {
+              if (!fs.existsSync(f)) {
+                console.error('Missing ' + f + ' — ensure public/data/ is tracked in Git and not ignored by .gitignore.');
+                process.exit(1);
+              }
+              const parsed = JSON.parse(fs.readFileSync(f, 'utf8'));
+              if (!Array.isArray(parsed) || parsed.length === 0) {
+                console.error('Invalid or empty JSON array in ' + f);
+                process.exit(1);
+              }
+              console.log('Verified ' + f + ' (' + parsed.length + ' items)');
+            }
+          "
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
@@ -48,4 +69,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

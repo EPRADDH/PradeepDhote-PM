@@ -576,15 +576,36 @@ function initDynamicStudioPages() {
   const authSubmitBtn = document.getElementById('authorAuthSubmitBtn');
   const githubStaticBanner = document.getElementById('githubStaticBanner');
 
+  const isKnownStaticHost =
+    window.location.hostname.endsWith('.github.io') || window.location.protocol === 'file:';
+
   function isJsonResponse(res) {
     if (!res || !res.ok) return false;
     const ct = res.headers.get('content-type') || '';
-    return ct.toLowerCase().includes('application/json');
+    return ct.toLowerCase().includes('json');
+  }
+
+  async function fetchStaticJsonArray(filename) {
+    const cacheBust = `v=${Date.now()}`;
+    const candidates = [`data/${filename}?${cacheBust}`, `public/data/${filename}?${cacheBust}`];
+    for (const url of candidates) {
+      try {
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res || !res.ok) continue;
+        const ct = (res.headers.get('content-type') || '').toLowerCase();
+        if (ct.includes('text/html')) continue;
+        const parsed = await res.json();
+        if (Array.isArray(parsed)) return parsed;
+      } catch (_err) {
+        // Try next candidate path
+      }
+    }
+    return [];
   }
 
   function showStaticBannerIfNeeded() {
     if (githubStaticBanner) {
-      githubStaticBanner.style.display = staticMode ? 'flex' : 'none';
+      githubStaticBanner.style.display = staticMode && Boolean(authorToken) ? 'flex' : 'none';
     }
   }
 
@@ -1456,24 +1477,29 @@ function initDynamicStudioPages() {
       document.getElementById('writeArticleModal')?.classList.remove('active');
       document.getElementById('writeCaseStudyModal')?.classList.remove('active');
     }
+    showStaticBannerIfNeeded();
   }
 
   async function refreshAuthorStatus() {
-    try {
-      const headers = authorToken ? { Authorization: `Bearer ${authorToken}` } : {};
-      const res = await fetch('/api/author/status', { headers });
-      if (isJsonResponse(res)) {
-        staticMode = false;
-        const data = await res.json();
-        authorConfigured = Boolean(data.configured);
-        if (!data.authenticated) {
-          authorToken = null;
+    if (isKnownStaticHost) {
+      staticMode = true;
+    } else {
+      try {
+        const headers = authorToken ? { Authorization: `Bearer ${authorToken}` } : {};
+        const res = await fetch('/api/author/status', { headers });
+        if (isJsonResponse(res)) {
+          staticMode = false;
+          const data = await res.json();
+          authorConfigured = Boolean(data.configured);
+          if (!data.authenticated) {
+            authorToken = null;
+          }
+        } else {
+          staticMode = true;
         }
-      } else {
+      } catch (_err) {
         staticMode = true;
       }
-    } catch (_err) {
-      staticMode = true;
     }
 
     if (staticMode) {
@@ -2206,30 +2232,23 @@ function initDynamicStudioPages() {
   async function fetchArticlesList() {
     let loadedFromBackend = false;
     let list = [];
-    try {
-      const res = await fetch('/api/articles');
-      if (isJsonResponse(res)) {
-        const data = await res.json();
-        list = Array.isArray(data.articles) ? data.articles : [];
-        loadedFromBackend = true;
+    if (!isKnownStaticHost) {
+      try {
+        const res = await fetch('/api/articles');
+        if (isJsonResponse(res)) {
+          const data = await res.json();
+          list = Array.isArray(data.articles) ? data.articles : [];
+          loadedFromBackend = true;
+        }
+      } catch (_err) {
+        loadedFromBackend = false;
       }
-    } catch (_err) {
-      loadedFromBackend = false;
     }
 
     if (!loadedFromBackend) {
       staticMode = true;
       showStaticBannerIfNeeded();
-      let base = [];
-      try {
-        const staticRes = await fetch(`data/articles.json?v=${Date.now()}`, { cache: 'no-store' });
-        if (isJsonResponse(staticRes)) {
-          const parsed = await staticRes.json();
-          if (Array.isArray(parsed)) base = parsed;
-        }
-      } catch (_err) {
-        base = [];
-      }
+      const base = await fetchStaticJsonArray('articles.json');
       const custom = readLocalJson(STATIC_ARTICLES_KEY, []);
       const deletedIds = new Set(readLocalJson(STATIC_DELETED_ARTICLES_KEY, []));
       const byId = new Map();
@@ -2247,30 +2266,23 @@ function initDynamicStudioPages() {
   async function fetchCaseStudiesList() {
     let loadedFromBackend = false;
     let list = [];
-    try {
-      const res = await fetch('/api/case-studies');
-      if (isJsonResponse(res)) {
-        const data = await res.json();
-        list = Array.isArray(data.caseStudies) ? data.caseStudies : [];
-        loadedFromBackend = true;
+    if (!isKnownStaticHost) {
+      try {
+        const res = await fetch('/api/case-studies');
+        if (isJsonResponse(res)) {
+          const data = await res.json();
+          list = Array.isArray(data.caseStudies) ? data.caseStudies : [];
+          loadedFromBackend = true;
+        }
+      } catch (_err) {
+        loadedFromBackend = false;
       }
-    } catch (_err) {
-      loadedFromBackend = false;
     }
 
     if (!loadedFromBackend) {
       staticMode = true;
       showStaticBannerIfNeeded();
-      let base = [];
-      try {
-        const staticRes = await fetch(`data/case-studies.json?v=${Date.now()}`, { cache: 'no-store' });
-        if (isJsonResponse(staticRes)) {
-          const parsed = await staticRes.json();
-          if (Array.isArray(parsed)) base = parsed;
-        }
-      } catch (_err) {
-        base = [];
-      }
+      const base = await fetchStaticJsonArray('case-studies.json');
       const custom = readLocalJson(STATIC_CASE_STUDIES_KEY, []);
       const deletedIds = new Set(readLocalJson(STATIC_DELETED_CASE_STUDIES_KEY, []));
       const byId = new Map();
