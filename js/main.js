@@ -656,13 +656,14 @@ function initDynamicStudioPages() {
     return String(Date.now());
   }
 
-  function formatDisplayDate(isoString) {
+  function formatDisplayDate(isoString, useUtc = false) {
     const parsed = new Date(isoString);
     if (Number.isNaN(parsed.getTime())) return 'Recently published';
     return parsed.toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
+      ...(useUtc ? { timeZone: 'UTC' } : {}),
     });
   }
 
@@ -2204,6 +2205,34 @@ function initDynamicStudioPages() {
   }
 
   /* -------------------- SHARED DATA & PDF HELPERS -------------------- */
+  const LOCKED_CASE_STUDY_DATES = Object.freeze({
+    'cs-brd-coal-mine-ems-v1': '2025-10-24T12:00:00.000Z',
+    'cs-brd-dgms-5g-private-network-coal-mine-v1': '2025-10-22T12:00:00.000Z',
+    'cs-prd-coal-mine-ems-v1': '2025-10-20T12:00:00.000Z',
+    'cs-prd-dgms-5g-private-network-coal-mine-v1': '2025-10-18T12:00:00.000Z',
+  });
+
+  function getLockedCaseStudyDate(item, fallbackItem) {
+    const id = item && typeof item.id === 'string' ? item.id : fallbackItem && fallbackItem.id;
+    if (id && Object.prototype.hasOwnProperty.call(LOCKED_CASE_STUDY_DATES, id)) {
+      return LOCKED_CASE_STUDY_DATES[id];
+    }
+    const source = fallbackItem && fallbackItem.dateLocked ? fallbackItem : item;
+    if (source && source.dateLocked && typeof source.publishedAt === 'string' && source.publishedAt.trim()) {
+      return source.publishedAt.trim();
+    }
+    return null;
+  }
+
+  function applyLockedCaseStudyDate(item, fallbackItem) {
+    if (!item || typeof item !== 'object') return item;
+    const lockedDate = getLockedCaseStudyDate(item, fallbackItem);
+    if (!lockedDate) return item;
+    const next = { ...item, publishedAt: lockedDate, dateLocked: true };
+    if (next.pdfUpdatedAt) next.pdfUpdatedAt = lockedDate;
+    return next;
+  }
+
   function getEntryOrderTimestamp(item) {
     if (!item || typeof item !== 'object') return 0;
     const added = item.addedAt ? Date.parse(item.addedAt) : Number.NaN;
@@ -2294,7 +2323,7 @@ function initDynamicStudioPages() {
       list = Array.from(byId.values());
     }
 
-    return sortNewestEntryFirst(list);
+    return sortNewestEntryFirst(list.map((item) => applyLockedCaseStudyDate(item)));
   }
 
   function upsertLocalRecord(storageKey, record) {
@@ -2326,13 +2355,14 @@ function initDynamicStudioPages() {
       if (prevBlob) URL.revokeObjectURL(prevBlob);
       sessionPdfBlobUrls.set(pdfPath, URL.createObjectURL(file));
 
-      const updated = {
+      const rawUpdated = {
         ...target,
         pdfPath,
         pdfName: file.name.replace(/[^a-zA-Z0-9._ -]/g, '_').slice(0, 100) || storedName,
         pdfSizeBytes: file.size,
         pdfUpdatedAt: new Date().toISOString(),
       };
+      const updated = isArticle ? rawUpdated : applyLockedCaseStudyDate(rawUpdated, target);
       upsertLocalRecord(storageKey, updated);
       const nextList = list.map((item) => (item.id === id ? updated : item));
 
@@ -4398,6 +4428,17 @@ function initDynamicStudioPages() {
       csMediaManager.render();
       if (inlineImgPanel) inlineImgPanel.style.display = 'none';
       if (placeholderPanel) placeholderPanel.style.display = 'none';
+      const lockedDateNotice = document.getElementById('csLockedDateNotice');
+      if (lockedDateNotice) {
+        const lockedDate = existingItem ? getLockedCaseStudyDate(existingItem) : null;
+        if (lockedDate) {
+          lockedDateNotice.textContent = `Post date locked to ${formatDisplayDate(lockedDate, true)} (from source PDF) and cannot be changed.`;
+          lockedDateNotice.style.display = '';
+        } else {
+          lockedDateNotice.textContent = '';
+          lockedDateNotice.style.display = 'none';
+        }
+      }
       setStudioFeedback(feedbackEl, '', '');
       modal?.classList.add('active');
       if (titleInput) setTimeout(() => titleInput.focus(), 50);
@@ -4563,6 +4604,18 @@ function initDynamicStudioPages() {
         catSpan.className = 'editorial-meta-category';
         catSpan.textContent = item.badge || item.category;
         metaLine.appendChild(catSpan);
+
+        if (item.publishedAt) {
+          const dot = document.createElement('span');
+          dot.setAttribute('aria-hidden', 'true');
+          dot.textContent = '·';
+          const dateSpan = document.createElement('span');
+          dateSpan.textContent = formatDisplayDate(item.publishedAt, Boolean(item.dateLocked));
+          if (item.dateLocked) {
+            dateSpan.title = 'Locked to original PDF date';
+          }
+          metaLine.append(dot, dateSpan);
+        }
 
         const pdfUrl = resolveDocumentPdfUrl(item);
         if (pdfUrl) {
@@ -4991,6 +5044,7 @@ function initDynamicStudioPages() {
             };
             if (!coverImage) delete savedRecord.coverImage;
             if (!coverCaption) delete savedRecord.coverCaption;
+            savedRecord = applyLockedCaseStudyDate(savedRecord, existing);
             allCaseStudies = allCaseStudies.map((c) => (c.id === savedRecord.id ? savedRecord : c));
           } else {
             savedRecord = {
@@ -5232,7 +5286,11 @@ function initDynamicStudioPages() {
         if (hasPdf) {
           const parts = [downloadName];
           if (doc.pdfSizeBytes) parts.push(formatFileSize(doc.pdfSizeBytes));
-          if (doc.pdfUpdatedAt) parts.push(`Updated ${formatDisplayDate(doc.pdfUpdatedAt)}`);
+          if (!isArticleDoc && doc.dateLocked && doc.publishedAt) {
+            parts.push(`Dated ${formatDisplayDate(doc.publishedAt, true)}`);
+          } else if (doc.pdfUpdatedAt) {
+            parts.push(`Updated ${formatDisplayDate(doc.pdfUpdatedAt)}`);
+          }
           pdfFileMeta.textContent = parts.join(' · ');
         } else {
           pdfFileMeta.textContent = 'No PDF attached yet';
@@ -5291,7 +5349,7 @@ function initDynamicStudioPages() {
         metaLineEl.innerHTML = '';
         const parts = [
           !isArticleDoc ? doc.category : null,
-          formatDisplayDate(doc.publishedAt),
+          formatDisplayDate(doc.publishedAt, Boolean(doc.dateLocked)),
           doc.readTime,
           doc.author || 'Pradeep Dhote',
         ].filter(Boolean);

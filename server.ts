@@ -53,8 +53,43 @@ interface CaseStudyRecord {
   readTime: string;
   author: string;
   publishedAt: string;
+  dateLocked?: boolean;
   addedAt?: string;
   updatedAt?: string;
+}
+
+const LOCKED_CASE_STUDY_DATES: Readonly<Record<string, string>> = Object.freeze({
+  'cs-brd-coal-mine-ems-v1': '2025-10-24T12:00:00.000Z',
+  'cs-brd-dgms-5g-private-network-coal-mine-v1': '2025-10-22T12:00:00.000Z',
+  'cs-prd-coal-mine-ems-v1': '2025-10-20T12:00:00.000Z',
+  'cs-prd-dgms-5g-private-network-coal-mine-v1': '2025-10-18T12:00:00.000Z',
+});
+
+function getLockedCaseStudyDate(id: string, existing?: { dateLocked?: boolean; publishedAt?: string }): string | null {
+  if (Object.prototype.hasOwnProperty.call(LOCKED_CASE_STUDY_DATES, id)) {
+    return LOCKED_CASE_STUDY_DATES[id];
+  }
+  if (existing?.dateLocked && typeof existing.publishedAt === 'string' && existing.publishedAt.trim()) {
+    return existing.publishedAt.trim();
+  }
+  return null;
+}
+
+function enforceLockedCaseStudyDate(
+  record: CaseStudyRecord,
+  existing?: { dateLocked?: boolean; publishedAt?: string }
+): CaseStudyRecord {
+  const lockedDate = getLockedCaseStudyDate(record.id, existing ?? record);
+  if (!lockedDate) return record;
+  const next: CaseStudyRecord = {
+    ...record,
+    publishedAt: lockedDate,
+    dateLocked: true,
+  };
+  if (next.pdfUpdatedAt) {
+    next.pdfUpdatedAt = lockedDate;
+  }
+  return next;
 }
 
 interface PodcastRecord {
@@ -541,7 +576,7 @@ async function readArticlesUnlocked(): Promise<ArticleRecord[]> {
 async function readCaseStudiesUnlocked(): Promise<CaseStudyRecord[]> {
   const fromPublic = await readJsonArrayFile<CaseStudyRecord>(PUBLIC_CASE_STUDIES_FILE);
   if (fromPublic !== null) {
-    return sortNewestEntryFirst(fromPublic);
+    return sortNewestEntryFirst(fromPublic.map((item) => enforceLockedCaseStudyDate(item)));
   }
   const existing = await readJsonArrayFile<CaseStudyRecord>(CASE_STUDIES_FILE);
   if (existing === null) {
@@ -550,7 +585,7 @@ async function readCaseStudiesUnlocked(): Promise<CaseStudyRecord[]> {
     await syncPublicCaseStudies(seeded);
     return sortNewestEntryFirst(seeded);
   }
-  return sortNewestEntryFirst(existing);
+  return sortNewestEntryFirst(existing.map((item) => enforceLockedCaseStudyDate(item)));
 }
 
 async function deleteDocumentPdfFile(pdfPath?: string): Promise<void> {
@@ -685,7 +720,7 @@ async function updateArticlePdfMeta(
 async function getCaseStudies(): Promise<CaseStudyRecord[]> {
   const fromPublic = await readJsonArrayFile<CaseStudyRecord>(PUBLIC_CASE_STUDIES_FILE);
   if (fromPublic !== null) {
-    return sortNewestEntryFirst(fromPublic);
+    return sortNewestEntryFirst(fromPublic.map((item) => enforceLockedCaseStudyDate(item)));
   }
   const existing = await readJsonArrayFile<CaseStudyRecord>(CASE_STUDIES_FILE);
   if (existing === null) {
@@ -701,9 +736,9 @@ async function getCaseStudies(): Promise<CaseStudyRecord[]> {
     });
     caseStudyWriteQueue = task.catch(() => undefined);
     await task;
-    return sortNewestEntryFirst(seeded);
+    return sortNewestEntryFirst(seeded.map((item) => enforceLockedCaseStudyDate(item)));
   }
-  return sortNewestEntryFirst(existing);
+  return sortNewestEntryFirst(existing.map((item) => enforceLockedCaseStudyDate(item)));
 }
 
 async function createCaseStudy(input: {
@@ -800,11 +835,12 @@ async function updateCaseStudyById(
     } else {
       delete next.coverCaption;
     }
+    const finalized = enforceLockedCaseStudyDate(next, existing);
     const nextList = [...current];
-    nextList[idx] = next;
+    nextList[idx] = finalized;
     await writeJsonAtomic(CASE_STUDIES_FILE, nextList);
     await syncPublicCaseStudies(nextList);
-    updatedRecord = next;
+    updatedRecord = finalized;
   });
 
   caseStudyWriteQueue = task.catch(() => undefined);
@@ -859,11 +895,12 @@ async function updateCaseStudyPdfMeta(
       delete next.pdfSizeBytes;
       delete next.pdfUpdatedAt;
     }
+    const finalized = enforceLockedCaseStudyDate(next, existing);
     const nextList = [...current];
-    nextList[idx] = next;
+    nextList[idx] = finalized;
     await writeJsonAtomic(CASE_STUDIES_FILE, nextList);
     await syncPublicCaseStudies(nextList);
-    updatedRecord = next;
+    updatedRecord = finalized;
   });
 
   caseStudyWriteQueue = task.catch(() => undefined);
@@ -1623,6 +1660,24 @@ async function startServer(): Promise<void> {
       return;
     }
     try {
+      const rawBody = (req.body && typeof req.body === 'object' ? req.body : {}) as Record<string, unknown>;
+      const existingList = await getCaseStudies();
+      const existingItem = existingList.find((item) => item.id === id);
+      const lockedDate = existingItem ? getLockedCaseStudyDate(id, existingItem) : getLockedCaseStudyDate(id);
+      if (lockedDate) {
+        const requestedPub = typeof rawBody.publishedAt === 'string' ? rawBody.publishedAt.trim() : '';
+        const lockedMs = Date.parse(lockedDate);
+        const requestedMs = requestedPub ? Date.parse(requestedPub) : Number.NaN;
+        const pubChanged =
+          Boolean(requestedPub) &&
+          (requestedPub !== lockedDate && (Number.isNaN(requestedMs) || requestedMs !== lockedMs));
+        if (pubChanged || rawBody.dateLocked === false) {
+          res.status(400).json({
+            error: 'The publication date for this document is locked to the original PDF date and cannot be changed.',
+          });
+          return;
+        }
+      }
       const updated = await updateCaseStudyById(id, parsed.value);
       if (!updated) {
         res.status(404).json({ error: 'Case study not found.' });
