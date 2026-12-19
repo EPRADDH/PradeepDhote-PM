@@ -1124,11 +1124,206 @@ function initDynamicStudioPages() {
     return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
   }
 
-  function parseArticleBlocks(content) {
+  function sanitizeInlineHref(rawUrl) {
+    const trimmed = String(rawUrl || '').trim();
+    if (!/^https?:\/\//i.test(trimmed)) return '';
+    try {
+      const parsed = new URL(trimmed);
+      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return '';
+      return parsed.href;
+    } catch {
+      return '';
+    }
+  }
+
+  function stripInlineMarkdown(text) {
+    return String(text || '')
+      .replace(/`([^`\n]+)`/g, '$1')
+      .replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g, '$1')
+      .replace(/\*\*([^*\n]+(?:\*(?!\*)[^*\n]*)*)\*\*/g, '$1')
+      .replace(/\*([^\s*\n](?:[^*\n]*[^\s*\n])?)\*/g, '$1')
+      .trim();
+  }
+
+  function tokenizeInlineMarkdown(text) {
+    const str = String(text || '');
+    const tokens = [];
+    const pattern =
+      /`([^`\n]+)`|\*\*([^\s*\n](?:[^*\n]*[^\s*\n])?|\*\*)\*\*|\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)|\*([^\s*\n](?:[^*\n]*[^\s*\n])?)\*/g;
+    let lastIndex = 0;
+    let match;
+
+    while ((match = pattern.exec(str)) !== null) {
+      const idx = match.index;
+      // Avoid italicizing mid-word asterisks like 2*x*3
+      if (match[5] !== undefined && idx > 0 && /[A-Za-z0-9]/.test(str[idx - 1])) {
+        pattern.lastIndex = idx + 1;
+        continue;
+      }
+      if (idx > lastIndex) {
+        tokens.push({ type: 'text', value: str.slice(lastIndex, idx) });
+      }
+      if (match[1] !== undefined) {
+        tokens.push({ type: 'code', value: match[1] });
+      } else if (match[2] !== undefined && match[2] !== '**') {
+        tokens.push({ type: 'strong', value: match[2] });
+      } else if (match[3] !== undefined && match[4] !== undefined) {
+        const href = sanitizeInlineHref(match[4]);
+        if (href) {
+          tokens.push({ type: 'link', label: match[3], href });
+        } else {
+          tokens.push({ type: 'text', value: match[0] });
+        }
+      } else if (match[5] !== undefined) {
+        tokens.push({ type: 'em', value: match[5] });
+      } else {
+        tokens.push({ type: 'text', value: match[0] });
+      }
+      lastIndex = pattern.lastIndex;
+    }
+
+    if (lastIndex < str.length) {
+      tokens.push({ type: 'text', value: str.slice(lastIndex) });
+    }
+    return tokens;
+  }
+
+  function appendInlineMarkdown(parent, text, depth = 0) {
+    if (depth > 2) {
+      parent.appendChild(document.createTextNode(String(text || '')));
+      return;
+    }
+    tokenizeInlineMarkdown(text).forEach((tok) => {
+      if (tok.type === 'code') {
+        const code = document.createElement('code');
+        code.className = 'article-inline-code';
+        code.textContent = tok.value;
+        parent.appendChild(code);
+      } else if (tok.type === 'strong') {
+        const strong = document.createElement('strong');
+        appendInlineMarkdown(strong, tok.value, depth + 1);
+        parent.appendChild(strong);
+      } else if (tok.type === 'em') {
+        const em = document.createElement('em');
+        appendInlineMarkdown(em, tok.value, depth + 1);
+        parent.appendChild(em);
+      } else if (tok.type === 'link') {
+        const a = document.createElement('a');
+        a.className = 'article-inline-link';
+        a.href = tok.href;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = tok.label;
+        parent.appendChild(a);
+      } else {
+        parent.appendChild(document.createTextNode(tok.value));
+      }
+    });
+  }
+
+  function renderInlineMarkdownToHtml(text, depth = 0) {
+    if (depth > 2) return escapeHtml(text);
+    return tokenizeInlineMarkdown(text)
+      .map((tok) => {
+        if (tok.type === 'code') return `<code>${escapeHtml(tok.value)}</code>`;
+        if (tok.type === 'strong') return `<strong>${renderInlineMarkdownToHtml(tok.value, depth + 1)}</strong>`;
+        if (tok.type === 'em') return `<em>${renderInlineMarkdownToHtml(tok.value, depth + 1)}</em>`;
+        if (tok.type === 'link') {
+          return `<a href="${escapeHtml(tok.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(tok.label)}</a>`;
+        }
+        return escapeHtml(tok.value);
+      })
+      .join('');
+  }
+
+  function splitMarkdownTableRow(line) {
+    let trimmed = String(line || '').trim();
+    if (trimmed.startsWith('|')) trimmed = trimmed.slice(1);
+    if (trimmed.endsWith('|') && !trimmed.endsWith('\\|')) trimmed = trimmed.slice(0, -1);
+    const cells = [];
+    let current = '';
+    for (let i = 0; i < trimmed.length; i += 1) {
+      if (trimmed[i] === '\\' && trimmed[i + 1] === '|') {
+        current += '|';
+        i += 1;
+      } else if (trimmed[i] === '|') {
+        cells.push(current.trim());
+        current = '';
+      } else {
+        current += trimmed[i];
+      }
+    }
+    cells.push(current.trim());
+    return cells;
+  }
+
+  function parseTableDelimiterRow(line) {
+    if (!String(line || '').includes('|')) return null;
+    const cells = splitMarkdownTableRow(line);
+    if (cells.length < 2) return null;
+    const alignments = [];
+    for (let i = 0; i < cells.length; i += 1) {
+      const c = cells[i].replace(/\s+/g, '');
+      if (!/^:?-{3,}:?$/.test(c)) return null;
+      if (c.startsWith(':') && c.endsWith(':')) alignments.push('center');
+      else if (c.endsWith(':')) alignments.push('right');
+      else alignments.push('left');
+    }
+    return alignments;
+  }
+
+  function parseVisualPlaceholderQuote(qLines) {
+    const cleaned = qLines.map((l) => l.trim()).filter(Boolean);
+    if (cleaned.length === 0) return null;
+    if (!/^\*{0,2}\[VISUAL PLACEHOLDER\]\*{0,2}$/i.test(cleaned[0])) return null;
+
+    let visualType = '';
+    let caption = '';
+    const descParts = [];
+    let activeField = '';
+
+    for (let i = 1; i < cleaned.length; i += 1) {
+      const item = cleaned[i].replace(/^[-*•]\s+/, '').trim();
+      const typeMatch = /^\*{0,2}Type:\*{0,2}\s*(.+)$/i.exec(item);
+      if (typeMatch) {
+        visualType = stripInlineMarkdown(typeMatch[1]);
+        activeField = 'type';
+        continue;
+      }
+      const capMatch = /^\*{0,2}(?:Suggested\s+)?Caption:\*{0,2}\s*(.+)$/i.exec(item);
+      if (capMatch) {
+        caption = capMatch[1].trim();
+        activeField = 'caption';
+        continue;
+      }
+      const descMatch = /^\*{0,2}Description(?:\s*\/\s*Prompt)?:\*{0,2}\s*(.+)$/i.exec(item)
+        || /^\*{0,2}Prompt:\*{0,2}\s*(.+)$/i.exec(item);
+      if (descMatch) {
+        descParts.push(descMatch[1].trim());
+        activeField = 'desc';
+        continue;
+      }
+      if (activeField === 'desc') descParts.push(item);
+      else if (activeField === 'caption' && !caption) caption = item;
+      else descParts.push(item);
+    }
+
+    return {
+      type: 'placeholder',
+      visualType,
+      title: caption || 'Planned Visual Reference',
+      desc: descParts.join(' ').trim(),
+    };
+  }
+
+  function parseArticleBlocks(content, depth = 0) {
     const blocks = [];
     const lines = String(content || '').replace(/\r\n/g, '\n').split('\n');
     let paragraphLines = [];
-    let listItems = [];
+    let ulItems = [];
+    let olItems = [];
+    let olStart = 1;
+    let quoteLines = [];
 
     function flushParagraph() {
       if (paragraphLines.length === 0) return;
@@ -1137,64 +1332,178 @@ function initDynamicStudioPages() {
       if (text) blocks.push({ type: 'p', text });
     }
 
-    function flushList() {
-      if (listItems.length === 0) return;
-      blocks.push({ type: 'ul', items: [...listItems] });
-      listItems = [];
+    function flushUl() {
+      if (ulItems.length === 0) return;
+      blocks.push({ type: 'ul', items: [...ulItems] });
+      ulItems = [];
     }
 
-    lines.forEach((rawLine) => {
+    function flushOl() {
+      if (olItems.length === 0) return;
+      blocks.push({ type: 'ol', items: [...olItems], start: olStart });
+      olItems = [];
+      olStart = 1;
+    }
+
+    function flushQuote() {
+      if (quoteLines.length === 0) return;
+      const captured = [...quoteLines];
+      quoteLines = [];
+      const placeholder = parseVisualPlaceholderQuote(captured);
+      if (placeholder) {
+        blocks.push(placeholder);
+      } else {
+        const innerBlocks =
+          depth < 1
+            ? parseArticleBlocks(captured.join('\n'), depth + 1)
+            : [{ type: 'p', text: captured.join(' ').trim() }];
+        if (innerBlocks.length > 0) {
+          blocks.push({ type: 'blockquote', blocks: innerBlocks });
+        }
+      }
+    }
+
+    function flushAll() {
+      flushParagraph();
+      flushUl();
+      flushOl();
+      flushQuote();
+    }
+
+    for (let i = 0; i < lines.length; i += 1) {
+      const rawLine = lines[i];
       const line = rawLine.trim();
+
+      // Fenced code blocks
+      const fenceMatch = /^```([a-zA-Z0-9_+-]*)\s*$/.exec(line);
+      if (fenceMatch) {
+        flushAll();
+        const lang = (fenceMatch[1] || '').trim().toLowerCase();
+        const codeLines = [];
+        i += 1;
+        while (i < lines.length && !/^```\s*$/.test(lines[i].trim())) {
+          codeLines.push(lines[i]);
+          i += 1;
+        }
+        blocks.push({ type: 'code', lang, code: codeLines.join('\n') });
+        continue;
+      }
+
       if (!line) {
-        flushParagraph();
-        flushList();
-        return;
+        flushAll();
+        continue;
       }
 
-      const h3Match = /^###\s+(.+)$/.exec(line);
+      // Blockquotes (including structured > **[VISUAL PLACEHOLDER]** blocks)
+      const quoteMatch = /^>\s?(.*)$/.exec(line);
+      if (quoteMatch) {
+        flushParagraph();
+        flushUl();
+        flushOl();
+        quoteLines.push(quoteMatch[1]);
+        continue;
+      }
+      flushQuote();
+
+      // Horizontal rules
+      if (/^(?:-{3,}|\*{3,}|_{3,})$/.test(line)) {
+        flushAll();
+        blocks.push({ type: 'hr' });
+        continue;
+      }
+
+      // Headings (# and ## -> h2 since page renders <h1>; ### and #### -> h3)
+      const h3Match = /^#{3,4}\s+(.+)$/.exec(line);
       if (h3Match) {
-        flushParagraph();
-        flushList();
+        flushAll();
         blocks.push({ type: 'h3', text: h3Match[1].trim() });
-        return;
+        continue;
       }
 
-      const h2Match = /^##\s+(.+)$/.exec(line);
+      const h2Match = /^#{1,2}\s+(.+)$/.exec(line);
       if (h2Match) {
-        flushParagraph();
-        flushList();
+        flushAll();
         blocks.push({ type: 'h2', text: h2Match[1].trim() });
-        return;
+        continue;
       }
 
+      // Markdown pipe tables
+      if (line.includes('|') && i + 1 < lines.length) {
+        const alignments = parseTableDelimiterRow(lines[i + 1]);
+        if (alignments) {
+          const headers = splitMarkdownTableRow(line);
+          if (headers.length >= 2) {
+            flushAll();
+            const colCount = headers.length;
+            const normAlign = headers.map((_, idx) => alignments[idx] || 'left');
+            const rows = [];
+            i += 2;
+            while (i < lines.length) {
+              const rowLine = lines[i].trim();
+              if (!rowLine || !rowLine.includes('|')) {
+                i -= 1;
+                break;
+              }
+              if (/^(?:#{1,4}\s|>|```|[-*•]\s|\d+\.\s|\[IMAGE)/.test(rowLine)) {
+                i -= 1;
+                break;
+              }
+              const cells = splitMarkdownTableRow(rowLine);
+              const normalized = [];
+              for (let c = 0; c < colCount; c += 1) {
+                normalized.push(cells[c] !== undefined ? cells[c] : '');
+              }
+              rows.push(normalized);
+              i += 1;
+            }
+            blocks.push({ type: 'table', headers, alignments: normAlign, rows });
+            continue;
+          }
+        }
+      }
+
+      // Ordered lists
+      const olMatch = /^(\d+)\.\s+(.+)$/.exec(line);
+      if (olMatch) {
+        flushParagraph();
+        flushUl();
+        if (olItems.length === 0) olStart = parseInt(olMatch[1], 10) || 1;
+        olItems.push(olMatch[2].trim());
+        continue;
+      }
+
+      // Unordered lists
       const bulletMatch = /^[-*•]\s+(.+)$/.exec(line);
       if (bulletMatch) {
         flushParagraph();
-        listItems.push(bulletMatch[1].trim());
-        return;
+        flushOl();
+        ulItems.push(bulletMatch[1].trim());
+        continue;
       }
 
+      // Legacy [IMAGE_PLACEHOLDER: title | desc]
       const placeholderMatch = /^\[IMAGE_PLACEHOLDER:\s*([^|\]]+?)(?:\s*\|\s*([^\]]*))?\]$/i.exec(line);
       if (placeholderMatch) {
-        flushParagraph();
-        flushList();
+        flushAll();
         blocks.push({
           type: 'placeholder',
+          visualType: '',
           title: placeholderMatch[1].trim(),
           desc: (placeholderMatch[2] || '').trim(),
         });
-        return;
+        continue;
       }
 
+      // Inline [IMAGE: src | caption]
       const imageMatch = /^\[IMAGE:\s*([^|\]]+?)(?:\s*\|\s*([^\]]*))?\]$/i.exec(line);
       if (imageMatch) {
-        flushParagraph();
-        flushList();
+        flushAll();
         const rawSrc = imageMatch[1].trim();
         const caption = (imageMatch[2] || '').trim();
         if (rawSrc.toLowerCase() === 'placeholder') {
           blocks.push({
             type: 'placeholder',
+            visualType: '',
             title: caption || 'Reference Image Placeholder',
             desc: 'Replace placeholder tag with architecture diagram or chart.',
           });
@@ -1205,23 +1514,25 @@ function initDynamicStudioPages() {
           } else {
             blocks.push({
               type: 'placeholder',
+              visualType: '',
               title: caption || 'External Image Reference',
               desc: 'Invalid or unsupported image path.',
             });
           }
         }
-        return;
+        continue;
       }
 
+      // Standard Markdown image ![alt](url)
       const mdImgMatch = /^!\[([^\]]*)\]\(([^)]+)\)$/.exec(line);
       if (mdImgMatch) {
-        flushParagraph();
-        flushList();
+        flushAll();
         const alt = mdImgMatch[1].trim();
         const rawUrl = mdImgMatch[2].trim();
         if (rawUrl.toLowerCase() === 'placeholder') {
           blocks.push({
             type: 'placeholder',
+            visualType: '',
             title: alt || 'Reference Image Placeholder',
             desc: 'Replace placeholder tag with your reference architecture diagram.',
           });
@@ -1231,45 +1542,42 @@ function initDynamicStudioPages() {
             blocks.push({ type: 'image', src: cleanSrc, caption: alt });
           }
         }
-        return;
+        continue;
       }
 
-      flushList();
+      flushUl();
+      flushOl();
       paragraphLines.push(line);
-    });
+    }
 
-    flushParagraph();
-    flushList();
+    flushAll();
     return blocks;
   }
 
-  function renderArticleBlocksToDom(container, content, options = {}) {
-    container.innerHTML = '';
-    const blocks = parseArticleBlocks(content);
-    const headings = [];
-    let headingCounter = 0;
-
+  function renderArticleBlocksListToDom(container, blocks, options, headingState) {
     blocks.forEach((block) => {
       if (block.type === 'h2') {
         const el = document.createElement(options.assignHeadingIds ? 'h2' : 'h3');
         el.className = 'article-reader-h2';
-        el.textContent = block.text;
+        appendInlineMarkdown(el, block.text);
         if (options.assignHeadingIds) {
-          headingCounter += 1;
-          const id = `sec-${headingCounter}-${slugifyFilename(block.text).slice(0, 36)}`;
+          const plain = stripInlineMarkdown(block.text);
+          headingState.count += 1;
+          const id = `sec-${headingState.count}-${slugifyFilename(plain).slice(0, 36)}`;
           el.id = id;
-          headings.push({ id, text: block.text, level: 2 });
+          headingState.headings.push({ id, text: plain, level: 2 });
         }
         container.appendChild(el);
       } else if (block.type === 'h3') {
         const el = document.createElement(options.assignHeadingIds ? 'h3' : 'h4');
         el.className = 'article-reader-h3';
-        el.textContent = block.text;
+        appendInlineMarkdown(el, block.text);
         if (options.assignHeadingIds) {
-          headingCounter += 1;
-          const id = `sec-${headingCounter}-${slugifyFilename(block.text).slice(0, 36)}`;
+          const plain = stripInlineMarkdown(block.text);
+          headingState.count += 1;
+          const id = `sec-${headingState.count}-${slugifyFilename(plain).slice(0, 36)}`;
           el.id = id;
-          headings.push({ id, text: block.text, level: 3 });
+          headingState.headings.push({ id, text: plain, level: 3 });
         }
         container.appendChild(el);
       } else if (block.type === 'ul') {
@@ -1277,59 +1585,207 @@ function initDynamicStudioPages() {
         ul.className = 'article-reader-list';
         block.items.forEach((itemText) => {
           const li = document.createElement('li');
-          li.textContent = itemText;
+          appendInlineMarkdown(li, itemText);
           ul.appendChild(li);
         });
         container.appendChild(ul);
+      } else if (block.type === 'ol') {
+        const ol = document.createElement('ol');
+        ol.className = 'article-reader-list article-reader-ol';
+        if (block.start && block.start !== 1) ol.start = block.start;
+        block.items.forEach((itemText) => {
+          const li = document.createElement('li');
+          appendInlineMarkdown(li, itemText);
+          ol.appendChild(li);
+        });
+        container.appendChild(ol);
+      } else if (block.type === 'table') {
+        const wrap = document.createElement('div');
+        wrap.className = 'article-table-wrap';
+        wrap.setAttribute('role', 'region');
+        wrap.setAttribute('tabindex', '0');
+        wrap.setAttribute('aria-label', 'Structured comparison table');
+
+        const table = document.createElement('table');
+        table.className = 'article-reader-table';
+
+        const thead = document.createElement('thead');
+        const headRow = document.createElement('tr');
+        block.headers.forEach((cell, idx) => {
+          const th = document.createElement('th');
+          th.scope = 'col';
+          const align = block.alignments[idx];
+          if (align === 'center') th.className = 'is-align-center';
+          else if (align === 'right') th.className = 'is-align-right';
+          appendInlineMarkdown(th, cell);
+          headRow.appendChild(th);
+        });
+        thead.appendChild(headRow);
+        table.appendChild(thead);
+
+        if (block.rows.length > 0) {
+          const tbody = document.createElement('tbody');
+          block.rows.forEach((row) => {
+            const tr = document.createElement('tr');
+            row.forEach((cell, idx) => {
+              const td = document.createElement('td');
+              const align = block.alignments[idx];
+              if (align === 'center') td.className = 'is-align-center';
+              else if (align === 'right') td.className = 'is-align-right';
+              appendInlineMarkdown(td, cell);
+              tr.appendChild(td);
+            });
+            tbody.appendChild(tr);
+          });
+          table.appendChild(tbody);
+        }
+
+        wrap.appendChild(table);
+        container.appendChild(wrap);
+      } else if (block.type === 'blockquote') {
+        const bq = document.createElement('blockquote');
+        bq.className = 'article-reader-blockquote';
+        renderArticleBlocksListToDom(bq, block.blocks || [], { assignHeadingIds: false }, headingState);
+        container.appendChild(bq);
+      } else if (block.type === 'code') {
+        const wrap = document.createElement('div');
+        wrap.className = 'article-code-wrap';
+        if (block.lang) {
+          const header = document.createElement('div');
+          header.className = 'article-code-header';
+          header.textContent = block.lang;
+          wrap.appendChild(header);
+        }
+        const pre = document.createElement('pre');
+        pre.className = 'article-code-block';
+        const code = document.createElement('code');
+        code.textContent = block.code;
+        pre.appendChild(code);
+        wrap.appendChild(pre);
+        container.appendChild(wrap);
+      } else if (block.type === 'hr') {
+        const hr = document.createElement('hr');
+        hr.className = 'article-reader-hr';
+        container.appendChild(hr);
       } else if (block.type === 'image') {
         const fig = document.createElement('figure');
         fig.className = 'article-inline-figure';
         const img = document.createElement('img');
         img.src = block.src;
-        img.alt = block.caption || 'Document architecture illustration';
+        img.alt = stripInlineMarkdown(block.caption || 'Document architecture illustration');
         img.loading = 'lazy';
         img.referrerPolicy = 'no-referrer';
         fig.appendChild(img);
         if (block.caption) {
           const cap = document.createElement('figcaption');
-          cap.textContent = block.caption;
+          appendInlineMarkdown(cap, block.caption);
           fig.appendChild(cap);
         }
         container.appendChild(fig);
       } else if (block.type === 'placeholder') {
-        const box = document.createElement('div');
+        const box = document.createElement('aside');
         box.className = 'article-placeholder-frame';
+        box.setAttribute('aria-label', 'Planned visual placeholder');
 
-        const iconWrap = document.createElement('div');
+        const metaRow = document.createElement('div');
+        metaRow.className = 'article-placeholder-meta';
+
+        const iconWrap = document.createElement('span');
         iconWrap.className = 'article-placeholder-icon';
         iconWrap.setAttribute('aria-hidden', 'true');
         iconWrap.innerHTML =
-          '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>';
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>';
 
         const badge = document.createElement('span');
         badge.className = 'article-placeholder-badge';
-        badge.textContent = 'Reference Image Placeholder';
+        badge.textContent = block.visualType
+          ? `Visual Placeholder · ${block.visualType}`
+          : 'Visual Placeholder';
+
+        metaRow.append(iconWrap, badge);
 
         const title = document.createElement('div');
         title.className = 'article-placeholder-title';
-        title.textContent = block.title;
+        appendInlineMarkdown(title, block.title);
 
-        box.append(iconWrap, badge, title);
+        box.append(metaRow, title);
         if (block.desc) {
-          const desc = document.createElement('div');
+          const desc = document.createElement('p');
           desc.className = 'article-placeholder-desc';
-          desc.textContent = block.desc;
+          appendInlineMarkdown(desc, block.desc);
           box.appendChild(desc);
         }
         container.appendChild(box);
       } else {
         const p = document.createElement('p');
-        p.textContent = block.text;
+        appendInlineMarkdown(p, block.text);
         container.appendChild(p);
       }
     });
+  }
 
-    return headings;
+  function renderArticleBlocksToDom(container, content, options = {}) {
+    container.innerHTML = '';
+    const blocks = parseArticleBlocks(content);
+    const headingState = { headings: [], count: 0 };
+    renderArticleBlocksListToDom(container, blocks, options, headingState);
+    return headingState.headings;
+  }
+
+  function renderBlocksToStandaloneHtml(blocks, fallbackTitle) {
+    return blocks
+      .map((block) => {
+        if (block.type === 'h2') return `<h2>${renderInlineMarkdownToHtml(block.text)}</h2>`;
+        if (block.type === 'h3') return `<h3>${renderInlineMarkdownToHtml(block.text)}</h3>`;
+        if (block.type === 'ul') {
+          return `<ul>${block.items.map((it) => `<li>${renderInlineMarkdownToHtml(it)}</li>`).join('')}</ul>`;
+        }
+        if (block.type === 'ol') {
+          const startAttr = block.start && block.start !== 1 ? ` start="${block.start}"` : '';
+          return `<ol${startAttr}>${block.items.map((it) => `<li>${renderInlineMarkdownToHtml(it)}</li>`).join('')}</ol>`;
+        }
+        if (block.type === 'table') {
+          const ths = block.headers
+            .map((cell, idx) => {
+              const cls = block.alignments[idx] === 'center' ? ' class="c"' : block.alignments[idx] === 'right' ? ' class="r"' : '';
+              return `<th scope="col"${cls}>${renderInlineMarkdownToHtml(cell)}</th>`;
+            })
+            .join('');
+          const trs = block.rows
+            .map(
+              (row) =>
+                `<tr>${row
+                  .map((cell, idx) => {
+                    const cls = block.alignments[idx] === 'center' ? ' class="c"' : block.alignments[idx] === 'right' ? ' class="r"' : '';
+                    return `<td${cls}>${renderInlineMarkdownToHtml(cell)}</td>`;
+                  })
+                  .join('')}</tr>`
+            )
+            .join('');
+          return `<div class="table-wrap"><table><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`;
+        }
+        if (block.type === 'blockquote') {
+          return `<blockquote>${renderBlocksToStandaloneHtml(block.blocks || [], fallbackTitle)}</blockquote>`;
+        }
+        if (block.type === 'code') {
+          const label = block.lang ? `<div class="code-lang">${escapeHtml(block.lang)}</div>` : '';
+          return `<div class="code-wrap">${label}<pre><code>${escapeHtml(block.code)}</code></pre></div>`;
+        }
+        if (block.type === 'hr') return '<hr>';
+        if (block.type === 'image') {
+          return `<figure class="figure"><img src="${escapeHtml(block.src)}" alt="${escapeHtml(
+            stripInlineMarkdown(block.caption || fallbackTitle)
+          )}">${block.caption ? `<figcaption>${renderInlineMarkdownToHtml(block.caption)}</figcaption>` : ''}</figure>`;
+        }
+        if (block.type === 'placeholder') {
+          const label = block.visualType ? `Visual Placeholder · ${block.visualType}` : 'Visual Placeholder';
+          return `<aside class="placeholder"><div class="ph-badge">${escapeHtml(label)}</div><div class="ph-title">${renderInlineMarkdownToHtml(
+            block.title
+          )}</div>${block.desc ? `<div class="ph-desc">${renderInlineMarkdownToHtml(block.desc)}</div>` : ''}</aside>`;
+        }
+        return `<p>${renderInlineMarkdownToHtml(block.text)}</p>`;
+      })
+      .join('\n      ');
   }
 
   function buildStandaloneArticleHtml(article, options = {}) {
@@ -1367,26 +1823,7 @@ function initDynamicStudioPages() {
         }</div><a class="pdf-btn" href="${escapeHtml(rawPdfPath)}" download>Download PDF</a></div>`
       : '';
 
-    const bodyHtml = blocks
-      .map((block) => {
-        if (block.type === 'h2') return `<h2>${escapeHtml(block.text)}</h2>`;
-        if (block.type === 'h3') return `<h3>${escapeHtml(block.text)}</h3>`;
-        if (block.type === 'ul') {
-          return `<ul>${block.items.map((it) => `<li>${escapeHtml(it)}</li>`).join('')}</ul>`;
-        }
-        if (block.type === 'image') {
-          return `<figure class="figure"><img src="${escapeHtml(block.src)}" alt="${escapeHtml(
-            block.caption || article.title
-          )}">${block.caption ? `<figcaption>${escapeHtml(block.caption)}</figcaption>` : ''}</figure>`;
-        }
-        if (block.type === 'placeholder') {
-          return `<div class="placeholder"><div class="ph-badge">Reference Image Placeholder</div><div class="ph-title">${escapeHtml(
-            block.title
-          )}</div>${block.desc ? `<div class="ph-desc">${escapeHtml(block.desc)}</div>` : ''}</div>`;
-        }
-        return `<p>${escapeHtml(block.text)}</p>`;
-      })
-      .join('\n      ');
+    const bodyHtml = renderBlocksToStandaloneHtml(blocks, article.title);
 
     return `<!DOCTYPE html>
 <html lang="en">
@@ -1396,40 +1833,56 @@ function initDynamicStudioPages() {
   <title>${escapeHtml(article.title)} | Pradeep Dhote</title>
   <meta name="description" content="${escapeHtml(article.summary)}">
   <style>
-    :root { color-scheme: light dark; --bg: #f8fafc; --surface: #ffffff; --text: #0f172a; --muted: #475569; --border: #e2e8f0; --accent: #2563eb; }
+    :root { color-scheme: light dark; --bg: #f8fafc; --surface: #ffffff; --surface-alt: #f1f5f9; --text: #0f172a; --muted: #475569; --border: #e2e8f0; --accent: #2563eb; }
     @media (prefers-color-scheme: dark) {
-      :root { --bg: #020817; --surface: #0f172a; --text: #f8fafc; --muted: #94a3b8; --border: #1e293b; --accent: #38bdf8; }
+      :root { --bg: #020817; --surface: #0f172a; --surface-alt: #1e293b; --text: #f8fafc; --muted: #94a3b8; --border: #1e293b; --accent: #38bdf8; }
     }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; }
     .topbar { border-bottom: 1px solid var(--border); background: var(--surface); padding: 1rem 1.5rem; }
-    .topbar-inner { max-width: 860px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .topbar-inner { max-width: 920px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
     .brand { font-weight: 700; text-decoration: none; color: var(--text); letter-spacing: 0.02em; }
     .back-link { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.92rem; }
     .back-link:hover { text-decoration: underline; }
-    main { max-width: 860px; margin: 2.5rem auto 4rem auto; padding: 0 1.5rem; }
+    main { max-width: 920px; margin: 2.5rem auto 4rem auto; padding: 0 1.5rem; }
     article { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 2.5rem; }
     .meta { font-size: 0.88rem; color: var(--muted); font-weight: 500; margin-bottom: 0.75rem; }
     .cat { color: var(--accent); font-weight: 700; }
     h1 { font-size: clamp(1.75rem, 3vw, 2.35rem); line-height: 1.22; margin: 0 0 0.9rem 0; }
     .summary { font-size: 1.08rem; color: var(--muted); margin: 0 0 1.5rem 0; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
     .meta-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; padding: 1rem 1.25rem; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); margin-bottom: 1.5rem; }
-    .meta-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .meta-label { font-size: 0.76rem; font-weight: 600; color: var(--muted); }
     .meta-val { font-size: 0.92rem; font-weight: 600; margin-top: 0.15rem; }
     .pdf-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 0.9rem 1.15rem; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); margin-bottom: 1.5rem; font-size: 0.92rem; }
     .pdf-btn { display: inline-block; padding: 0.45rem 0.95rem; border-radius: 8px; background: var(--accent); color: #ffffff; text-decoration: none; font-weight: 600; font-size: 0.86rem; }
-    h2 { font-size: 1.32rem; margin: 1.85rem 0 0.6rem 0; }
-    h3 { font-size: 1.12rem; margin: 1.4rem 0 0.5rem 0; }
-    p { margin: 0 0 1.15rem 0; }
-    ul { margin: 0.25rem 0 1.2rem 1.3rem; padding: 0; }
-    li { margin-bottom: 0.4rem; }
-    .figure { margin: 1.5rem 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
-    .figure img { width: 100%; max-height: 430px; object-fit: cover; display: block; }
-    .figure figcaption { padding: 0.7rem 1rem; font-size: 0.86rem; color: var(--muted); border-top: 1px solid var(--border); }
-    .placeholder { margin: 1.5rem 0; padding: 1.5rem; border: 2px dashed var(--accent); border-radius: 10px; text-align: center; }
-    .ph-badge { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.35rem; }
-    .ph-title { font-weight: 700; font-size: 1.02rem; margin-bottom: 0.25rem; }
-    .ph-desc { font-size: 0.88rem; color: var(--muted); }
+    h2 { font-size: 1.32rem; margin: 2rem 0 0.65rem 0; padding-top: 0.5rem; border-top: 1px solid var(--border); }
+    h3 { font-size: 1.1rem; margin: 1.4rem 0 0.5rem 0; }
+    p { margin: 0 0 1.1rem 0; max-width: 72ch; }
+    ul, ol { margin: 0.25rem 0 1.2rem 1.4rem; padding: 0; max-width: 72ch; }
+    li { margin-bottom: 0.45rem; }
+    a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em; background: var(--surface-alt); padding: 0.12rem 0.35rem; border-radius: 4px; border: 1px solid var(--border); }
+    .code-wrap { margin: 1.25rem 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--bg); }
+    .code-lang { padding: 0.35rem 0.9rem; font-size: 0.78rem; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--border); background: var(--surface-alt); }
+    pre { margin: 0; padding: 0.95rem 1.1rem; overflow-x: auto; font-size: 0.86rem; line-height: 1.55; }
+    pre code { background: none; border: none; padding: 0; }
+    .table-wrap { margin: 1.35rem 0; overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; font-variant-numeric: tabular-nums; line-height: 1.55; }
+    th, td { padding: 0.7rem 0.9rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-alt); font-weight: 600; color: var(--text); }
+    tr:last-child td { border-bottom: none; }
+    th.c, td.c { text-align: center; }
+    th.r, td.r { text-align: right; }
+    blockquote { margin: 1.35rem 0; padding: 1rem 1.25rem; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); max-width: 72ch; color: var(--muted); }
+    blockquote > *:last-child { margin-bottom: 0; }
+    hr { border: none; border-top: 1px solid var(--border); margin: 1.75rem 0; }
+    .figure { margin: 1.5rem 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--bg); }
+    .figure img { width: 100%; max-height: 520px; object-fit: contain; display: block; }
+    .figure figcaption { padding: 0.7rem 1rem; font-size: 0.86rem; color: var(--muted); border-top: 1px solid var(--border); background: var(--surface); }
+    .placeholder { margin: 1.5rem 0; padding: 1.15rem 1.35rem; border: 1px dashed var(--border); border-radius: 10px; background: var(--bg); }
+    .ph-badge { font-size: 0.8rem; font-weight: 600; color: var(--accent); margin-bottom: 0.3rem; }
+    .ph-title { font-weight: 600; font-size: 0.98rem; margin-bottom: 0.3rem; }
+    .ph-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.55; }
     .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
     .tag { font-size: 0.82rem; color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 0.25rem 0.65rem; }
   </style>
