@@ -1,0 +1,1275 @@
+# RAID Management Is Not Documentation: It Is a Project Survival Strategy
+
+**Subtitle:** How Proactive Risk, Assumption, Issue and Dependency Management Prevents Delivery Surprises
+
+---
+
+## 1. Article Information and Document Control
+
+| Attribute | Details |
+|---|---|
+| Article Series | Project Management & AI Transformation |
+| Article ID | PM-GOV-006 |
+| Category | Project Governance \| Risk Management \| PMO |
+| Author | Pradeep Dhote |
+| Professional Role | Project Management & AI / Digital Transformation Professional |
+| Version | 1.0 |
+| Status | Portfolio Publication Draft |
+| Publication Date | 20 December 2026 |
+| Reading Time | 15–18 minutes |
+| Target Audience | Project Managers, Programme Managers, PMO Leaders, Delivery Managers, Risk Managers, Technology Leaders |
+| Keywords | RAID Management, Risk Management, Assumption Management, Issue Management, Dependency Management, Project Governance, Project Controls, Telecom Project Management |
+
+---
+
+# 2. Introduction: The Project Was Green Until It Wasn't
+
+Imagine managing a large enterprise technology programme.
+
+The weekly project status report shows:
+
+- Overall project status: Green.
+- Schedule: On track.
+- Budget: Within approved limits.
+- Vendor progress: Satisfactory.
+- Major milestones: No reported delays.
+
+Three weeks later, the programme faces serious problems.
+
+The infrastructure environment is not ready. A critical vendor resource is unavailable. A security approval has not been obtained. A third-party system integration is delayed. The testing window is now at risk, and the planned go-live date is under pressure.
+
+The leadership team asks a simple question:
+
+**"Why were these problems not identified earlier?"**
+
+The project manager opens the RAID register.
+
+The document contains several risks, assumptions, issues and dependencies. Some entries have not been updated for weeks. A few actions have no owners. Several dependencies are marked as open without target dates. One critical risk was recorded but never escalated.
+
+The RAID register existed, but RAID management did not happen.
+
+This is a common distinction in project delivery.
+
+Many project teams maintain RAID logs because the PMO requires them. They update the document before governance meetings, change status colours and circulate reports.
+
+However, the purpose of RAID management is not to maintain a spreadsheet.
+
+Its purpose is to identify uncertainty, challenge assumptions, resolve problems, control dependencies and protect project objectives.
+
+The Project Management Institute (PMI) describes risk management as an ongoing process of identifying, analysing, responding to and monitoring uncertainty. Its guidance also emphasises continuous review rather than treating risk identification as a one-time planning activity.
+
+Reference: [PMI – Risk Management in Projects: A Practice Guide](https://www.pmi.org/standards/risk-management-in-portfolios).
+
+**The central principle of this article is simple: RAID is not an administrative activity. It is a project control mechanism that helps prevent avoidable delivery surprises.**
+
+---
+
+# 3. Understanding RAID Management
+
+RAID stands for:
+
+- **R – Risks**
+- **A – Assumptions**
+- **I – Issues**
+- **D – Dependencies**
+
+These four categories represent different types of uncertainty and delivery conditions.
+
+| RAID Element | Meaning | Key Question |
+|---|---|---|
+| Risk | An uncertain event or condition that may affect project objectives | What might happen? |
+| Assumption | Something treated as true for planning purposes, but not yet confirmed | What are we relying on without full confirmation? |
+| Issue | A problem that has already occurred and requires action | What has happened? |
+| Dependency | Something that relies on an input, activity, decision or deliverable from another party or workstream | What must happen before we can proceed? |
+
+The distinction matters because each category requires a different management response.
+
+For example:
+
+- A vendor may fail to deliver equipment on time. This is a **risk**.
+- The project team assumes that the data centre will be ready by a specific date. This is an **assumption**.
+- The data centre is not ready by the agreed date. This becomes an **issue**.
+- Core installation cannot begin until the data centre is ready. This is a **dependency**.
+
+The same situation can involve all four RAID elements at different stages.
+
+A mature project manager understands these relationships and manages them before they affect delivery.
+
+---
+
+# 4. R – Risk Management: Identify Problems Before They Happen
+
+## 4.1 What Is a Project Risk?
+
+A project risk is an uncertain event or condition that, if it occurs, may have a positive or negative effect on project objectives.
+
+In project management, risks are not limited to negative events.
+
+A risk can also represent an opportunity.
+
+Examples of threats:
+
+- Equipment delivery may be delayed.
+- A software release may not be compatible.
+- A key resource may become unavailable.
+- A security approval may take longer than expected.
+- An integration test may fail.
+
+Examples of opportunities:
+
+- An automation solution may reduce deployment time.
+- A supplier may offer an earlier delivery slot.
+- A reusable configuration may reduce engineering effort.
+- Parallel testing may improve the delivery schedule.
+
+However, in everyday project governance, RAID discussions often focus primarily on threats because they can directly affect schedule, cost, scope, quality and delivery commitments.
+
+## 4.2 Risk Identification Is Not Guesswork
+
+A project manager should not simply ask the team:
+
+"Does anyone have any risks?"
+
+That question is too broad.
+
+Risk identification should be structured around project scope, workstreams, milestones, suppliers, technology, resources and external constraints.
+
+For a telecom deployment, useful risk categories include:
+
+| Risk Category | Example |
+|---|---|
+| Technical | Core and RAN interoperability issue |
+| Infrastructure | Data centre readiness delay |
+| Vendor | Supplier fails to deliver equipment on time |
+| Commercial | Purchase order approval delayed |
+| Resource | Specialist engineer unavailable |
+| Schedule | Critical path activity delayed |
+| Security | Security approval not obtained |
+| Operational | NOC not ready for service handover |
+| Regulatory | Required approvals take longer than planned |
+| Integration | Third-party interface fails validation |
+
+A good risk identification exercise should involve workstream leads, architects, vendors, operations, procurement, security and other relevant stakeholders.
+
+## 4.3 Write Risks Properly
+
+One of the most common weaknesses in RAID management is poorly written risk statements.
+
+Consider the following example.
+
+**Weak risk statement:**
+
+"Core integration delay."
+
+This does not explain what may happen, why it may happen or what the impact could be.
+
+**Better risk statement:**
+
+"Due to unresolved software compatibility between the 5G Core and RAN components, end-to-end integration testing may be delayed, potentially affecting the planned production deployment milestone."
+
+A well-written risk statement should explain:
+
+1. Cause – Why might it happen?
+2. Event – What might happen?
+3. Impact – What will happen if it occurs?
+
+A useful structure is:
+
+**Because of [cause], [uncertain event] may occur, resulting in [impact on project objectives].**
+
+This structure makes the risk understandable and actionable.
+
+## 4.4 Risk Assessment: Probability and Impact
+
+Not every risk deserves the same management attention.
+
+A project manager needs a consistent way to assess risk exposure.
+
+A simple qualitative approach uses:
+
+- Probability: How likely is the risk to occur?
+- Impact: How severe would the consequences be?
+
+### Illustrative Risk Scoring Matrix
+
+| Probability / Impact | Low Impact (1) | Medium Impact (2) | High Impact (3) |
+|---|---:|---:|---:|
+| Low Probability (1) | 1 | 2 | 3 |
+| Medium Probability (2) | 2 | 4 | 6 |
+| High Probability (3) | 3 | 6 | 9 |
+
+Risk score = Probability × Impact.
+
+Illustrative thresholds:
+
+| Score | Rating | Management Treatment |
+|---:|---|---|
+| 1–2 | Low | Monitor through normal governance |
+| 3–4 | Medium | Assign mitigation actions and review regularly |
+| 6 | High | Active mitigation and management visibility |
+| 9 | Critical | Immediate escalation and response planning |
+
+These thresholds are illustrative. Each organisation should define its own scoring methodology, escalation thresholds and risk appetite.
+
+### Example
+
+A critical network equipment delivery has:
+
+- Probability: 3 – High.
+- Impact: 3 – High.
+- Risk score: 9 – Critical.
+
+The project manager should not wait for the equipment to become late.
+
+The team should investigate supplier capacity, shipping arrangements, alternative stock, delivery commitments and contingency options.
+
+## 4.5 Risk Response Strategies
+
+Once a risk has been assessed, the team must decide how to respond.
+
+Common threat response strategies include:
+
+| Strategy | Meaning | Example |
+|---|---|---|
+| Avoid | Change the plan to eliminate the threat | Select a validated software release instead of an untested release |
+| Mitigate | Reduce probability or impact | Conduct early integration testing |
+| Transfer/Share | Allocate or share responsibility for managing the exposure | Use contractual protections or insurance where appropriate |
+| Accept | Acknowledge the risk and monitor it | Accept a low-impact risk within agreed tolerance |
+| Escalate | Refer the risk to an authority that can manage it | Escalate a programme-wide security or commercial risk |
+
+An important point: transferring contractual responsibility does not automatically eliminate the underlying delivery risk. The project manager should continue monitoring the exposure.
+
+## 4.6 Risk Triggers: The Early-Warning System
+
+A risk trigger is an observable warning sign that indicates a risk may be becoming more likely or may already be occurring.
+
+For example:
+
+| Risk | Trigger |
+|---|---|
+| Equipment delivery delay | Supplier misses the confirmed dispatch milestone |
+| Integration failure | Compatibility validation fails |
+| Resource shortage | Vendor engineer is not confirmed by the required date |
+| Security approval delay | Review comments remain unresolved beyond the agreed date |
+| Site readiness delay | Power or connectivity milestone missed |
+| Testing delay | Critical test environment not available at the entry date |
+
+Triggers are valuable because they turn risk management into an early-warning process.
+
+PMI's project risk management material highlights the importance of risk triggers, ownership, response planning and continuous monitoring.
+
+Reference: [PMI – Risk Analysis and Management](https://www.pmi.org/learning/library/risk-analysis-project-management-7070).
+
+**Project management lesson:** A risk without a trigger, owner or response plan is usually just a statement in a spreadsheet.
+
+---
+
+# 5. A – Assumption Management: Challenge What the Project Takes for Granted
+
+Assumptions are often overlooked because they appear harmless.
+
+A project plan is built on information that may not yet be fully confirmed.
+
+For example:
+
+- The customer will provide site access.
+- Equipment will be delivered within eight weeks.
+- The existing transport network has sufficient capacity.
+- The required software licences are available.
+- The customer will provide test SIMs.
+- The NOC will have trained staff before go-live.
+- The security team will approve the proposed architecture.
+
+These assumptions may be reasonable, but they are not necessarily confirmed facts.
+
+If an assumption is incorrect, the project plan may become unreliable.
+
+## 5.1 Why Assumptions Matter
+
+Consider a private 5G deployment.
+
+The project team plans RAN installation based on the assumption that all deployment sites will be accessible during the scheduled installation window.
+
+However, the customer has not yet confirmed access permissions.
+
+When the installation team arrives, some sites are unavailable.
+
+The result:
+
+- Installation delays.
+- Vendor resource idle time.
+- Additional travel costs.
+- Schedule pressure.
+- Testing delays.
+
+The problem was not necessarily poor installation planning.
+
+It was an unvalidated assumption.
+
+## 5.2 How to Manage Assumptions
+
+Every important assumption should be recorded and validated.
+
+An assumption register should include:
+
+| Field | Description |
+|---|---|
+| Assumption ID | Unique reference |
+| Assumption Description | What is being treated as true |
+| Source | Who provided the information |
+| Impact if Incorrect | Schedule, cost, scope, quality or operational impact |
+| Validation Method | How the assumption will be confirmed |
+| Validation Owner | Person responsible |
+| Target Date | Date by which confirmation is required |
+| Status | Open, validated, invalidated or converted |
+| Related Risk/Issue | Linked RAID reference |
+
+### Illustrative Assumption Register
+
+| ID | Assumption | Impact if Incorrect | Validation Action | Owner | Due Date |
+|---|---|---|---|---|---|
+| A01 | All deployment sites will be accessible | Installation delay | Obtain customer access approval | Site Lead | Week 3 |
+| A02 | Transport bandwidth is sufficient | Integration and performance impact | Complete bandwidth assessment | Transport Lead | Week 4 |
+| A03 | Required licences are available | Core deployment delay | Confirm licence entitlement | Core Lead | Week 2 |
+| A04 | NOC resources will be available for training | Handover delay | Obtain operations resource confirmation | Operations Lead | Week 16 |
+| A05 | CPE devices support the planned network configuration | Service validation delay | Complete device compatibility testing | Device Lead | Week 8 |
+
+## 5.3 What Happens When an Assumption Is Invalidated?
+
+An invalidated assumption should not simply be marked as closed.
+
+The project manager must assess the consequences.
+
+For example:
+
+**Original assumption:** Transport capacity is sufficient.
+
+**New information:** Assessment confirms that additional capacity is required.
+
+The project manager should:
+
+1. Record the assumption as invalidated.
+2. Raise an issue if the capacity shortfall already exists.
+3. Raise or update a risk for potential schedule or cost impact.
+4. Create a dependency on transport upgrade completion.
+5. Assign ownership and a target date.
+6. Assess the impact on the integrated project schedule.
+7. Escalate if project milestones are threatened.
+
+This is how assumption management connects to the rest of RAID.
+
+**Project management lesson:** Assumptions should have a validation deadline. An assumption that remains unverified indefinitely becomes a hidden project risk.
+
+---
+
+# 6. I – Issue Management: Control Problems That Have Already Happened
+
+Risks are uncertain.
+
+Issues are real.
+
+When an uncertain event occurs, it may become an issue requiring immediate management.
+
+Examples:
+
+- Equipment delivery has already missed its committed date.
+- Core and RAN integration has failed.
+- A security vulnerability has been identified.
+- A key supplier has withdrawn its engineering resource.
+- A critical test case has failed.
+- A site installation has been rejected.
+
+At this stage, the project manager must move from prevention to resolution and impact control.
+
+## 6.1 Risk Versus Issue
+
+| Risk | Issue |
+|---|---|
+| May happen in the future | Has already happened |
+| Managed through preventive and contingency responses | Managed through corrective action and resolution |
+| Assessed using probability and impact | Assessed using severity, impact and urgency |
+| Has a risk owner | Has an issue owner |
+| May have a trigger | Has an occurrence and current status |
+| Can be avoided or mitigated | Must be resolved, contained, accepted through an authorised decision or escalated |
+
+### Example
+
+**Risk:**
+
+"The transport vendor may not complete connectivity before the integration milestone."
+
+**Issue:**
+
+"The transport vendor missed the committed connectivity date, and the Core-RAN integration activity is now blocked."
+
+The risk has materialised.
+
+The project manager should update the risk record, create or link the issue record, assess the schedule impact and initiate recovery actions.
+
+## 6.2 Issue Prioritisation
+
+Issues should be prioritised based on their impact and urgency.
+
+| Priority | Description | Response |
+|---|---|---|
+| P1 – Critical | Major service, safety, security or programme milestone impact | Immediate escalation and active response |
+| P2 – High | Significant impact on critical activities | Priority resolution and frequent review |
+| P3 – Medium | Manageable impact with a workaround | Planned corrective action |
+| P4 – Low | Limited impact | Normal tracking and closure |
+
+The project should define its own severity criteria and response times.
+
+## 6.3 Issue Management Lifecycle
+
+A practical issue management process is:
+
+**Identify → Log → Assess → Assign → Contain → Resolve → Validate → Close**
+
+Each stage matters.
+
+**Identify:** Confirm the problem and supporting evidence.
+
+**Log:** Record the issue in the issue register.
+
+**Assess:** Determine the effect on scope, schedule, cost, quality and stakeholders.
+
+**Assign:** Identify one accountable issue owner.
+
+**Contain:** Take immediate action to prevent further impact.
+
+**Resolve:** Implement the corrective action.
+
+**Validate:** Confirm that the problem has actually been resolved.
+
+**Close:** Obtain appropriate confirmation and update related RAID records.
+
+## 6.4 Example: Critical Integration Issue
+
+Imagine that end-to-end testing fails because the Core and RAN components cannot establish the required connection.
+
+The project manager should ensure that the issue record includes:
+
+- What failed?
+- When was it identified?
+- Which test case failed?
+- Which systems are affected?
+- What is the customer impact?
+- Is there a workaround?
+- Which technical lead owns resolution?
+- What is the recovery date?
+- Does the failure affect the go-live milestone?
+- What management decision is required?
+
+The project manager should also ensure that the technical investigation is led by the appropriate engineering specialists.
+
+The PM's responsibility is to maintain control of ownership, priority, dependencies, impact and escalation.
+
+**Project management lesson:** An issue is not closed because someone says it is fixed. It is closed when the agreed resolution has been validated and accepted.
+
+---
+
+# 7. D – Dependency Management: Understand What Your Project Cannot Control Alone
+
+Dependencies are often the hidden reason behind project delays.
+
+A project may have a well-defined schedule, but the delivery of one workstream may rely on another team, vendor, customer, authority or external organisation.
+
+For example:
+
+- Core installation depends on cloud infrastructure readiness.
+- RAN installation depends on site access and power availability.
+- Integration depends on transport connectivity.
+- Testing depends on test environment availability.
+- Go-live depends on security and operational approval.
+
+These are delivery dependencies.
+
+## 7.1 Types of Dependencies
+
+| Dependency Type | Description | Telecom Example |
+|---|---|---|
+| Internal | Between activities within the same project | Core installation before Core testing |
+| Cross-workstream | Between different project teams | RAN readiness before end-to-end testing |
+| Vendor | Dependent on an external supplier | Equipment delivery before installation |
+| Customer | Dependent on customer action | Site access approval |
+| Technical | Dependent on system or interface readiness | Transport connectivity before integration |
+| Regulatory/External | Dependent on an external authority or approval | Required regulatory or site permissions |
+| Operational | Dependent on operations readiness | NOC acceptance before service handover |
+
+Dependencies should be linked to the project schedule, workstream plan and RAID register.
+
+## 7.2 Dependency Management Example
+
+Consider an illustrative private 5G deployment.
+
+| Dependency ID | Activity | Depends On | Owner | Required Date | Impact if Delayed |
+|---|---|---|---|---|---|
+| D01 | Core installation | Cloud infrastructure readiness | Cloud Lead | Week 8 | Core milestone delayed |
+| D02 | RAN installation | Site access and power readiness | Site Lead | Week 9 | RAN deployment delayed |
+| D03 | Core-RAN integration | Core, RAN and transport readiness | Integration Lead | Week 14 | Integration blocked |
+| D04 | EMS integration | Network elements available | EMS Lead | Week 15 | Monitoring validation delayed |
+| D05 | E2E testing | Integration test completion | Test Manager | Week 18 | Acceptance delayed |
+| D06 | Go-live | Testing and operational approval | Programme Manager | Week 21 | Production launch at risk |
+
+## 7.3 Dependency Management Is More Than Recording Dates
+
+A dependency should be actively managed through:
+
+1. Identifying the provider and receiving team.
+2. Confirming the exact deliverable or input required.
+3. Agreeing the required date.
+4. Confirming acceptance criteria.
+5. Tracking progress.
+6. Identifying the impact of delay.
+7. Escalating unresolved blockers.
+8. Linking the dependency to the integrated schedule.
+
+A useful distinction is between a dependency and a schedule relationship.
+
+A schedule relationship shows the logical sequence between activities. A dependency register helps the project manager manage the commitment, owner, external party and delivery evidence associated with that relationship.
+
+Both are required for effective project controls.
+
+**Project management lesson:** If an activity depends on another team, the project manager should not assume that the other team understands or has accepted the commitment.
+
+---
+
+# 8. How RAID Elements Connect to Each Other
+
+The real strength of RAID management comes from understanding the relationships between the four elements.
+
+Consider a single example.
+
+### Scenario: Delayed Transport Connectivity in a 5G Deployment
+
+**Step 1 – Assumption**
+
+The programme assumes that transport connectivity will be available by Week 12.
+
+**Step 2 – Risk**
+
+There is a risk that the transport vendor may not complete connectivity by Week 12 because of unresolved fibre provisioning activities.
+
+**Step 3 – Dependency**
+
+Core-RAN integration depends on transport connectivity being available and validated.
+
+**Step 4 – Issue**
+
+The vendor misses the committed date, and connectivity is unavailable.
+
+**Step 5 – Project Impact**
+
+Integration testing is delayed, potentially affecting the production deployment milestone.
+
+**Step 6 – Management Response**
+
+The project manager:
+
+- Updates the RAID records.
+- Assigns an accountable issue owner.
+- Obtains a recovery plan from the transport vendor.
+- Assesses the effect on the critical path.
+- Reviews alternative connectivity options with engineering.
+- Replans affected testing activities where feasible.
+- Escalates unresolved decisions.
+- Updates the programme forecast.
+
+### RAID Relationship Diagram
+
+The following diagram illustrates how the situation develops.
+
+```mermaid
+flowchart TD
+    A[Planning Assumption] --> B[Potential Risk]
+    B --> C[Dependency Identified]
+    C --> D{Trigger Occurs?}
+    D -->|No| E[Continue Monitoring]
+    E --> D
+    D -->|Yes| F[Issue Raised]
+    F --> G[Impact Assessment]
+    G --> H[Corrective Action]
+    H --> I[Validation and Closure]
+    I --> J[Lessons Learned]
+```
+
+The project manager should not treat the RAID register as four disconnected lists.
+
+It should operate as a connected view of delivery uncertainty.
+
+---
+
+# 9. Building an Effective RAID Register
+
+A RAID register should provide enough information to support action, accountability and decision-making.
+
+It should not become a document containing hundreds of poorly maintained entries.
+
+## 9.1 Recommended RAID Register Structure
+
+| Field | Purpose |
+|---|---|
+| RAID ID | Unique reference |
+| RAID Type | Risk, Assumption, Issue or Dependency |
+| Description | Clear statement of the item |
+| Category | Technical, commercial, resource, schedule, operational, etc. |
+| Cause/Source | Why it exists or may occur |
+| Impact | Effect on project objectives |
+| Probability | Likelihood, for risks |
+| Severity/Priority | Management priority |
+| Owner | Person accountable |
+| Action/Response | Required management action |
+| Action Due Date | Target completion date |
+| Trigger | Early-warning indicator, where relevant |
+| Status | Open, in progress, escalated, closed |
+| Related ID | Link to connected RAID records |
+| Escalation Required | Yes/No |
+| Last Updated | Date of last review |
+| Evidence/Reference | Supporting document or decision |
+
+Not every field applies to every RAID type.
+
+For example, probability is relevant to risks, while issue severity and resolution status are relevant to issues.
+
+The PMO should tailor the register while retaining consistent governance.
+
+## 9.2 Illustrative Consolidated RAID Register
+
+*The following is hypothetical sample data for an enterprise 5G deployment programme.*
+
+| ID | Type | Description | Owner | Priority | Action | Status |
+|---|---|---|---|---|---|---|
+| R01 | Risk | Core-RAN software incompatibility may delay integration | Integration Lead | Critical | Complete lab compatibility validation | Open |
+| R02 | Risk | Equipment shipment may miss required installation date | Vendor Manager | High | Obtain confirmed delivery plan | Open |
+| A01 | Assumption | All deployment sites will be available as scheduled | Site Lead | High impact | Obtain customer access confirmation | Open |
+| A02 | Assumption | Existing transport capacity is sufficient | Transport Lead | Medium impact | Complete capacity assessment | Under validation |
+| I01 | Issue | Security architecture review comments remain unresolved | Security Lead | High | Close review observations | In progress |
+| I02 | Issue | One integration test environment is unavailable | Infrastructure Lead | High | Restore environment and validate | In progress |
+| D01 | Dependency | Core installation depends on cloud infrastructure readiness | Cloud Lead | High | Complete infrastructure handover | Open |
+| D02 | Dependency | End-to-end testing depends on transport connectivity | Transport Lead | Critical | Complete connectivity validation | Open |
+
+A consolidated register makes it easier for management to see the current delivery picture.
+
+However, detailed risk, issue and dependency records may be maintained in separate registers if the organisation's governance model requires it.
+
+The important requirement is that the records remain linked and traceable.
+
+---
+
+# 10. RAID Ownership: The Project Manager Cannot Own Everything
+
+One of the biggest RAID management mistakes is assigning every risk and issue to the project manager.
+
+The project manager is responsible for ensuring that RAID governance works.
+
+That does not mean the project manager should personally resolve every technical, commercial or operational problem.
+
+Ownership should be assigned to the person with the authority, expertise and ability to take action.
+
+## 10.1 RAID Responsibility Model
+
+| Role | Responsibility |
+|---|---|
+| Project Manager | Establishes RAID governance, monitors exposure and drives escalation |
+| Risk Owner | Manages a specific risk and executes the agreed response |
+| Issue Owner | Coordinates corrective action and resolution |
+| Dependency Owner | Ensures the required input or deliverable is available |
+| Assumption Owner | Validates the assumption and provides confirmation |
+| Workstream Lead | Identifies and manages workstream-level RAID items |
+| PMO | Maintains reporting standards, data quality and governance visibility |
+| Sponsor | Makes decisions and provides support for escalated matters |
+| Vendor Manager | Coordinates supplier commitments and escalations |
+
+The owner should be named, not simply recorded as "Network Team" or "Vendor."
+
+A team may perform the work, but an individual must be accountable for driving it.
+
+## 10.2 Example RACI for RAID Governance
+
+R = Responsible, A = Accountable, C = Consulted, I = Informed.
+
+| Activity | Project Manager | Workstream Lead | RAID Owner | PMO | Sponsor |
+|---|---|---|---|---|---|
+| Define RAID process | A | C | I | R | I |
+| Identify risks | A | R | C | C | I |
+| Assess risks | A | R | R | C | I |
+| Implement risk responses | C | C | A/R | I | I |
+| Resolve issues | C | R | A/R | I | I |
+| Validate assumptions | A | R | R | C | I |
+| Manage dependencies | A | R | R | C | I |
+| Escalate critical matters | R | C | C | I | A |
+| Prepare RAID reporting | A | C | C | R | I |
+
+This is an illustrative model. The final RACI should reflect the organisation's delegated authority and project structure.
+
+---
+
+# 11. RAID Governance: How Often Should It Be Reviewed?
+
+A RAID register should be reviewed according to the level of delivery risk and project complexity.
+
+A single monthly review may be insufficient for a programme approaching a critical integration or deployment milestone.
+
+## 11.1 Recommended RAID Review Cadence
+
+| Governance Activity | Frequency | Purpose |
+|---|---|---|
+| Workstream RAID Review | Weekly | Identify and resolve team-level items |
+| Programme RAID Review | Weekly | Review cross-workstream exposure |
+| Critical Issue Review | Daily or as required | Drive urgent resolution |
+| Vendor RAID Review | Weekly | Track supplier risks and commitments |
+| Executive Risk Review | Monthly or by exception | Review major exposures and decisions |
+| Phase-Gate Risk Assessment | At every major gate | Reassess risks before progressing |
+
+## 11.2 Weekly RAID Review Agenda
+
+A good RAID meeting should not be a line-by-line reading of the spreadsheet.
+
+It should focus on decisions and actions.
+
+**Suggested 45-minute meeting:**
+
+| Time | Agenda | Objective |
+|---|---|---|
+| 5 minutes | Review previous actions | Confirm closure and overdue actions |
+| 10 minutes | Critical and high risks | Review exposure and mitigation |
+| 10 minutes | Open issues | Confirm corrective action and recovery |
+| 5 minutes | Assumptions | Identify assumptions requiring validation |
+| 5 minutes | Dependencies | Review blocked and overdue commitments |
+| 5 minutes | Escalations | Identify decisions required |
+| 5 minutes | Actions and ownership | Confirm owners and due dates |
+
+The project manager should finish the meeting with:
+
+- Clear decisions.
+- Named action owners.
+- Agreed completion dates.
+- Updated escalation requirements.
+- Confirmed next review points.
+
+---
+
+# 12. RAID Escalation: When Should the Project Manager Raise the Alarm?
+
+Not every RAID item needs executive attention.
+
+However, some matters should be escalated immediately.
+
+Typical escalation triggers include:
+
+- A critical milestone is at risk.
+- The issue affects the critical path.
+- A risk exceeds the agreed tolerance.
+- A vendor fails to honour a major commitment.
+- Additional funding or resources are required.
+- A security or regulatory concern needs senior approval.
+- A decision is outside the project manager's authority.
+- An issue remains unresolved beyond the agreed timeline.
+- The business outcome or customer commitment is threatened.
+
+## 12.1 Illustrative Escalation Matrix
+
+| Priority | Example | Escalation Level | Response |
+|---|---|---|---|
+| Critical | Go-live milestone threatened by a major unresolved integration issue | Sponsor / Steering Committee | Immediate escalation |
+| High | Critical dependency delayed with significant schedule impact | Programme Manager | Same-day or next governance review |
+| Medium | Workstream issue with a recovery plan | Project Manager / Workstream Lead | Weekly review |
+| Low | Minor issue with no material milestone impact | Workstream Lead | Normal tracking |
+
+The escalation process should specify:
+
+1. What needs escalation?
+2. Who receives the escalation?
+3. How quickly must it be raised?
+4. What information must be provided?
+5. What decision is required?
+6. Who owns the follow-up?
+
+A useful escalation should communicate the problem, impact, available options and recommended decision.
+
+**Weak escalation:** "Transport is delayed. Please support."
+
+**Strong escalation:** "Transport connectivity is five working days behind the approved milestone. Core-RAN integration cannot begin until connectivity is validated. The current forecast indicates a potential impact to the testing window. Management approval is requested to allocate additional supplier resources and assess an alternative connectivity arrangement by the agreed decision date."
+
+---
+
+# 13. Connecting RAID to Project Schedule, Budget and Change Control
+
+RAID management is most effective when it is integrated with project controls.
+
+A risk or issue should not exist in isolation from the project plan.
+
+For example:
+
+If a critical dependency is delayed, the project manager should assess:
+
+- Does it affect the critical path?
+- Does it delay a milestone?
+- Are additional resources required?
+- Will the project incur extra cost?
+- Is a contingency reserve required?
+- Does the baseline need formal change control?
+- Will the business case or benefits be affected?
+
+## 13.1 RAID and Schedule Management
+
+Every major dependency should be linked to the integrated master schedule.
+
+If a dependency is overdue, the project manager should identify:
+
+- The affected activity.
+- The successor activity.
+- Available schedule float.
+- Critical path implications.
+- Recovery options.
+- Forecast completion date.
+
+## 13.2 RAID and Financial Management
+
+Risk responses and issue resolutions may create additional costs.
+
+Examples:
+
+- Expedited equipment delivery.
+- Additional vendor engineering resources.
+- Extended testing.
+- Additional site visits.
+- Alternative infrastructure.
+- Extended hypercare support.
+
+These costs should be assessed and recorded through the project's financial control process.
+
+## 13.3 RAID and Change Control
+
+A risk or issue may result in a proposed scope, schedule or cost change.
+
+However, recording an issue does not automatically authorise a change to the project baseline.
+
+The project manager should:
+
+1. Record the RAID item.
+2. Assess the impact.
+3. Raise a formal change request where required.
+4. Obtain approval from the authorised body.
+5. Update the relevant baselines.
+6. Maintain traceability between the RAID item and change request.
+
+This prevents uncontrolled changes from being introduced through informal recovery discussions.
+
+---
+
+# 14. Illustrative Case Study: How RAID Management Prevents a 5G Deployment Crisis
+
+The following hypothetical case study demonstrates how a proactive RAID process can help manage a complex programme.
+
+## 14.1 Programme Overview
+
+**Programme:** Enterprise Private 5G Network Deployment
+
+| Parameter | Illustrative Details |
+|---|---|
+| Programme Duration | 24 Weeks |
+| Network Model | Private 5G Standalone |
+| Core | 5G SA Core |
+| RAN | 5G Radio Network |
+| Transport | IP-based transport |
+| Infrastructure | Virtualised cloud environment |
+| Device Layer | 5G CPE and industrial devices |
+| Vendors | Multiple technology suppliers |
+| Deployment Scope | One industrial campus |
+| Governance | Enterprise PMO |
+
+## 14.2 Situation at Week 10
+
+The programme is progressing, but several early-warning indicators have appeared.
+
+The cloud team reports that infrastructure readiness may be delayed.
+
+The transport vendor has not confirmed the final connectivity date.
+
+The RAN team is working with a software version that has not yet completed joint compatibility validation.
+
+The operations team has not confirmed the availability of NOC resources for the planned training window.
+
+A weak governance process might report these matters as general observations.
+
+A proactive project manager records them as specific RAID items.
+
+### Initial RAID Assessment
+
+| ID | Type | Description | Priority | Owner | Action |
+|---|---|---|---|---|---|
+| R01 | Risk | Cloud infrastructure delay may affect Core installation | High | Cloud Lead | Confirm recovery plan |
+| R02 | Risk | RAN/Core compatibility may affect integration | Critical | Integration Lead | Complete joint lab testing |
+| A01 | Assumption | Transport connectivity will be ready by Week 12 | High impact | Transport Lead | Obtain written confirmation |
+| A02 | Assumption | NOC resources will be available for training | Medium impact | Operations Lead | Confirm training availability |
+| D01 | Dependency | Core installation depends on cloud readiness | High | Cloud Lead | Complete infrastructure handover |
+| D02 | Dependency | Integration depends on transport connectivity | Critical | Transport Lead | Complete connectivity validation |
+
+## 14.3 Situation at Week 12
+
+The transport vendor confirms that connectivity will be delayed.
+
+The original assumption is now invalidated.
+
+The project manager updates the assumption record and raises an issue.
+
+The dependency remains open because integration cannot proceed without connectivity.
+
+The previously identified risk has now materialised.
+
+The project manager coordinates an impact assessment.
+
+### Issue Record
+
+| Field | Illustrative Entry |
+|---|---|
+| Issue ID | I01 |
+| Description | Transport connectivity missed the approved milestone |
+| Date Identified | Week 12 |
+| Severity | High |
+| Impact | Core-RAN integration start at risk |
+| Owner | Transport Lead |
+| Containment | Prioritise affected links and obtain recovery plan |
+| Resolution Target | Week 13 |
+| Escalation | Programme Manager |
+| Status | In Progress |
+
+## 14.4 Recovery Actions
+
+The programme team agrees on the following actions:
+
+| Action | Owner | Target | Evidence |
+|---|---|---|---|
+| Confirm revised connectivity plan | Transport Vendor | Week 12 | Approved recovery plan |
+| Complete priority connectivity links | Transport Team | Week 13 | Connectivity test report |
+| Validate Core/RAN software compatibility | Integration Lead | Week 13 | Lab test results |
+| Re-sequence unaffected integration activities | Project Manager | Week 12 | Updated integrated schedule |
+| Confirm NOC training resources | Operations Lead | Week 13 | Resource confirmation |
+| Review go-live forecast | Programme Manager | Week 13 | Updated milestone forecast |
+
+## 14.5 Management Review at Week 13
+
+The project manager presents a concise RAID summary to the programme leadership team.
+
+The review covers:
+
+- Original assumption and why it was invalidated.
+- Actual issue and current impact.
+- Remaining integration dependencies.
+- Vendor recovery commitments.
+- Schedule implications.
+- Decisions required.
+- Go-live forecast.
+
+The programme leadership team approves the necessary recovery support and confirms that production deployment remains subject to successful testing and operational acceptance.
+
+### What Did RAID Management Achieve?
+
+The project did not avoid every problem.
+
+However, proactive RAID management helped the programme:
+
+- Identify early-warning indicators.
+- Validate assumptions before relying on them.
+- Convert emerging risks into actionable records.
+- Recognise dependencies before they blocked downstream work.
+- Assign accountable owners.
+- Escalate issues with supporting evidence.
+- Develop a recovery plan.
+- Protect the integrity of technical acceptance.
+
+**The purpose of RAID management is not to promise that no problems will occur. It is to reduce surprises and improve the programme's ability to respond.**
+
+---
+
+# 15. How to Measure RAID Management Effectiveness
+
+A large RAID register does not necessarily indicate strong project governance.
+
+In fact, a project with hundreds of unprioritised, outdated entries may have very poor control.
+
+The objective is to measure whether RAID management is producing better delivery decisions.
+
+## 15.1 Recommended RAID KPIs
+
+| KPI | Measurement | What It Indicates |
+|---|---|---|
+| High-Risk Mitigation Completion | High-risk actions completed on time / high-risk actions due | Whether major risks are being actively managed |
+| Overdue RAID Actions | Number of overdue actions | Whether accountability and follow-up are effective |
+| Critical Issues Open | Number of unresolved critical issues | Current delivery exposure |
+| Average Issue Resolution Time | Average time from issue identification to validated closure | Issue resolution effectiveness |
+| Assumption Validation Rate | Assumptions validated by target date / assumptions due | Planning reliability |
+| Dependency On-Time Completion | Dependencies completed by required date / dependencies due | Cross-workstream delivery control |
+| Repeat Issue Rate | Number of recurring issues | Whether root causes are being addressed |
+| Risk Realisation Rate | Risks materialised during a period / risks monitored during that period | A trend indicator requiring context |
+| RAID Review Compliance | Reviews completed as scheduled / reviews planned | Governance discipline |
+
+These metrics should be interpreted together.
+
+For example, a low number of open risks does not necessarily mean the project is healthy. It may mean that risk identification is weak.
+
+Likewise, a high risk realisation rate should be investigated, but it does not by itself prove poor risk management.
+
+## 15.2 What a PMO Dashboard Should Show
+
+A useful RAID dashboard could include:
+
+- Total open risks.
+- High and critical risks.
+- Open issues by severity.
+- Overdue RAID actions.
+- Assumptions awaiting validation.
+- Dependencies at risk.
+- RAID items by workstream.
+- RAID items by vendor.
+- Ageing of open issues.
+- Top five management escalations.
+- Risk trend over the reporting period.
+
+A dashboard should support management action rather than simply display counts.
+
+---
+
+# 16. Common RAID Management Mistakes
+
+| Mistake | Why It Fails | Better Practice |
+|---|---|---|
+| Treating RAID as a reporting requirement | Teams update it only before meetings | Make it part of daily delivery control |
+| Writing vague risks | No clear cause, event or impact | Use structured risk statements |
+| No named owner | Nobody is accountable for action | Assign one accountable owner |
+| No mitigation plan | Risk is recorded but not managed | Define response, trigger and due date |
+| Assumptions never validated | Hidden planning uncertainty remains | Set validation dates and evidence |
+| Issues remain open without escalation | Problems continue affecting delivery | Define severity and escalation thresholds |
+| Dependencies are not linked to the schedule | Downstream impact remains hidden | Connect dependencies to milestones |
+| RAID reviews focus on colours | No meaningful decisions are made | Discuss impact, action and decisions |
+| Closed items are not validated | Problems may return | Require evidence before closure |
+| Every item is marked high | Management cannot identify priorities | Apply consistent scoring |
+| Risks are removed too early | Residual exposure is overlooked | Review residual risks before closure |
+| Project manager owns everything | Technical and business accountability is lost | Assign ownership to the appropriate lead |
+
+---
+
+# 17. The Project Manager's Daily and Weekly RAID Responsibilities
+
+A project manager does not need to wait for the weekly RAID meeting to manage delivery uncertainty.
+
+RAID should be part of regular project control.
+
+## Daily Responsibilities
+
+- Review critical issues and urgent blockers.
+- Check for new risks from workstream updates.
+- Follow up on overdue actions.
+- Identify emerging dependencies.
+- Escalate urgent matters.
+- Confirm that major decisions are recorded.
+- Update relevant stakeholders when delivery exposure changes.
+
+## Weekly Responsibilities
+
+- Conduct formal RAID reviews.
+- Reassess high and critical risks.
+- Validate mitigation progress.
+- Review invalidated assumptions.
+- Check issue resolution plans.
+- Review dependency commitments.
+- Analyse schedule and cost impact.
+- Escalate decisions requiring senior authority.
+- Update the programme dashboard.
+- Confirm action owners and deadlines.
+
+## At Every Major Project Stage Gate
+
+Before progressing to the next phase, reassess:
+
+- What risks remain?
+- Which assumptions are still unvalidated?
+- Which issues remain open?
+- Which dependencies are incomplete?
+- Are there new risks created by the next phase?
+- Are contingency plans adequate?
+- Is the residual exposure acceptable to the authorised decision-maker?
+
+This ensures that RAID management evolves with the project.
+
+---
+
+# 18. The Difference Between a Reactive and a Proactive Project Manager
+
+| Reactive Project Manager | Proactive Project Manager |
+|---|---|
+| Waits for problems to occur | Looks for early-warning indicators |
+| Updates RAID before governance meetings | Uses RAID throughout the delivery cycle |
+| Records vague risks | Defines cause, event and impact |
+| Accepts assumptions without validation | Assigns owners and validation dates |
+| Escalates after milestones are missed | Escalates when agreed triggers are reached |
+| Tracks dependencies informally | Links dependencies to owners and milestones |
+| Focuses on status colours | Focuses on exposure, actions and decisions |
+| Closes issues based on verbal updates | Requires evidence of resolution |
+| Reports problems | Drives corrective action and recovery planning |
+
+The difference is not the number of documents maintained.
+
+It is the quality of decisions and actions that result from them.
+
+---
+
+# 19. A Practical RAID Management Implementation Roadmap
+
+For a project manager setting up RAID governance from scratch, the following approach can be used.
+
+| Step | Activity | Output |
+|---|---|---|
+| 1 | Define RAID categories and governance rules | RAID Management Plan |
+| 2 | Establish a common template | Standard RAID Register |
+| 3 | Identify stakeholders and owners | RAID Ownership Matrix |
+| 4 | Conduct an initial RAID workshop | Initial RAID Baseline |
+| 5 | Assess probability, impact and priority | Risk and Issue Prioritisation |
+| 6 | Define actions and due dates | RAID Action Plan |
+| 7 | Link items to schedule and workstreams | Integrated Dependency View |
+| 8 | Establish review cadence | RAID Governance Calendar |
+| 9 | Define escalation criteria | Escalation Matrix |
+| 10 | Create reporting dashboards | RAID Management Dashboard |
+| 11 | Review and update continuously | Current RAID Position |
+| 12 | Capture recurring problems and lessons | Lessons Learned Repository |
+
+The process should be proportionate to the project's size, complexity and risk profile.
+
+A small project may need a simple spreadsheet and weekly review.
+
+A large multi-vendor telecom programme may require separate workstream registers, integrated programme-level reporting, formal escalation routes and a dedicated risk review process.
+
+---
+
+# 20. Conclusion: RAID Is About Protecting the Project's Future
+
+Every project contains uncertainty.
+
+Some uncertainty comes from technology. Some comes from suppliers, stakeholders, resources, customer decisions, infrastructure and external dependencies.
+
+A project manager cannot control every external event.
+
+However, the project manager can establish a process that makes uncertainty visible, assigns accountability and drives timely action.
+
+That is the real value of RAID management.
+
+- Risks help teams prepare for what may happen.
+- Assumptions expose what the project is taking for granted.
+- Issues ensure that existing problems are resolved.
+- Dependencies make cross-team commitments visible and manageable.
+
+When these elements are actively connected to project schedules, budgets, governance and decision-making, RAID becomes an early-warning system.
+
+It helps project managers protect milestones, manage expectations, reduce avoidable rework and maintain stakeholder confidence.
+
+The objective is not to create a perfect register.
+
+The objective is to create a project environment where problems are identified early, ownership is clear, decisions are timely and delivery surprises are reduced.
+
+**A RAID register records uncertainty. Effective RAID management converts that uncertainty into action.**
+
+---
+
+# 21. Key Takeaways
+
+1. **RAID is a management discipline, not an administrative document.** Its value comes from the actions and decisions it drives.
+
+2. **Risks must be managed before they become issues.** Early identification, triggers and mitigation plans help protect delivery.
+
+3. **Assumptions need validation.** Every important assumption should have an owner, evidence requirement and target date.
+
+4. **Issues require accountable resolution.** A problem is not closed until the corrective action has been validated.
+
+5. **Dependencies must be actively managed.** They should be linked to milestones, workstreams and accountable owners.
+
+6. **RAID ownership should be distributed.** The project manager governs the process, while the appropriate technical, business and vendor owners manage individual items.
+
+7. **Escalation should be based on impact and authority.** Critical decisions should reach the right management level at the right time.
+
+8. **Effective RAID improves project predictability.** It helps teams identify exposure earlier and respond with better information.
+
+---
+
+# 22. Reader Engagement
+
+**Question for the project management community:**
+
+In your projects, what is the biggest weakness in RAID management?
+
+- Risks are identified but not mitigated.
+- Assumptions are never validated.
+- Issues remain open without clear ownership.
+- Dependencies are not tracked properly.
+- RAID registers are updated only before governance meetings.
+
+What practices have helped you turn RAID reporting into effective project control?
+
+Share your experience and perspective.
+
+---
+
+# 23. References and Further Reading
+
+1. **Project Management Institute – Risk Management in Projects: A Practice Guide (2024)**  
+   https://www.pmi.org/standards/risk-management-in-portfolios  
+   Provides practical guidance on risk management across projects, programmes and portfolios.
+
+2. **PMI – Risk Analysis and Management**  
+   https://www.pmi.org/learning/library/risk-analysis-project-management-7070  
+   Discusses risk identification, assessment, response planning, ownership, triggers and monitoring.
+
+3. **PMI – Project Risk Management: Another Success-Boosting Tool in a PM's Toolkit**  
+   https://www.pmi.org/learning/library/project-risk-management-success-tool-6078  
+   Explains the risk management lifecycle and the importance of continuous risk monitoring.
+
+4. **UK Government – Gate 2 Review: Delivery Strategy**  
+   https://www.gov.uk/government/publications/gate-review-2-delivery-strategy/gate-2-review-delivery-strategy  
+   Includes delivery assurance considerations for identifying, assessing, allocating, managing and monitoring risks and issues.
+
+5. **UK Government – Guidance on Developing Business Cases for Projects and Programmes**  
+   https://assets.publishing.service.gov.uk/media/6a4390675b6406df58c14006/Guidance_on_Developing_Business_Cases.pdf  
+   Discusses risk registers, RAID logs, risk ownership and project monitoring.
+
+6. **PMI – You've Got Way Too Many Issues!**  
+   https://www.pmi.org/learning/library/project-risk-management-issues-management-7267  
+   Discusses prioritisation, risk monitoring, issue management and lessons learned.
+
+---
+
+# 24. About the Author
+
+**Pradeep Dhote**  
+Project Management & AI / Digital Transformation Professional
+
+Focused on project and programme management, enterprise delivery governance, PMO practices, telecom transformation, technology integration, risk management and data-driven project management.
+
+*This article is intended for professional learning, knowledge sharing and portfolio demonstration. All sample registers, scenarios, scores and project data are illustrative.*
+
+© 2026 Pradeep Dhote. All rights reserved.
+
+---
+
+# 25. Editorial Quality Checklist
+
+| Review Area | Status |
+|---|---|
+| Professional title and subtitle | Complete |
+| Article identification and document control | Complete |
+| Clear explanation of RAID | Complete |
+| Risk management and scoring | Complete |
+| Assumption validation process | Complete |
+| Issue lifecycle and ownership | Complete |
+| Dependency management | Complete |
+| RAID relationships | Complete |
+| Sample RAID register | Complete |
+| Governance and escalation framework | Complete |
+| RACI and accountability | Complete |
+| Telecom/5G illustrative case study | Complete |
+| Practical implementation roadmap | Complete |
+| KPIs and dashboard metrics | Complete |
+| References and further reading | Included |
+| Reader engagement | Included |
+| Author information and copyright | Included |
+
+**Publication recommendation:** Suitable as a professional portfolio article following final editorial review and verification of the linked references.
