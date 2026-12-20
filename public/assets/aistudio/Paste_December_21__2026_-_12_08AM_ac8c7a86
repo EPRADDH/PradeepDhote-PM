@@ -1,0 +1,845 @@
+# AI as Your Project Meeting Assistant: From Meeting Discussions to Decisions and Actionable Outcomes
+
+### How Project Managers Can Use Artificial Intelligence to Prepare Agendas, Capture Meeting Minutes, Extract Decisions, Track Actions and Improve Stakeholder Communication
+
+**Article Series:** Project Management & AI Transformation  
+**Article ID:** PM-AI-033  
+**Category:** Artificial Intelligence | Project Management | Meeting Management | Project Communication  
+**Author:** Pradeep Dhote  
+**Professional Role:** Project Management & AI / Digital Transformation Professional  
+**Version:** 1.0  
+**Publication Date:** 20 December 2026  
+**Status:** Portfolio Publication Draft  
+**Estimated Reading Time:** 15–18 minutes  
+**Target Audience:** Project Managers, Programme Managers, PMO Leaders, Delivery Managers, Team Leads and Technology Leaders  
+**Keywords:** AI Meeting Assistant, Meeting Minutes, Action Items, Project Meetings, Decision Tracking, Meeting Summaries, Project Communication, Generative AI
+
+---
+
+# 1. Introduction: How Much Time Do Project Managers Spend Managing Meetings?
+
+A project manager's working day often involves multiple meetings.
+
+A typical day may include:
+
+- Customer status review.
+- Internal project team meeting.
+- Technical coordination meeting.
+- Vendor progress review.
+- Risk and issue review.
+- Steering committee meeting.
+- Resource planning discussion.
+- Project governance meeting.
+
+Each meeting generates information.
+
+Someone needs to capture the discussion, identify decisions, record action items, assign owners, confirm deadlines and distribute meeting minutes.
+
+The challenge is that project managers are expected to do all this while actively participating in the discussion.
+
+Consider a typical project meeting.
+
+The technical team reports a delay in equipment delivery. The vendor explains that a shipment is pending. The customer asks whether the delay will affect the deployment milestone. The infrastructure team identifies another dependency. The project manager needs to understand the impact, facilitate the discussion and agree on the next steps.
+
+At the same time, someone needs to capture:
+
+- What was discussed?
+- What decision was made?
+- Who agreed to take action?
+- What is the target date?
+- Is there a project risk?
+- Does the schedule need to be reviewed?
+- Does the issue require escalation?
+
+This is where AI can become a valuable project meeting assistant.
+
+Instead of spending the entire meeting typing notes, the project manager can use AI to help prepare agendas, capture discussions, generate draft minutes, extract action items and identify follow-up requirements.
+
+However, the objective is not to automate meetings completely.
+
+**The objective is to make meetings more productive and ensure that discussions translate into clear decisions and accountable actions.**
+
+# 2. Why Meeting Management Is an Ideal Use Case for AI
+
+Meetings generate large amounts of unstructured information.
+
+The information may be distributed across:
+
+- Meeting conversations.
+- Chat messages.
+- Shared documents.
+- Presentations.
+- Email discussions.
+- Previous meeting minutes.
+- Project schedules.
+- Risk and issue registers.
+
+AI can help organise this information into structured outputs.
+
+For example, after a project meeting, AI may help prepare:
+
+1. Executive meeting summary.
+2. Key discussion points.
+3. Decisions made.
+4. Action items.
+5. Action owners and due dates, where explicitly stated.
+6. Open questions.
+7. Potential risks and issues.
+8. Dependencies requiring follow-up.
+9. Topics requiring escalation.
+10. Draft communication to stakeholders.
+
+The project manager can review these outputs and distribute the approved meeting record.
+
+The value is not just faster note-taking.
+
+It is improved information management and follow-through.
+
+# 3. Traditional Meeting Management vs AI-Assisted Meeting Management
+
+| Meeting activity | Traditional approach | AI-assisted approach |
+|---|---|---|
+| Agenda preparation | Manually prepare topics | Generate a structured agenda from objectives and open actions |
+| Meeting preparation | Review previous minutes and documents manually | Summarise relevant project information |
+| Note-taking | Manually capture discussion | Generate draft notes from permitted meeting inputs |
+| Meeting summary | Write a summary after the meeting | Produce an initial structured summary |
+| Decision tracking | Manually identify decisions | Extract potential decisions for confirmation |
+| Action tracking | Manually prepare action items | Suggest actions, owners and dates when stated |
+| Risk identification | Review discussions manually | Flag statements that may indicate risks or issues |
+| Follow-up emails | Draft manually | Prepare communication drafts |
+| Meeting review | Compare notes with previous records | Identify recurring topics and unresolved actions |
+
+AI can reduce the administrative workload, but it does not remove the need for a project manager to facilitate discussions, resolve disagreements and obtain commitments.
+
+# 4. Using AI Before the Meeting
+
+A productive meeting starts before participants join.
+
+The project manager should understand the meeting objective, identify the topics requiring discussion and ensure that the right people are invited.
+
+AI can help prepare for this process.
+
+## 4.1 Preparing the meeting agenda
+
+Consider a weekly project review for a Private 5G Network Deployment Programme.
+
+The project manager needs to discuss:
+
+- Overall project progress.
+- 5G Core deployment.
+- RAN installation.
+- Transport readiness.
+- Equipment procurement.
+- Integration dependencies.
+- Testing readiness.
+- Open risks and issues.
+- Decisions required from management.
+
+Instead of manually building an agenda from scratch, the project manager can provide the latest project information to an AI assistant.
+
+**Example AI prompt**
+
+> Act as an experienced enterprise project meeting facilitator.
+>
+> I am preparing a weekly project review meeting for a Private 5G Network Deployment Programme.
+>
+> The project includes 5G Core, RAN, transport, CPE, EMS/NMS, application integration, testing and operational handover.
+>
+> Prepare a structured 60-minute meeting agenda.
+>
+> Include:
+> - Meeting objective.
+> - Agenda topic.
+> - Suggested time allocation.
+> - Responsible presenter or function.
+> - Key questions.
+> - Expected outcome.
+> - Decisions required.
+>
+> Prioritise project blockers, dependencies, milestone risks and management decisions. Avoid spending excessive time on routine status updates.
+
+**Illustrative agenda**
+
+| Time | Topic | Expected outcome |
+|---|---|---|
+| 5 min | Overall project status | Confirm overall health |
+| 10 min | Workstream progress | Review delivery progress |
+| 10 min | Procurement and infrastructure | Resolve readiness dependencies |
+| 10 min | Technical integration | Identify blockers |
+| 10 min | RAID review | Agree risk and issue actions |
+| 10 min | Decisions and escalations | Obtain management direction |
+| 5 min | Action recap | Confirm owners and due dates |
+
+The project manager reviews the agenda, adjusts it and shares it with participants before the meeting.
+
+## 4.2 Reviewing previous meeting minutes
+
+Another useful application is preparing for recurring meetings.
+
+Before a weekly review, the project manager can ask AI to examine the previous meeting minutes and current action tracker.
+
+**Example AI prompt**
+
+> Review the previous project meeting minutes and action tracker.
+>
+> Prepare a meeting preparation summary containing:
+> - Actions completed.
+> - Actions still open.
+> - Overdue actions.
+> - Actions without confirmed owners.
+> - Decisions pending.
+> - Repeatedly discussed topics.
+> - Risks or issues requiring attention.
+> - Suggested agenda items for the next meeting.
+>
+> Do not mark actions as completed unless the provided project records confirm completion.
+
+This helps the project manager enter the meeting with a clear understanding of outstanding matters.
+
+## 4.3 Identifying the right questions
+
+AI can also help prepare questions for different stakeholders.
+
+For example, if the RAN deployment is delayed, the project manager may need to ask:
+
+- Is the equipment available?
+- Has the site been declared ready?
+- Are installation resources confirmed?
+- Is transport connectivity available?
+- Are there access restrictions?
+- Is the delay affecting integration testing?
+- What recovery options are available?
+
+The project manager can ask AI to prepare a focused set of questions based on the reported blocker.
+
+This makes the meeting more purposeful.
+
+# 5. Using AI During the Meeting
+
+This is where an AI meeting assistant can provide significant value.
+
+Depending on the approved meeting platform and organisational configuration, AI may support:
+
+- Live transcription.
+- Real-time note generation.
+- Discussion summaries.
+- Speaker attribution.
+- Identification of potential action items.
+- Identification of open questions.
+- Retrieval of earlier discussion points.
+
+For example, Microsoft Teams Copilot can summarise key discussion points, provide information about who said what and suggest action items. Some post-meeting capabilities depend on the availability of transcription and the organisation's configuration.
+
+The project manager should understand the organisation's meeting policies and the capabilities of the selected platform before relying on these features.
+
+## 5.1 Capturing discussions without losing focus
+
+During a technical coordination meeting, the project manager needs to listen carefully and facilitate the discussion.
+
+If the project manager is busy typing every sentence, it becomes difficult to:
+
+- Notice stakeholder concerns.
+- Identify conflicting statements.
+- Challenge unrealistic commitments.
+- Recognise emerging risks.
+- Ask follow-up questions.
+- Facilitate decision-making.
+
+AI-assisted note-taking can reduce this distraction.
+
+However, the project manager should remain actively involved.
+
+AI cannot reliably understand every technical nuance, stakeholder relationship or unspoken concern.
+
+## 5.2 Identifying decisions during the discussion
+
+Consider this meeting conversation:
+
+"The vendor confirms that the equipment shipment is delayed. The revised expected delivery date is next Friday. The deployment team will assess whether the installation schedule can be recovered without affecting the integration milestone."
+
+An AI assistant may identify:
+
+- Discussion: Equipment delivery delay.
+- Potential decision: No formal decision has yet been confirmed.
+- Action: Deployment team to assess schedule recovery.
+- Owner: Deployment team, subject to confirmation of a named owner.
+- Due date: Not explicitly confirmed unless the meeting agrees one.
+- Potential risk: Impact on the installation and integration milestones.
+
+This distinction is extremely important.
+
+A discussion is not automatically a decision.
+
+A suggested action is not automatically an accepted commitment.
+
+The project manager must confirm these details before recording them as official.
+
+# 6. Using AI After the Meeting
+
+The biggest opportunity often appears after the meeting.
+
+Many project teams spend significant time preparing meeting minutes and follow-up emails.
+
+AI can help convert the meeting transcript or notes into a structured record.
+
+## 6.1 Generating meeting minutes
+
+A useful meeting summary should be concise and action-oriented.
+
+It does not need to reproduce every sentence spoken during the meeting.
+
+A practical structure includes:
+
+**Meeting details**
+- Meeting name.
+- Date.
+- Participants.
+- Meeting objective.
+
+**Discussion summary**
+- Key topics discussed.
+- Important updates.
+- Concerns raised.
+
+**Decisions**
+- Confirmed decisions.
+- Decision owner or approving authority.
+- Relevant conditions.
+
+**Action items**
+- Action description.
+- Owner.
+- Due date.
+- Status.
+
+**Open questions**
+- Unresolved questions.
+- Information required.
+- Responsible function.
+
+**Risks and issues**
+- Potential new risks.
+- Existing risks requiring review.
+- Issues requiring escalation.
+
+**Next steps**
+- Follow-up activities.
+- Next review date.
+
+## 6.2 Example AI prompt for meeting minutes
+
+> Act as an experienced Project Management Office (PMO) meeting coordinator.
+>
+> Review the meeting transcript provided below.
+>
+> Prepare structured project meeting minutes with the following sections:
+>
+> 1. Meeting summary.
+> 2. Key discussion points.
+> 3. Confirmed decisions.
+> 4. Action items.
+> 5. Open questions.
+> 6. Potential risks and issues.
+> 7. Dependencies requiring follow-up.
+> 8. Escalations required.
+>
+> For every action item, capture:
+> - Action ID.
+> - Action description.
+> - Responsible owner, if explicitly stated.
+> - Due date, if explicitly stated.
+> - Related workstream.
+> - Status, if confirmed.
+>
+> Important instructions:
+> - Do not invent decisions.
+> - Do not assign owners based on assumptions.
+> - Do not invent deadlines.
+> - Separate confirmed information from AI-inferred observations.
+> - Flag unclear statements for project manager review.
+> - Use concise and professional language.
+>
+> The output should be suitable for review before distribution to project stakeholders.
+
+This prompt makes the difference between a generic meeting summary and a useful project management record.
+
+# 7. Converting Meeting Discussions into an Action Tracker
+
+A meeting is valuable only when the required follow-up happens.
+
+Suppose a meeting identifies five actions:
+
+| Action ID | Action description | Owner | Due date | Status |
+|---|---|---|---|---|
+| ACT-001 | Confirm equipment delivery schedule | Procurement Lead | 22 Dec | Open |
+| ACT-002 | Validate site power readiness | Infrastructure Lead | 23 Dec | Open |
+| ACT-003 | Complete Core configuration review | Core Lead | 24 Dec | In Progress |
+| ACT-004 | Share revised integration plan | Integration Lead | 26 Dec | Open |
+| ACT-005 | Confirm test environment readiness | Test Lead | 27 Dec | Open |
+
+AI can prepare this table from the meeting record.
+
+But the project manager should validate each field.
+
+A good action item should have:
+
+- A clear description.
+- One accountable owner.
+- An agreed due date.
+- A measurable completion condition.
+- A status that reflects actual progress.
+
+Avoid vague actions such as "Discuss with vendor" or "Look into the issue".
+
+A better action would be:
+
+"Procurement Lead to obtain the vendor's revised equipment delivery commitment and share the confirmed shipment schedule by 22 December."
+
+The second version is much easier to track.
+
+## 7.1 AI-assisted action follow-up
+
+At the next meeting, AI can compare the latest action tracker with previous minutes.
+
+It can help identify:
+
+- Overdue actions.
+- Repeatedly postponed actions.
+- Actions without evidence of completion.
+- Dependencies that remain unresolved.
+- Actions that require escalation.
+
+The project manager can then decide which items need management attention.
+
+Importantly, an AI-generated action status should not replace confirmation from the responsible owner or the controlled project tracker.
+
+# 8. Connecting Meeting Outputs with Project Governance
+
+This is where AI becomes more valuable than a simple note-taking tool.
+
+A project meeting may generate information that should update other project management records.
+
+For example:
+
+| Meeting output | Related project document |
+|---|---|
+| New project risk | RAID Register |
+| Confirmed project decision | Decision Log |
+| New task or commitment | Action Tracker |
+| Scope change request | Change Request Register |
+| Schedule impact | Integrated Project Schedule |
+| New dependency | Dependency Register |
+| Budget concern | Cost Tracker |
+| Quality concern | Quality / Defect Register |
+| Customer acceptance decision | Acceptance Register |
+| Operational handover action | Handover Tracker |
+
+Consider a meeting where the customer requests an additional application integration.
+
+The project manager should not simply add the item to the action tracker.
+
+The request may require:
+
+1. Requirement clarification.
+2. Scope impact assessment.
+3. Technical feasibility review.
+4. Schedule impact analysis.
+5. Cost impact analysis.
+6. Formal change approval.
+
+AI can help prepare the impact assessment, but the organisation's change control process must govern whether the request is accepted.
+
+**The key principle is that meeting minutes should connect to project control documents, not exist as isolated files.**
+
+# 9. AI-Assisted Meeting Management: A Practical Private 5G Case Study
+
+Let's consider an illustrative project scenario.
+
+**Project:** Private 5G Network Deployment for a Manufacturing Facility  
+**Project Duration:** 24 weeks  
+**Delivery Model:** Multi-vendor programme  
+**Major Workstreams:** Core, RAN, transport, CPE, EMS/NMS, integration, testing and operations.
+
+All project information and examples below are hypothetical.
+
+## Situation
+
+The project manager conducts a weekly delivery review with the customer and vendor teams.
+
+The meeting covers:
+
+- Equipment delivery.
+- Infrastructure readiness.
+- Core deployment progress.
+- RAN installation.
+- Transport integration.
+- Application readiness.
+- Testing dependencies.
+
+Previously, the project manager manually prepared meeting minutes, updated the action tracker and circulated the follow-up email.
+
+This required significant administrative effort.
+
+## Introducing the AI meeting assistant
+
+The organisation introduces an approved AI-enabled meeting assistant within its collaboration platform.
+
+The process is divided into three stages.
+
+### Before the meeting
+
+AI prepares:
+
+- Draft agenda.
+- Summary of previous actions.
+- Overdue action list.
+- Pending decisions.
+- Suggested discussion points.
+
+The project manager validates the agenda.
+
+### During the meeting
+
+AI assists with:
+
+- Capturing meeting notes.
+- Summarising discussions.
+- Identifying potential decisions.
+- Suggesting action items.
+- Highlighting open questions.
+
+The project manager facilitates the discussion and confirms commitments.
+
+### After the meeting
+
+AI prepares:
+
+- Draft meeting minutes.
+- Action tracker updates.
+- Decision log entries for review.
+- Potential RAID updates.
+- Follow-up email.
+
+The project manager validates the output and shares the approved records.
+
+## Illustrative meeting output
+
+**Discussion:** Equipment delivery is delayed due to a vendor logistics dependency.
+
+**Confirmed decision:** The vendor will provide a revised delivery commitment for the project manager's review.
+
+**Action:** Procurement Lead to obtain the revised shipment schedule.
+
+**Due date:** To be confirmed by the meeting participants.
+
+**Potential risk:** The delay may affect the planned installation and integration milestones.
+
+**Follow-up:** Project Planner to assess the schedule impact after receiving the revised delivery date.
+
+Notice the distinction between what has been confirmed and what still requires validation.
+
+This is how AI can improve the quality of project meeting records.
+
+# 10. AI for Different Types of Project Meetings
+
+Not every project meeting requires the same type of AI output.
+
+The project manager should adapt the prompts and summary format to the meeting objective.
+
+| Meeting type | AI assistance | Main output |
+|---|---|---|
+| Daily Stand-up | Summarise blockers and immediate priorities | Daily action summary |
+| Weekly Project Review | Analyse progress, risks and dependencies | Weekly meeting minutes |
+| Technical Review | Organise technical discussions and open questions | Technical action log |
+| Vendor Review | Summarise commitments and delivery concerns | Vendor action tracker |
+| Risk Review | Identify risks and response actions discussed | RAID update draft |
+| Steering Committee | Extract decisions and escalations | Executive decision summary |
+| Customer Meeting | Capture requirements and commitments | Customer meeting record |
+| Change Control Board | Summarise change proposals and approvals | Change decision record |
+| Testing Review | Capture defects, blockers and acceptance concerns | Testing action tracker |
+| Operational Readiness Review | Identify outstanding handover requirements | Readiness action log |
+
+For an executive meeting, the AI output should be concise and focused on decisions, business impact and escalations.
+
+For a technical meeting, it may need to retain more detail about interfaces, configuration, dependencies and unresolved engineering questions.
+
+# 11. Using AI to Identify Recurring Issues Across Meetings
+
+An especially valuable capability is analysing information across multiple meetings.
+
+A single meeting may reveal a small issue.
+
+Repeated discussions may indicate a larger project problem.
+
+For example:
+
+- Week 1: Vendor delivery confirmation is pending.
+- Week 2: Delivery date remains unconfirmed.
+- Week 3: Installation resources cannot be scheduled.
+- Week 4: Integration milestone is now at risk.
+
+AI can help identify this recurring pattern by comparing previous minutes and action records.
+
+The project manager can ask:
+
+> Review the last four weekly project meeting summaries and action trackers.
+>
+> Identify recurring topics, repeated blockers and unresolved dependencies.
+>
+> Highlight:
+> - Issues discussed in multiple meetings.
+> - Actions repeatedly postponed.
+> - Risks that may be increasing.
+> - Decisions that remain pending.
+> - Workstreams experiencing repeated delays.
+> - Items requiring escalation.
+>
+> Separate documented facts from inferred trends. Do not assume that repeated discussion automatically means an issue has worsened.
+
+This can help the project manager move from reactive meeting administration to proactive project control.
+
+# 12. Measuring the Value of an AI Meeting Assistant
+
+Organisations should measure more than the number of meeting summaries generated.
+
+The real question is whether meetings become more effective and follow-up improves.
+
+Potential KPIs include:
+
+| Measurement area | Example KPI |
+|---|---|
+| Meeting administration | Time spent preparing minutes |
+| Meeting efficiency | Percentage of meetings with an agreed agenda |
+| Action management | Percentage of actions with confirmed owners and due dates |
+| Follow-through | Percentage of actions completed by their agreed dates |
+| Decision management | Number of decisions awaiting approval |
+| Governance | Time taken to distribute reviewed meeting minutes |
+| Project visibility | Number of recurring blockers identified |
+| Adoption | Percentage of eligible meetings using approved AI assistance |
+
+These metrics should be interpreted in context.
+
+For example, a reduction in the time required to distribute minutes is useful, but only if accuracy and completeness are maintained.
+
+Similarly, a larger number of recorded risks does not necessarily indicate worse performance. It may mean the team is identifying issues earlier.
+
+# 13. Risks and Limitations of AI Meeting Assistants
+
+AI meeting assistants can be useful, but they are not infallible.
+
+Project managers must understand their limitations.
+
+## 13.1 Incorrect summaries
+
+AI may misunderstand technical terminology, abbreviations or complex discussions.
+
+**Project manager's response:** Review important statements against the meeting transcript or source notes.
+
+## 13.2 Incorrect speaker attribution
+
+In meetings with overlapping conversations, poor audio or multiple speakers, AI may attribute statements incorrectly.
+
+**Project manager's response:** Verify important commitments and statements with participants.
+
+## 13.3 Confusing discussion with decisions
+
+AI may interpret a suggestion as an agreed decision.
+
+**Project manager's response:** Record only decisions explicitly confirmed by the appropriate participants or approving authority.
+
+## 13.4 Missing context
+
+A meeting transcript may not capture body language, informal conversations, previous stakeholder relationships or context from outside the meeting.
+
+**Project manager's response:** Apply judgement and clarify important ambiguities.
+
+## 13.5 Confidentiality and privacy
+
+Meetings may include commercially sensitive information, employee information, customer data, security matters or contractual discussions.
+
+**Project manager's response:**
+
+- Use only organisation-approved AI tools.
+- Follow meeting recording and transcription policies.
+- Inform participants where required.
+- Apply access controls to transcripts and summaries.
+- Follow retention and deletion requirements.
+- Avoid sharing sensitive information with unapproved services.
+
+## 13.6 Language and technical accuracy
+
+Multilingual meetings and complex technical discussions can reduce transcription and summary quality.
+
+**Project manager's response:** Validate critical terminology, figures, names, dates and commitments before distributing minutes.
+
+# 14. The Human-in-the-Loop Model: AI Assists, the Project Manager Owns
+
+A reliable AI meeting process should include human validation.
+
+**Before the meeting**
+
+- Project manager defines the objective.
+- AI prepares the draft agenda.
+- Project manager confirms the discussion priorities.
+
+**During the meeting**
+
+- AI assists with note-taking.
+- Project manager facilitates discussions.
+- Participants clarify decisions and commitments.
+
+**After the meeting**
+
+- AI prepares draft minutes.
+- AI suggests actions and follow-ups.
+- Project manager validates the record.
+- Action owners confirm their commitments.
+- Approved records are distributed and maintained.
+
+The project manager remains responsible for ensuring that the meeting record accurately reflects what happened.
+
+AI should never independently approve contractual decisions, change scope, commit resources or make management decisions unless an organisation has explicitly authorised a controlled workflow for that purpose.
+
+# 15. A Practical 30-Day Roadmap for Introducing AI Meeting Assistance
+
+A project manager can introduce AI meeting assistance gradually.
+
+| Period | Focus | Activities |
+|---|---|---|
+| Days 1–7 | Meeting assessment | Identify recurring meetings and administrative pain points |
+| Days 8–14 | Prompt development | Prepare agenda, minutes and action extraction prompts |
+| Days 15–21 | Controlled pilot | Test AI assistance on approved, non-sensitive meetings |
+| Days 22–30 | Evaluation | Review accuracy, adoption, time savings and follow-up quality |
+
+At the end of the pilot, evaluate:
+
+- Did meeting preparation become easier?
+- Were meeting minutes more consistent?
+- Were action items captured accurately?
+- Did the project manager spend more time facilitating?
+- Were important decisions missed or misrepresented?
+- Were privacy and information governance requirements followed?
+- Did follow-up improve?
+
+Use the findings to define a standard process for wider adoption.
+
+# 16. The Future: From Meeting Assistant to AI Project Coordination Copilot
+
+Today's AI meeting assistants can help capture conversations, summarise discussions and suggest follow-up activities.
+
+The next stage is deeper integration with project management systems.
+
+Imagine an AI project coordination copilot that can:
+
+- Read the approved project plan.
+- Prepare agendas based on upcoming milestones.
+- Review previous meeting minutes.
+- Identify overdue actions.
+- Compare discussions with existing RAID entries.
+- Draft decision log updates.
+- Prepare stakeholder communication.
+- Highlight recurring delivery blockers.
+- Suggest questions for the next governance meeting.
+
+For example, after a weekly project review, the assistant could prepare draft updates for the action tracker and RAID register.
+
+With appropriate integrations and permissions, it might also create draft tasks in a project management platform.
+
+However, the organisation must define which actions AI can perform, which require human approval and which must remain restricted.
+
+A meeting assistant should not silently change the project baseline or record unconfirmed commitments as approved decisions.
+
+# 17. What This Means for Project Managers
+
+The traditional project manager spends a considerable amount of time coordinating meetings, preparing minutes, chasing action owners and distributing updates.
+
+AI can reduce some of this administrative workload.
+
+But effective meeting management is not simply about capturing words.
+
+A good project manager must:
+
+- Ask the right questions.
+- Challenge unclear statements.
+- Recognise stakeholder concerns.
+- Identify hidden dependencies.
+- Facilitate difficult conversations.
+- Resolve conflicting priorities.
+- Obtain clear commitments.
+- Ensure decisions are implemented.
+
+AI can support the information-management side of these responsibilities.
+
+It cannot replace the human judgement required to lead the discussion and manage the people involved.
+
+**The best project managers will not be those who conduct the most meetings. They will be those who ensure that every important meeting produces clarity, decisions and meaningful progress.**
+
+# 18. Conclusion: Make Every Project Meeting Count
+
+Meetings are an essential part of project management, but they should not become an administrative burden.
+
+AI can help project managers prepare better agendas, capture discussions, generate draft minutes, extract action items and identify recurring blockers.
+
+More importantly, AI can help connect meeting outcomes with the wider project governance structure.
+
+A discussion can lead to an action. An action can reveal a risk. A risk can affect a milestone. A decision can trigger a change request.
+
+The project manager must ensure that these connections are properly understood and managed.
+
+AI can help capture and organise the information.
+
+But accountability for decisions, commitments, stakeholder relationships and project outcomes remains with people.
+
+**Use AI to capture the conversation. Use project management discipline to turn it into action.**
+
+---
+
+# Key Takeaways
+
+1. AI can help project managers prepare agendas, review previous minutes and organise meeting information.
+2. AI-assisted note-taking can allow project managers to focus more on facilitating discussions.
+3. Meeting summaries should distinguish discussion points, confirmed decisions, actions and open questions.
+4. Action owners and due dates must be validated rather than invented by AI.
+5. Meeting outputs should connect with RAID registers, decision logs, action trackers and change control.
+6. Confidentiality, participant awareness and organisational AI policies must guide the use of meeting assistants.
+7. The real value of AI meeting assistance is improved follow-through, not simply faster meeting minutes.
+
+# A Question for the Project Management Community
+
+If AI could manage one part of your project meetings, what would create the greatest value?
+
+Would it be preparing agendas, capturing meeting minutes, extracting decisions, tracking action items or identifying recurring project blockers?
+
+More importantly, how would you ensure that AI-generated meeting records remain accurate and accountable?
+
+---
+
+# References and Further Reading
+
+1. **Project Management Institute (PMI)** — *10 Practical Ways Project Managers Are Using AI Right Now*, 22 October 2026.  
+   https://www.pmi.org/blog/how-to-use-ai-in-project-management
+
+2. **Project Management Institute (PMI)** — *Beyond Quick Wins: How Project Managers Can Collaborate with AI*, 24 September 2026.  
+   https://www.pmi.org/blog/ai-for-project-managers-beyond-quick-wins
+
+3. **Project Management Institute (PMI)** — *AI Essentials for Project Professionals*.  
+   https://www.pmi.org/-/media/pmi/documents/public/pdf/artificial-intelligence/ai-essentials-for-project-professionals.pdf
+
+4. **Microsoft Support** — *Catch Up on Meetings with Microsoft Copilot in Teams*.  
+   https://support.microsoft.com/en-us/teams/copilot/catch-up-on-meetings-with-microsoft-365-copilot-in-teams
+
+5. **Microsoft Support** — *Recap a Teams Meeting*.  
+   https://support.microsoft.com/en-us/teams/meetings-events/recap-a-teams-meeting
+
+6. **Microsoft Learn** — *Intelligent Recap for Teams Calls, Meetings and Events*.  
+   https://learn.microsoft.com/en-us/microsoftteams/intelligent-recap-calls-meetings
+
+---
+
+**About the Author**
+
+Pradeep Dhote writes about project management, AI adoption, enterprise technology transformation, telecom programmes and delivery governance. His content explores how AI and structured project management practices can improve planning, coordination, stakeholder communication and business outcomes.
+
+**Copyright:** © 2026 Pradeep Dhote. All rights reserved.
+
+**Disclaimer:** The Private 5G programme scenario, meeting discussions, action items and project examples are illustrative. They do not represent an actual customer deployment or personal project engagement. AI-generated meeting records must be reviewed and validated before being treated as official project records.
