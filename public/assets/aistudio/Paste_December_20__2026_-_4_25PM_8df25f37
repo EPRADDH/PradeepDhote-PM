@@ -1,0 +1,621 @@
+The Hidden Roadblock to Enterprise AI: Data Readiness, Integration and Legacy Systems
+Why AI Ambitions Fail Without Trusted Data, Connected Systems and a Realistic Modernisation Roadmap
+________________________________________
+Article Information & Document Control
+Field	Details
+Article Series	Project Management & AI Transformation
+Article ID	PM-AI-024
+Category	Artificial Intelligence | Data Readiness | Enterprise Architecture | Digital Transformation
+Author	Pradeep Dhote
+Professional Role	Project Management & AI / Digital Transformation Professional
+Version	1.0
+Status	Portfolio Publication Draft
+Publication Date	20 December 2026
+Estimated Reading Time	18–22 minutes
+Target Audience	Project Managers, Programme Managers, PMO Leaders, CIOs, CTOs, Chief Data Officers, Enterprise Architects, AI Leaders and Business Transformation Professionals
+Keywords	Enterprise AI, Data Readiness, Data Quality, Data Governance, Legacy Modernisation, API Integration, Enterprise Architecture, AI Transformation Roadmap, Data Ownership
+________________________________________
+1. Introduction: The AI Strategy Looks Impressive. Is the Enterprise Ready?
+Imagine an organisation announcing an ambitious AI transformation programme.
+The leadership team wants to introduce AI-powered customer service, intelligent forecasting, automated document processing, predictive maintenance and AI agents that can execute business workflows.
+The organisation has selected an AI platform, approved an initial budget and launched several pilot projects. The technology team has demonstrated promising results.
+Then implementation begins.
+The customer information required by the AI assistant is distributed across multiple applications. Product information is inconsistent between the ERP and CRM systems. Important business documents are stored in shared folders, email archives and disconnected repositories. Some legacy applications do not expose modern APIs. Critical data has no clearly identified business owner.
+The AI team starts building connectors, cleaning datasets and creating workarounds. Integration takes longer than expected. The original project plan becomes unrealistic.
+The problem is no longer selecting the right AI model.
+The problem is preparing the enterprise to use AI reliably.
+This is one of the most important challenges in enterprise AI transformation. Organisations may have access to powerful models and modern cloud platforms, but their existing data and technology environments were often designed for a different era of business operations.
+AI ambitions are moving quickly. Enterprise data, architecture, integration and governance capabilities do not necessarily move at the same speed.
+A June 2026 McKinsey article on AI data readiness highlights how data limitations can prevent organisations from scaling AI. It emphasises that structured and unstructured information must become reliable, traceable, governed and reusable—not simply accessible. [Source: McKinsey, 2026]
+The important lesson for project managers is this:
+AI transformation must begin with an assessment of enterprise readiness, not just an assessment of AI technology.
+This article explores how project managers can identify data and integration constraints, manage legacy dependencies, establish governance and build a practical roadmap for AI adoption.
+2. Why Data Readiness Has Become an Enterprise AI Challenge
+Traditional enterprise applications were generally designed around defined business transactions and workflows.
+For example:
+•	An ERP system manages procurement, finance, inventory and orders.
+•	A CRM system manages customer relationships and sales activities.
+•	An HRMS manages employee information.
+•	A warehouse management system manages inventory movement.
+•	A network management system monitors telecom infrastructure.
+•	A document management platform stores policies, contracts and business records.
+These systems may work reasonably well within their individual boundaries.
+However, enterprise AI use cases often need information from several systems simultaneously.
+Consider an AI assistant designed to answer a customer's order query. It may need:
+1.	Customer identity from CRM.
+2.	Order information from ERP.
+3.	Shipment status from the logistics platform.
+4.	Payment information from finance.
+5.	Product availability from inventory.
+6.	Customer communication history from a service platform.
+If these systems do not exchange information consistently, the AI assistant cannot reliably produce a complete answer.
+The same challenge applies to enterprise AI agents. An agent that is expected to review a purchase request, check procurement policies, validate budget availability and initiate an approval workflow needs access to accurate data and controlled system interfaces.
+AI therefore increases the importance of enterprise data connectivity.
+The five common readiness gaps
+Readiness area	Typical enterprise problem	Impact on AI
+Data quality	Incomplete, duplicated, outdated or inconsistent records	Incorrect or unreliable outputs
+Data ownership	Nobody clearly accountable for definitions and quality	Slow issue resolution and weak accountability
+Legacy systems	Unsupported applications and limited integration capabilities	Delays, workarounds and higher costs
+Integration	Disconnected databases, APIs and business applications	Incomplete information and broken workflows
+Governance and security	Unclear access, retention, lineage and usage policies	Compliance, privacy and trust risks
+These are not independent problems. They are connected.
+Poor data ownership creates quality problems. Legacy applications make data extraction difficult. Weak integration creates inconsistent information. Inadequate governance makes it difficult to determine which information an AI system can use.
+A project manager must therefore manage readiness as an integrated transformation workstream.
+3. Data Quality: AI Is Only as Reliable as the Information It Uses
+Data quality is often treated as a technical activity owned by database administrators or data engineers.
+For enterprise AI, it must also be a business responsibility.
+An AI model can process large amounts of information, identify patterns and generate sophisticated responses. But it cannot automatically determine which conflicting business record is authoritative, whether an outdated policy is still valid or whether a customer record represents the correct person.
+Consider a simple example.
+An organisation has three systems containing customer information:
+Attribute	CRM	Billing	Support
+Customer name	ABC Industries	ABC Industrial Ltd	ABC Industries Pvt Ltd
+Customer ID	C1024	1024-A	C1024
+Contact number	Old number	Updated number	Old number
+Account status	Active	Active	Inactive
+An employee asks an AI assistant to summarise the customer's account status.
+Which record should the AI trust?
+Without reconciliation rules, authoritative sources and ownership, the AI may combine conflicting information and produce a misleading answer.
+3.1 Dimensions of enterprise data quality
+A project manager should ensure that the data assessment covers more than whether records exist.
+Dimension	What must be checked	Example
+Accuracy	Does the data represent the real-world situation?	Correct customer address
+Completeness	Are required fields populated?	Customer ID is available
+Consistency	Do systems use compatible values and definitions?	Same customer status across applications
+Timeliness	Is the information sufficiently current?	Inventory updated before an AI recommendation
+Validity	Does the data follow agreed formats and rules?	Valid date and currency formats
+Uniqueness	Are duplicate records controlled?	One authoritative customer record
+Traceability	Can the source and transformations be identified?	AI answer linked to an approved document
+Not every AI use case requires identical quality thresholds.
+A chatbot answering general questions from approved public content has different requirements from an AI system recommending credit decisions or controlling industrial operations.
+The organisation should define acceptable data quality according to the business use case, risk and consequences of an incorrect result.
+3.2 Data ownership: Who is responsible?
+One of the most common enterprise problems is that everyone uses the data, but nobody owns its quality.
+A data engineer may maintain the pipeline. An application team may maintain the database. A business team may enter the information. A reporting team may consume it.
+But who is accountable when the information is wrong?
+A practical ownership model could look like this:
+Role	Responsibility
+Executive Sponsor	Provides strategic direction and resolves cross-functional ownership conflicts
+Chief Data Officer / Data Governance Lead	Defines enterprise data governance standards
+Business Data Owner	Accountable for business meaning, quality expectations and permitted usage
+Data Steward	Maintains definitions, quality rules and issue resolution
+Data Engineer	Builds and maintains data pipelines and transformations
+Enterprise Architect	Ensures alignment with enterprise architecture
+AI Product / Model Owner	Defines AI use requirements and monitors solution performance
+Project Manager	Coordinates delivery, dependencies, decisions, risks and governance
+The project manager should not become the owner of every data problem. The responsibility is to make sure that each problem has an accountable owner, a resolution plan and a delivery impact assessment.
+3.3 What should a data quality assessment deliver?
+A formal assessment should produce:
+•	Data source inventory.
+•	Business data ownership matrix.
+•	Data quality assessment report.
+•	Data profiling results.
+•	Duplicate and inconsistency register.
+•	Data cleansing and remediation plan.
+•	Data classification and sensitivity assessment.
+•	Data lineage and source mapping.
+•	Data readiness scorecard.
+•	Data quality acceptance criteria.
+These deliverables turn a vague statement—"our data needs cleaning"—into a manageable project workstream.
+4. Legacy Systems: The Dependency That AI Projects Often Underestimate
+Most large organisations have accumulated applications over many years.
+Some are modern cloud-based platforms. Others are customised enterprise applications, older databases, proprietary systems or applications maintained by a small group of specialists.
+These systems may continue to support critical business operations.
+The problem is not simply that legacy systems are old. The problem is that they may not support the connectivity, scalability, security or data accessibility required by new AI solutions.
+4.1 Common legacy-system challenges
+Limited API availability
+Some applications do not expose modern APIs. Information may only be available through database queries, scheduled files, manual exports or proprietary interfaces.
+Technology and platform constraints
+Older applications may run on unsupported operating systems, outdated databases or infrastructure that is difficult to scale.
+Customised business logic
+Years of customisation can make it difficult to understand how business rules work or how changes might affect downstream systems.
+Limited documentation
+Architecture diagrams, interface specifications and data definitions may be incomplete or outdated.
+Skills dependency
+A critical application may depend on a small number of specialists who understand its internal design.
+Operational risk
+Replacing or modifying a legacy system may affect business continuity, customer operations and regulatory obligations.
+4.2 Should the enterprise modernise every legacy system before starting AI?
+No.
+This is an important project management decision.
+A common mistake is to treat enterprise-wide legacy modernisation as a prerequisite for every AI initiative. That can create a large, expensive transformation programme before the organisation has demonstrated business value.
+The better approach is to assess legacy dependencies against the intended AI use case.
+For example:
+AI use case	Required system dependency	Possible approach
+Internal policy assistant	Document repositories	Governed document ingestion and retrieval
+Customer service copilot	CRM and support systems	API integration and access controls
+Predictive maintenance	Equipment telemetry and maintenance history	Data pipelines and operational data integration
+Financial forecasting	ERP and finance data	Data consolidation and reconciliation
+Procurement AI agent	ERP, supplier platform and approval workflow	Controlled APIs and workflow integration
+Some use cases can be enabled through controlled data access and integration layers without replacing the underlying application.
+Others may require application modernisation because the existing platform cannot provide the required information or execute the required workflow safely.
+The project manager should distinguish between:
+•	AI-enabling changes: The minimum changes needed to support a specific AI use case.
+•	Targeted modernisation: Changes to selected applications or interfaces that block AI adoption.
+•	Enterprise modernisation: A broader, strategic programme to transform the application and infrastructure landscape.
+The decision should be based on business value, technical feasibility, risk, cost and long-term architecture—not simply the age of the system.
+5. API and System Integration: Connecting AI to Enterprise Operations
+Enterprise AI often needs to retrieve information and, in some cases, initiate controlled actions.
+This creates two different integration requirements:
+1.	Data integration: making information available to the AI application.
+2.	Action integration: enabling the AI application or agent to interact with business systems.
+These should not be treated as the same thing.
+An AI assistant that reads an order status has a different risk profile from an AI agent that can cancel an order, issue a refund or approve a purchase request.
+5.1 What makes enterprise integration difficult?
+Different data formats
+Applications may exchange information through JSON, XML, CSV, database tables, flat files or proprietary formats.
+Different business definitions
+The term "active customer" may have different meanings in CRM, billing and finance.
+Authentication and authorisation
+An AI application must not automatically inherit unrestricted access to every connected system.
+API limitations
+Existing APIs may have rate limits, incomplete documentation, limited functionality or inconsistent response times.
+Real-time versus batch requirements
+Some AI applications can work with periodically refreshed information. Others need current operational data.
+Error handling and availability
+A connected system may become unavailable, return incomplete information or respond more slowly than expected.
+Data privacy and security
+Sensitive information must be protected as it moves between applications, integration platforms and AI services.
+5.2 A practical enterprise AI integration architecture
+A typical conceptual architecture may contain the following layers:
+1.	Source systems: ERP, CRM, HRMS, databases, document repositories, IoT platforms and operational systems.
+2.	Connectivity layer: APIs, integration middleware, event streams, connectors and controlled file exchange.
+3.	Data platform: Data lake, warehouse, lakehouse or other governed data repositories.
+4.	Data preparation layer: Validation, transformation, enrichment, deduplication and metadata management.
+5.	AI access layer: Search, retrieval, approved tools, model gateways and application services.
+6.	AI application layer: Copilots, predictive models, workflow assistants and AI agents.
+7.	Governance and monitoring: Identity controls, access policies, audit logs, data lineage, quality monitoring and AI evaluation.
+Not every enterprise requires every component, and this is not a mandatory reference architecture. The design should follow the organisation's use case, technology landscape, security requirements and target architecture.
+5.3 Read integration requirements before development begins
+A project manager should ensure that every critical interface has a defined owner and acceptance criteria.
+An interface register can help.
+Interface ID	Source	Target	Integration method	Owner	Key dependency
+INT-001	CRM	AI application	REST API	CRM Team	API access approval
+INT-002	ERP	Data platform	API / batch	ERP Team	Data mapping
+INT-003	Document repository	AI retrieval layer	Connector / ingestion	Content Team	Metadata and permissions
+INT-004	IoT platform	Analytics platform	Event stream	OT / IoT Team	Network connectivity
+INT-005	AI application	Approval workflow	Controlled API	Workflow Team	Authorisation and audit
+For each interface, the project team should define:
+•	Business purpose and data exchanged.
+•	Source and target system owners.
+•	Data format and mapping rules.
+•	Authentication and authorisation.
+•	API or connector availability.
+•	Performance and availability requirements.
+•	Error handling and retry approach.
+•	Logging and audit requirements.
+•	Data protection requirements.
+•	Test scenarios and acceptance criteria.
+An interface should not be marked complete merely because two systems can exchange a message. It should be tested to confirm that the information is accurate, secure, complete and usable in the intended business process.
+6. Data Governance and Architecture Readiness
+Data governance is sometimes misunderstood as a collection of policies that must be approved before technology work can begin.
+In practice, governance must be embedded into the design, development, deployment and operation of AI solutions.
+It answers important questions:
+•	Where did the information originate?
+•	Who owns it?
+•	Is it accurate and current?
+•	Who can access it?
+•	Can it be used for this AI purpose?
+•	Does it contain personal, confidential or regulated information?
+•	Can an AI-generated answer be traced back to its source?
+•	What happens when the source information changes?
+•	How are data access and AI outputs monitored?
+6.1 Structured and unstructured data both matter
+Enterprise AI projects often focus heavily on databases and structured records.
+However, important business knowledge also exists in:
+•	PDF documents.
+•	Contracts and agreements.
+•	Policies and procedures.
+•	Engineering manuals.
+•	Customer emails.
+•	Support tickets.
+•	Meeting records.
+•	Images and scanned documents.
+•	Technical logs and operational reports.
+For a retrieval-augmented generation (RAG) application, documents may need to be extracted, classified, divided into meaningful sections, indexed and linked to source metadata.
+This introduces additional governance requirements.
+For example, if an employee asks an AI assistant about a company policy, the system should retrieve the current approved policy—not an old draft stored in an archive.
+It should also preserve access restrictions. An employee should not gain access to confidential documents simply because those documents have been indexed for AI retrieval.
+6.2 Governance controls to include in the project
+Governance area	Project requirement
+Data ownership	Named business owner and steward
+Data classification	Public, internal, confidential and restricted categories as appropriate
+Access control	Role-based or attribute-based permissions
+Data lineage	Traceability from source to AI-consumed data
+Data retention	Approved retention and deletion rules
+Data quality	Defined validation rules and thresholds
+Metadata	Business definitions, descriptions and source information
+Privacy	Approved use of personal and sensitive information
+Auditability	Logs of access, processing and relevant AI actions
+Change management	Controlled updates to sources, pipelines and schemas
+Frameworks such as the NIST AI Risk Management Framework can help organisations structure AI risk management across the lifecycle. Data governance should also align with applicable privacy, security and sector-specific obligations.
+The project manager should make these controls visible in the project plan, RAID register, design reviews, testing strategy and stage-gate approvals.
+7. Building a Realistic Enterprise AI Transformation Roadmap
+One of the most important responsibilities of a programme manager is to translate the AI vision into a deliverable roadmap.
+The roadmap should not begin with a long list of AI tools.
+It should begin with business priorities, data readiness, architecture constraints and implementation dependencies.
+A practical roadmap can be organised into six phases.
+Phase 1: Business and AI use-case discovery
+Objective: Identify business problems worth solving and understand the information required.
+Key activities:
+•	Identify business processes and pain points.
+•	Conduct stakeholder workshops.
+•	Define AI use cases.
+•	Estimate business value and risk.
+•	Identify required data sources.
+•	Identify system and integration dependencies.
+•	Assess feasibility and implementation complexity.
+Key deliverables:
+•	AI opportunity assessment.
+•	Use-case prioritisation matrix.
+•	Initial business case.
+•	High-level solution architecture.
+•	Initial dependency register.
+Gate 1: Use-case approval
+The sponsor approves the business problem, expected outcomes, priority and initial feasibility.
+Phase 2: Enterprise data and architecture assessment
+Objective: Understand whether the existing enterprise environment can support the selected use cases.
+Key activities:
+•	Inventory relevant applications and data sources.
+•	Profile structured and unstructured data.
+•	Assess data quality and ownership.
+•	Review APIs and integration capabilities.
+•	Identify legacy application constraints.
+•	Review security, privacy and compliance requirements.
+•	Assess infrastructure and platform readiness.
+Key deliverables:
+•	Data source inventory.
+•	Data quality assessment.
+•	Data ownership matrix.
+•	Application and interface inventory.
+•	Architecture gap assessment.
+•	Legacy dependency register.
+•	Data readiness scorecard.
+Gate 2: Readiness decision
+The programme board decides whether to proceed, remediate specific gaps, reduce scope or select a different use case.
+Phase 3: Data foundation and integration preparation
+Objective: Build the minimum reliable foundation needed for the selected AI solution.
+Key activities:
+•	Clean and reconcile priority datasets.
+•	Assign data owners and stewards.
+•	Define data standards and business terminology.
+•	Develop required APIs and connectors.
+•	Build or update ingestion pipelines.
+•	Implement access controls and audit logging.
+•	Establish data quality monitoring.
+•	Prepare document ingestion and retrieval where required.
+Key deliverables:
+•	Approved data pipelines.
+•	Data quality rules.
+•	API specifications.
+•	Interface implementation.
+•	Data lineage documentation.
+•	Security and access-control design.
+•	Integration test results.
+Gate 3: Data and integration acceptance
+The business and technical owners confirm that the selected information is accessible, sufficiently reliable and governed for the intended use.
+Phase 4: AI solution development and validation
+Objective: Develop the AI application using approved enterprise data and interfaces.
+Key activities:
+•	Configure or develop the AI solution.
+•	Connect approved data sources.
+•	Implement retrieval or model workflows.
+•	Configure permissions and human approval controls.
+•	Test accuracy and relevance.
+•	Test data freshness and source traceability.
+•	Conduct security and performance testing.
+•	Validate exception handling.
+Key deliverables:
+•	Working AI solution.
+•	Test strategy and test results.
+•	AI evaluation report.
+•	Security assessment.
+•	User acceptance testing report.
+•	Operational support model.
+Gate 4: Solution acceptance
+The business owner, technical owner and relevant risk stakeholders approve the solution for controlled deployment.
+Phase 5: Pilot deployment and adoption
+Objective: Validate the solution in a controlled business environment.
+Key activities:
+•	Select pilot users or business units.
+•	Complete deployment readiness.
+•	Train users and support teams.
+•	Monitor usage and output quality.
+•	Capture user feedback.
+•	Track incidents and exceptions.
+•	Measure business outcomes against baseline.
+Key deliverables:
+•	Pilot deployment report.
+•	Adoption dashboard.
+•	Defect and issue register.
+•	User feedback report.
+•	Benefits measurement report.
+•	Go/no-go recommendation.
+Gate 5: Scale decision
+The steering committee decides whether to scale, improve, pause or stop the use case based on evidence.
+Phase 6: Scale, operate and continuously improve
+Objective: Move from a successful pilot to a sustainable enterprise capability.
+Key activities:
+•	Expand approved integrations and use cases.
+•	Improve reusable data services.
+•	Monitor data and AI performance.
+•	Manage model, pipeline and application changes.
+•	Review access and governance controls.
+•	Track benefits and operating costs.
+•	Establish ongoing ownership and support.
+Key deliverables:
+•	Enterprise rollout roadmap.
+•	Operational service model.
+•	Monitoring dashboard.
+•	Data governance operating procedures.
+•	Benefits realisation plan.
+•	Continuous improvement backlog.
+The important principle is that readiness work should be proportional to the use case. An organisation does not need to modernise every application before delivering its first useful AI solution. It does need to understand and control the dependencies that matter to that solution.
+8. Illustrative Case Study: Enterprise AI Transformation in a Manufacturing Organisation
+The following scenario, organisation, timeline, financial figures and performance targets are hypothetical. They are provided to demonstrate project management practices and are not presented as an actual deployment.
+8.1 Business situation
+A manufacturing organisation wants to introduce AI capabilities across procurement, maintenance, customer service and operations.
+Its current environment includes:
+•	An ERP system for procurement and finance.
+•	A CRM platform for customer information.
+•	A legacy maintenance application.
+•	A document repository containing engineering manuals and policies.
+•	An IoT platform collecting machine telemetry.
+•	Several departmental Excel-based reporting processes.
+Leadership expects an AI-enabled enterprise assistant and predictive maintenance capabilities within six months.
+However, the initial assessment identifies:
+•	Duplicate supplier and customer records.
+•	Inconsistent equipment identifiers.
+•	Incomplete maintenance history.
+•	Limited API support from the legacy maintenance system.
+•	Unstructured documents with inconsistent metadata.
+•	No formal data ownership for several critical datasets.
+The programme team recommends a phased implementation instead of attempting to connect every system immediately.
+8.2 Programme objectives
+The illustrative programme has five objectives:
+1.	Establish reliable data access for priority use cases.
+2.	Improve quality and ownership of selected business datasets.
+3.	Integrate the ERP, CRM and maintenance platforms.
+4.	Launch an AI-enabled internal knowledge assistant.
+5.	Pilot predictive maintenance for a selected group of production assets.
+8.3 Programme structure
+Workstream	Scope	Accountable lead
+Programme Governance	Scope, schedule, budget, RAID and steering committee	Programme Manager
+Data Governance	Ownership, quality rules, metadata and access	Data Governance Lead
+Data Engineering	Ingestion, cleansing and data pipelines	Data Engineering Lead
+Application Modernisation	Legacy application assessment and targeted changes	Enterprise Architect / Application Lead
+Integration	APIs, connectors and middleware	Integration Lead
+AI Development	Knowledge assistant and predictive maintenance	AI Lead
+Security and Compliance	Identity, access, privacy and audit	Security Lead
+Business Adoption	Training, UAT and process change	Change Lead / Business Owners
+8.4 Illustrative 24-week roadmap
+Period	Main activities	Milestone
+Weeks 1–4	Discovery, use-case prioritisation, source inventory	Business and scope approval
+Weeks 5–8	Data profiling, ownership, architecture assessment	Readiness baseline
+Weeks 9–12	Data cleansing, API preparation, integration design	Priority data foundation ready
+Weeks 13–16	Integration build, AI development and testing	Integrated solution ready
+Weeks 17–20	Pilot deployment, UAT, security and performance testing	Pilot acceptance
+Weeks 21–24	Benefits review, operational handover and scale decision	Programme review
+The roadmap deliberately allows the data and integration work to begin before AI development is complete. This reduces the risk of discovering critical data constraints late in the programme.
+8.5 Sample data readiness scorecard
+The programme team establishes a baseline and targets for priority datasets.
+Assessment dimension	Illustrative baseline	Illustrative target
+Critical data fields complete	72%	95%
+Duplicate supplier records	14%	Below 3%
+Priority datasets with named owners	30%	100%
+Critical interfaces documented	40%	100%
+Priority interfaces passing integration tests	0%	100%
+Approved documents with required metadata	45%	95%
+These targets are programme planning assumptions. Actual thresholds must be agreed by the relevant business and technical owners.
+8.6 Sample RAID items
+ID	Type	Description	Owner	Planned response
+R-01	Risk	Legacy maintenance application may not support required API integration	Application Lead	Assess adapter or controlled extraction options
+R-02	Risk	Inconsistent equipment identifiers may reduce predictive maintenance accuracy	Data Lead	Define master data mapping and reconciliation
+I-01	Issue	Historical maintenance records contain missing fields	Maintenance Data Owner	Profile, prioritise and remediate critical records
+D-01	Dependency	ERP API credentials and test environment required before integration testing	ERP Lead	Track access approval and environment readiness
+A-01	Assumption	Approved engineering manuals are available for AI ingestion	Business Owner	Validate document ownership and version status
+8.7 Illustrative benefits
+Measure	Baseline	Target	Measurement approach
+Time to locate approved engineering guidance	20 minutes	8 minutes	User task observation
+Critical equipment records with complete identifiers	70%	95%	Data quality report
+Maintenance history available through integrated platform	50%	90%	Integration coverage
+Time spent preparing selected operational reports	10 hours/week	5 hours/week	Time tracking
+Priority AI knowledge queries with traceable approved sources	Not measured	95%	Evaluation and audit sample
+The programme should not declare success simply because the AI assistant is deployed. It must demonstrate that users can retrieve trusted information and that the business process has improved.
+9. How Project Managers Should Govern Data and Integration Workstreams
+Data readiness and integration are often underestimated because they are distributed across departments.
+A project manager needs to bring these activities into the same delivery governance structure as application development, infrastructure and business adoption.
+9.1 Essential project documents and trackers
+Document / tracker	Purpose	Key information
+AI Use-Case Register	Prioritise business opportunities	Use case, value, complexity, risk, owner
+Data Source Inventory	Identify required information	Source, format, owner, sensitivity, location
+Data Quality Register	Track data problems	Quality dimension, defect, severity, owner, action
+Data Ownership Matrix	Establish accountability	Data domain, owner, steward, decision authority
+Application Inventory	Understand system dependencies	Application, technology, criticality, support status
+Integration Register	Track interfaces	Source, target, API, owner, status, test result
+Architecture Decision Log	Record design decisions	Decision, options, rationale, impact, approver
+Legacy Dependency Register	Track modernisation constraints	System, limitation, workaround, remediation
+Data Readiness Scorecard	Measure readiness	Quality, ownership, access, governance, lineage
+RAID Register	Manage delivery uncertainty	Risks, assumptions, issues, dependencies
+Test and Defect Tracker	Control solution quality	Scenario, expected result, actual result, defect owner
+Change Register	Govern scope and architecture changes	Change request, impact, approval
+Benefits Register	Measure business value	Baseline, target, owner, measurement frequency
+Operational Handover Checklist	Prepare business-as-usual support	Support ownership, runbooks, monitoring, SLAs
+These documents should not become separate administrative exercises. They must connect to the integrated project schedule, governance meetings, decisions and management reporting.
+9.2 Recommended governance cadence
+Meeting	Frequency	Main focus
+Data Workstream Review	Weekly	Data quality, ownership and remediation
+Integration Review	Weekly	API readiness, interfaces, defects and dependencies
+Architecture Review Board	As required / fortnightly	Design decisions and architecture exceptions
+Security and Governance Review	At agreed stage gates	Access, privacy, security and compliance
+Programme Review	Weekly	Schedule, budget, RAID and workstream dependencies
+Steering Committee	Monthly	Decisions, escalations, scope and investment
+The programme manager should escalate decisions that cross departmental boundaries rather than allowing unresolved ownership questions to delay delivery.
+10. How to Measure AI Data and Integration Readiness
+A project manager should establish measurable indicators before development becomes heavily dependent on enterprise data.
+The following categories provide a useful starting point.
+Data quality metrics
+•	Percentage of critical fields complete.
+•	Duplicate-record rate.
+•	Data validation failure rate.
+•	Percentage of records meeting agreed quality thresholds.
+•	Data freshness and update latency.
+Governance metrics
+•	Percentage of critical datasets with named owners.
+•	Percentage of datasets classified.
+•	Percentage of priority data sources with documented lineage.
+•	Percentage of AI data sources with approved access policies.
+Integration metrics
+•	Percentage of required interfaces documented.
+•	Percentage of interfaces passing integration tests.
+•	API availability and response time.
+•	Integration defect rate.
+•	Data pipeline failure rate.
+AI readiness and performance metrics
+•	Percentage of priority use cases with approved data sources.
+•	Percentage of AI responses traceable to approved sources, where applicable.
+•	Retrieval relevance and answer-quality evaluation.
+•	Frequency of stale or incorrect information reaching AI applications.
+•	AI application performance and exception rates.
+Business outcome metrics
+•	Reduction in manual effort.
+•	Improvement in process cycle time.
+•	Reduction in operational errors.
+•	Faster access to business information.
+•	Increased user adoption.
+•	Financial benefits realised.
+A data readiness score should not hide serious weaknesses behind a single average. For example, a dataset may score highly on completeness but fail security approval. That dataset is not ready for the intended use.
+Readiness should therefore include mandatory acceptance conditions, not only a numerical score.
+11. Common Mistakes in Enterprise AI Readiness Programmes
+Mistake 1: Starting with the AI platform instead of the business problem
+Teams select a model or platform before understanding the data and workflow requirements.
+Better approach: Prioritise the business use case, identify its data dependencies and then select the appropriate architecture.
+Mistake 2: Treating data cleansing as a one-time exercise
+Data changes continuously. New records, business processes and system updates introduce new quality issues.
+Better approach: Establish ongoing quality monitoring and accountable ownership.
+Mistake 3: Assuming every legacy system must be replaced
+Enterprise-wide modernisation can delay value and introduce unnecessary cost.
+Better approach: Modernise selectively according to business value, risk and technical necessity.
+Mistake 4: Building custom integrations without a reusable strategy
+Separate AI projects may create duplicate connectors, pipelines and governance controls.
+Better approach: Identify reusable enterprise integration and data services, while avoiding unnecessary centralisation.
+Mistake 5: Ignoring unstructured data
+Policies, contracts, manuals and support records may contain important business knowledge.
+Better approach: Include document quality, metadata, versioning, permissions and traceability in the readiness assessment.
+Mistake 6: Confusing data access with data permission
+Making information technically available does not mean every AI application should be allowed to use it.
+Better approach: Enforce identity, authorisation, purpose limitation and audit controls throughout the solution.
+Mistake 7: Measuring technical delivery instead of readiness and outcomes
+A completed API or deployed model does not prove that the business can use AI effectively.
+Better approach: Measure data quality, integration acceptance, user adoption and realised business benefits.
+12. A Practical 90-Day Roadmap for Project Managers
+A project manager taking responsibility for an enterprise AI readiness initiative can begin with a focused 90-day plan.
+Days 1–30: Discover and assess
+•	Meet business sponsors, data owners, IT leaders and AI teams.
+•	Understand the business objectives and priority AI use cases.
+•	Identify required applications and data sources.
+•	Review existing data governance and architecture.
+•	Identify critical legacy systems.
+•	Establish initial risks, assumptions and dependencies.
+•	Create a readiness assessment baseline.
+Expected outputs: Use-case register, data source inventory, application inventory, stakeholder map, initial RAID and readiness assessment.
+Days 31–60: Prioritise and design
+•	Assess data quality for priority use cases.
+•	Confirm business data owners and stewards.
+•	Map critical system interfaces.
+•	Identify API and integration gaps.
+•	Evaluate legacy modernisation options.
+•	Define security and governance requirements.
+•	Build a prioritised remediation roadmap.
+•	Confirm resource, budget and vendor requirements.
+Expected outputs: Data quality register, ownership matrix, interface register, architecture gap assessment, remediation plan and updated business case.
+Days 61–90: Establish delivery control
+•	Approve the target solution architecture.
+•	Start priority data remediation.
+•	Begin API and integration development.
+•	Define test and acceptance criteria.
+•	Establish data quality monitoring.
+•	Confirm governance stage gates.
+•	Finalise the integrated delivery plan.
+•	Present the programme roadmap to the steering committee.
+Expected outputs: Approved roadmap, delivery schedule, integration plan, data remediation backlog, governance plan, KPI dashboard and stage-gate criteria.
+The purpose of the first 90 days is not to solve every enterprise data problem. It is to establish enough visibility, ownership and delivery control to make informed investment decisions.
+13. The Evolving Role of the Project Manager in Enterprise AI
+Enterprise AI readiness requires project managers to work beyond conventional application delivery.
+They must understand how business processes depend on data, how systems exchange information and how architecture decisions influence programme outcomes.
+This does not mean every project manager must become a data engineer or enterprise architect.
+It means developing enough technical and business understanding to ask the right questions.
+A project manager should be able to ask:
+•	Which business outcome are we trying to achieve?
+•	What data does this AI use case require?
+•	Who owns that information?
+•	Is the data sufficiently accurate and current?
+•	Which applications provide the information?
+•	How will those applications be integrated?
+•	Does a legacy system create a critical dependency?
+•	What security and access controls are required?
+•	How will we test the complete business workflow?
+•	What must be true before the solution can be deployed?
+•	How will we measure value after deployment?
+These questions can prevent major surprises.
+The project manager also needs to coordinate a broader group of stakeholders: data owners, data engineers, enterprise architects, integration teams, security specialists, AI developers, business process owners, vendors and operational teams.
+The ability to connect these teams and turn technical dependencies into manageable delivery commitments becomes a significant leadership capability.
+14. Conclusion: AI Readiness Is an Enterprise Transformation, Not a Technology Upgrade
+The next phase of enterprise AI will not be determined only by which organisation selects the most advanced AI model.
+It will also depend on which organisations can connect their data, modernise the right systems, establish clear ownership and build trusted information flows across business operations.
+Data quality, integration and legacy systems are not secondary technical concerns. They are foundational delivery dependencies.
+However, organisations should avoid turning AI readiness into an endless enterprise modernisation exercise. The objective is not perfect data or a completely replaced technology estate before the first AI deployment.
+The objective is to build the right level of readiness for the right business use case, with appropriate governance and measurable outcomes.
+For project managers, this creates an important responsibility: move AI transformation from ambition to execution by making data, integration, architecture and business ownership visible from the beginning.
+The organisations that scale enterprise AI successfully will not simply connect AI to more data. They will make sure AI can access the right information, understand its context and use it within controlled business processes.
+________________________________________
+15. Key Takeaways
+1.	AI readiness begins with business data: Model selection cannot compensate for unreliable or poorly understood information.
+2.	Data quality requires business ownership: Technical teams can maintain pipelines, but business owners must define and own the meaning and quality of critical data.
+3.	Legacy systems should be assessed selectively: Modernise the systems that genuinely constrain priority use cases rather than replacing everything.
+4.	Integration is a programme dependency: APIs, connectors, permissions, error handling and interface testing must be planned early.
+5.	Governance must be embedded: Access, lineage, classification, privacy and auditability belong in solution design and delivery gates.
+6.	Readiness should be measurable: Data quality, interface acceptance, ownership and operational controls need clear criteria.
+7.	The roadmap must connect technology to business value: A successful AI pilot is only the beginning; sustainable adoption and measurable outcomes determine success.
+16. A Question for the Project Management Community
+In your organisation, what is the biggest barrier to scaling enterprise AI: poor data quality, disconnected applications, legacy systems, unclear data ownership or the lack of a realistic transformation roadmap?
+And, as a project manager, how would you bring these challenges under one programme governance structure?
+Share your experience and perspective.
+________________________________________
+17. References and Further Reading
+1.	McKinsey & Company — AI data readiness: The key to scaling impact (23 June 2026).
+https://www.mckinsey.com/capabilities/mckinsey-technology/our-insights/ai-data-readiness-the-key-to-scaling-impact
+2.	Microsoft Inside Track — AI-ready data: Building the foundation for enterprise AI at Microsoft (15 October 2026).
+https://www.microsoft.com/insidetrack/blog/ai-ready-data-building-the-foundation-for-enterprise-ai-at-microsoft/
+3.	Microsoft Learn — Plan for AI adoption: Azure Cloud Adoption Framework.
+https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/plan/
+4.	McKinsey & Company — Building the foundations for agentic AI at scale (2 April 2026).
+https://www.mckinsey.com/capabilities/mckinsey-technology/our-insights/building-the-foundations-for-agentic-ai-at-scale
+5.	NIST — Artificial Intelligence Risk Management Framework (AI RMF 1.0).
+https://www.nist.gov/itl/ai-risk-management-framework
+6.	McKinsey & Company — A data leader’s technical guide to scaling gen AI (8 July 2024).
+https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/a-data-leaders-technical-guide-to-scaling-gen-ai
+________________________________________
+18. About the Author
+Pradeep Dhote
+Project Management & AI / Digital Transformation Professional
+This article explores enterprise AI transformation through the perspective of programme delivery, project governance, data readiness, system integration and business value realisation.

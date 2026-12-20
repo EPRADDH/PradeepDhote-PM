@@ -1,0 +1,628 @@
+Cybersecurity Is No Longer an IT Project: Making Security a Core Part of Digital Transformation
+How Project Managers Can Embed Security-by-Design, Vendor Risk Management, Business Continuity and Go-Live Assurance into Enterprise Transformation Programmes
+________________________________________
+Article Information & Document Control
+Field	Details
+Article Series	Project Management & AI Transformation
+Article ID	PM-SEC-025
+Category	Cybersecurity	Digital Transformation	IT Governance	Enterprise Risk Management
+Author	Pradeep Dhote			
+Professional Role	Project Management & AI / Digital Transformation Professional			
+Version	1.0			
+Status	Portfolio Publication Draft			
+Publication Date	20 December 2026			
+Estimated Reading Time	18–22 minutes			
+Target Audience	Project Managers, Programme Managers, PMO Leaders, CIOs, CTOs, CISOs, Enterprise Architects, IT Directors, Security Leaders and Digital Transformation Professionals			
+Keywords	Cybersecurity, Security-by-Design, Digital Transformation, Cyber Risk Management, Third-Party Risk, Cloud Security, Business Continuity, Disaster Recovery, Security Acceptance Criteria, Project Governance			
+________________________________________
+1. Introduction: The Transformation Is Ready. Is the Organisation Secure?
+Imagine an enterprise undertaking a major digital transformation programme.
+The organisation is migrating applications to the cloud, introducing AI-powered business applications, connecting enterprise systems through APIs, modernising its ERP platform and automating operational workflows.
+The programme has a defined scope, approved budget, delivery schedule, technical architecture and business benefits.
+The implementation teams are working towards the go-live milestone.
+Then, during the final security review, several issues emerge:
+•	Some applications still use excessive access privileges.
+•	A third-party integration exposes sensitive information without adequate controls.
+•	Cloud storage permissions have not been configured correctly.
+•	Critical systems do not have sufficiently tested recovery procedures.
+•	Security testing has identified vulnerabilities that have not been resolved.
+•	The incident response team has not been trained on the new environment.
+•	The business continuity plan does not include dependencies on the new cloud service provider.
+The technology may be ready for deployment, but the organisation is not ready to operate it securely.
+The programme faces a difficult choice: delay go-live, accept unresolved risks or deploy with additional exposure.
+This situation highlights a fundamental weakness in traditional transformation delivery.
+Cybersecurity is often treated as a specialist activity that happens alongside the main project. It is sometimes brought into the programme during design reviews, testing or final approval.
+That approach is no longer sufficient.
+Cloud platforms, AI applications, connected devices, APIs, remote access, enterprise automation and third-party services expand the organisation's technology ecosystem. Each new connection introduces dependencies that must be understood and governed.
+Cybersecurity is therefore not simply an IT workstream. It is an enterprise risk and business continuity responsibility.
+The National Institute of Standards and Technology (NIST), through its Cybersecurity Framework 2.0, explicitly connects cybersecurity governance with enterprise risk management. Its framework covers six continuous functions: Govern, Identify, Protect, Detect, Respond and Recover.
+The project management implication is clear:
+Cybersecurity must be integrated into programme planning, architecture, procurement, development, testing, deployment and operational handover.
+This article explores how project managers can make that happen.
+2. Why Cybersecurity Has Become a Core Digital Transformation Challenge
+Digital transformation changes how an organisation operates, stores information, connects systems and serves customers.
+It also changes the organisation's risk exposure.
+Consider some common transformation initiatives.
+Transformation initiative	New or changing security exposure
+Cloud migration	Identity, configuration, network exposure and shared-responsibility risks
+Enterprise AI adoption	Sensitive data exposure, prompt injection, model misuse and excessive tool permissions
+API-led integration	Unauthorised access, weak authentication and data leakage
+ERP modernisation	Financial data access, privileged accounts and business process manipulation
+IoT and connected operations	Device compromise, insecure communications and operational disruption
+Remote workforce enablement	Identity compromise, endpoint security and remote access
+Third-party SaaS adoption	Supplier access, data residency, service availability and dependency risk
+Process automation	Excessive service-account privileges and unauthorised workflow execution
+These examples demonstrate why security cannot be separated from transformation architecture.
+A new AI application might work correctly from a functional perspective but still expose confidential information.
+A cloud migration might meet its infrastructure objectives but leave administrative access poorly controlled.
+An API integration might pass functional testing but fail to enforce the correct authorisation rules.
+A business process automation solution might reduce manual effort while creating a new privileged account that can execute high-impact transactions.
+The problem is not necessarily that the technology is defective. The problem may be that security requirements were not adequately included in the design and delivery process.
+2.1 Cybersecurity is a business risk
+A cyber incident can affect much more than IT operations.
+Business area	Potential consequence
+Finance	Fraud, payment manipulation and financial losses
+Customer operations	Service disruption and loss of customer confidence
+Manufacturing	Production downtime and operational disruption
+Supply chain	Supplier connectivity and logistics interruptions
+Human Resources	Exposure of employee information
+Legal and Compliance	Regulatory investigations and contractual consequences
+Reputation	Loss of customer, partner and investor confidence
+Strategy	Delayed transformation and increased recovery costs
+The project manager should therefore connect cybersecurity risks to business consequences.
+For example, a security weakness in a customer-facing application should not be described only as a technical vulnerability.
+It should be assessed in terms of possible customer data exposure, service disruption, financial impact, contractual obligations and reputational consequences.
+That makes the risk understandable to programme sponsors and business leaders.
+3. Security-by-Design: Building Security into the Programme from Day One
+One of the most important changes in transformation delivery is moving from security testing at the end to security consideration throughout the lifecycle.
+This is commonly described as Security-by-Design.
+It means identifying security requirements and risks while the solution is being designed, rather than waiting until development is complete.
+Security-by-Design does not mean that every project must implement every possible security control. It means that security decisions should be based on the system's purpose, information sensitivity, business criticality, threat exposure and risk tolerance.
+3.1 Traditional delivery versus Security-by-Design
+Traditional approach	Security-by-Design approach
+Security reviewed near go-live	Security involved during discovery and design
+Functional requirements defined first	Functional and security requirements developed together
+Security testing treated as a final activity	Security testing integrated throughout development
+Vendor security assessed after selection	Security requirements included in procurement
+Vulnerabilities handled as late defects	Threats and weaknesses identified earlier
+Go-live based mainly on functionality	Go-live based on functional and security acceptance
+Security ownership sits mainly with IT	Business, technology and security teams share accountability
+The objective is not to slow down delivery.
+It is to reduce the likelihood of expensive redesign, deployment delays and operational incidents.
+CISA's Secure-by-Design guidance encourages technology providers to make customer security a core product requirement. Its Secure-by-Demand guidance also explains how organisations procuring software can assess suppliers and include security expectations in procurement decisions.
+For project managers, this creates a practical responsibility: security requirements must appear in project documents and supplier commitments, not just in security policy documents.
+3.2 What should Security-by-Design include?
+A project team should consider the following areas during solution design.
+Identity and access management
+•	Who can access the application?
+•	How are users authenticated?
+•	Is multi-factor authentication required?
+•	Are privileged accounts controlled?
+•	Are service accounts and machine identities governed?
+Data protection
+•	What information will the system process?
+•	Is sensitive information encrypted?
+•	Are data retention and deletion rules defined?
+•	Are data transfers appropriately protected?
+•	Are privacy requirements understood?
+Network and application security
+•	Are network boundaries and trust zones defined?
+•	Are APIs authenticated and authorised?
+•	Are unnecessary services and ports disabled?
+•	Are secure configurations established?
+•	Are application vulnerabilities assessed?
+Monitoring and detection
+•	Are security events logged?
+•	Are important events monitored?
+•	Can suspicious activity be detected?
+•	Are logs protected and retained appropriately?
+•	Who receives and investigates alerts?
+Resilience and recovery
+•	Are critical services backed up?
+•	Can systems be restored?
+•	Are recovery objectives defined?
+•	Have recovery procedures been tested?
+•	Are third-party dependencies included?
+3.3 Security requirements must be traceable
+A security requirement should have an owner, implementation evidence and an acceptance method.
+For example:
+Requirement ID	Security requirement	Owner	Validation method
+SEC-001	Privileged access must use approved authentication controls	IAM Lead	Configuration review and access testing
+SEC-002	Sensitive data must be encrypted in transit and at rest, where required	Security Architect	Configuration assessment
+SEC-003	Critical API endpoints must enforce authentication and authorisation	Integration Lead	API security testing
+SEC-004	Security events must be logged and monitored	Security Operations Lead	Logging and alert validation
+SEC-005	Critical applications must have approved backup and recovery procedures	Infrastructure Lead	Restore and recovery test
+SEC-006	Supplier access must follow approved access and review procedures	Vendor Manager / IAM Lead	Access review and audit evidence
+This creates traceability between the original requirement, solution design, implementation, testing and go-live decision.
+4. Cybersecurity Must Be a Dedicated Workstream in Transformation Programmes
+One of the common project management mistakes is assuming that the security team will take care of everything independently.
+A security team may define policies and review technical controls, but it cannot deliver the entire programme's security outcomes without coordination across architecture, infrastructure, applications, data, procurement, vendors and operations.
+Cybersecurity should therefore be established as a formal programme workstream.
+4.1 Recommended cybersecurity workstream structure
+Workstream	Scope	Key deliverables
+Security Governance	Security strategy, risk ownership and policies	Security governance plan, risk register
+Security Architecture	Design reviews, threat modelling and security patterns	Security architecture and design approvals
+Identity and Access Management	Authentication, authorisation and privileged access	IAM design, access matrix
+Infrastructure and Cloud Security	Network controls, configurations and cloud posture	Infrastructure security assessment
+Application and API Security	Secure development, code and interface testing	Application security report
+Data and Privacy Security	Data classification, protection and retention	Data protection assessment
+Third-Party Security	Supplier and service provider assessments	Vendor security assessment
+Security Testing	Vulnerability assessment, penetration testing and remediation	Security test reports
+Incident Response	Detection, response and escalation procedures	Incident response plan
+Business Continuity and Disaster Recovery	Resilience, backups and recovery testing	BCP/DR plans and test reports
+Security Operations Handover	Monitoring, support and operational ownership	Security operations handover checklist
+Not every project requires ten separate teams. Smaller programmes can combine responsibilities.
+However, the scope must be visible, ownership must be clear and the work must be scheduled.
+4.2 Cybersecurity RACI
+A simplified responsibility matrix helps clarify accountability.
+Activity	Sponsor	Project Manager	CISO / Security Lead	Technical Lead	Business Owner
+Approve security objectives	A	R	C	C	C
+Coordinate security workstream	I	A/R	R	C	I
+Define security architecture	I	C	A/R	R	C
+Implement technical controls	I	C	C	A/R	I
+Conduct security testing	I	C	A/R	R	I
+Approve business risk acceptance	A*	R	C	C	R*
+Confirm operational readiness	I	R	C	R	A
+The actual risk-acceptance authority must be defined by the organisation's governance and delegated authority model. A project manager should not accept material cybersecurity risk on behalf of the business.
+R = Responsible, A = Accountable, C = Consulted, I = Informed.
+5. Cloud Migration and AI Adoption: Security Risks Must Be Planned, Not Discovered Later
+Cloud and AI transformation programmes create new security requirements that should be addressed in the project architecture and delivery plan.
+5.1 Cloud migration security
+Moving applications to cloud infrastructure does not automatically make them secure.
+Security responsibilities are shared between the cloud provider and the customer, and the division of responsibility varies according to the service model and contract.
+For example, an organisation using infrastructure-as-a-service may retain responsibility for operating system configuration, application security, identity, data protection and network controls. A software-as-a-service customer may have fewer infrastructure responsibilities but still needs to manage user access, information governance, configuration and supplier risk.
+Important project considerations include:
+•	Cloud landing-zone security.
+•	Identity federation and privileged access.
+•	Network segmentation and secure connectivity.
+•	Encryption and key management.
+•	Secure configuration baselines.
+•	Cloud security posture monitoring.
+•	Backup and recovery.
+•	Logging and security monitoring.
+•	Regulatory and data residency requirements.
+•	Shared-responsibility documentation.
+The project manager should ensure that cloud security tasks are included in the migration plan for each application or workload.
+A migration should not be considered complete simply because an application is running successfully in its new environment.
+5.2 AI adoption introduces additional security concerns
+AI systems create security considerations beyond those of conventional applications.
+For example, an enterprise AI assistant may connect to internal documents, customer information, knowledge repositories and business systems.
+Potential risks include:
+Sensitive information exposure
+The AI application may retrieve information that the user is not authorised to access.
+Prompt injection
+Malicious or misleading instructions within user input or retrieved content may influence an AI system's behaviour.
+Excessive tool permissions
+An AI agent may have access to more systems or actions than its business purpose requires.
+Uncontrolled data transfer
+Sensitive business information may be sent to an external AI service without appropriate approval or contractual protection.
+Insecure integration
+An AI agent may interact with enterprise APIs without sufficient identity, authorisation or transaction controls.
+Model and application vulnerabilities
+AI components, dependencies, datasets and supporting infrastructure may introduce vulnerabilities.
+Lack of auditability
+The organisation may be unable to establish which information an AI application accessed or which actions it attempted.
+For AI programmes, project managers should make sure the solution design includes:
+•	Approved AI use cases and data sources.
+•	Role-based access and least-privilege permissions.
+•	Appropriate controls over prompts, retrieved information and outputs.
+•	Human approval for high-impact or sensitive actions.
+•	Tool-level authorisation and action restrictions.
+•	Logging and audit trails.
+•	Security and privacy testing.
+•	Incident escalation and model/application change procedures.
+An AI assistant that provides information and an AI agent that executes financial or operational transactions should not automatically receive the same level of access.
+The security design must reflect the consequences of an incorrect or unauthorised action.
+6. Third-Party and Vendor Security: Your Transformation Depends on Other Organisations
+Modern enterprise programmes rarely operate in isolation.
+They depend on cloud providers, SaaS platforms, software vendors, system integrators, managed service providers, AI providers, telecom operators and specialist technology partners.
+These third parties may process sensitive information, access internal systems or provide services essential to business operations.
+This creates supply-chain cybersecurity risk.
+6.1 Why vendor security assessments matter
+Consider an enterprise implementing a new cloud-based customer service platform.
+The supplier will:
+•	Host customer information.
+•	Integrate with the enterprise CRM.
+•	Provide administrator access to its support teams.
+•	Operate parts of the infrastructure.
+•	Provide service availability and incident support.
+If the organisation only evaluates the supplier's product functionality and price, important security questions may remain unanswered.
+For example:
+•	How does the supplier protect customer data?
+•	Does it use multi-factor authentication for privileged access?
+•	How are vulnerabilities identified and remediated?
+•	Does it notify customers of relevant security incidents?
+•	Where is the data stored and processed?
+•	Which subcontractors can access the information?
+•	How are backups and disaster recovery managed?
+•	Can the supplier provide security assessment evidence?
+•	What happens when the contract ends?
+6.2 Vendor security assessment framework
+A practical assessment should consider the following dimensions.
+Assessment area	Questions for the supplier
+Security governance	Is there a documented security programme and accountable leadership?
+Access management	How are user and privileged accounts controlled?
+Data protection	How is customer information encrypted, retained and deleted?
+Application security	How are software vulnerabilities identified and remediated?
+Infrastructure security	How are hosting environments protected and monitored?
+Incident management	How quickly are customers notified of relevant incidents?
+Business continuity	Are continuity and disaster recovery plans tested?
+Subcontractors	Which fourth parties process or access enterprise data?
+Compliance evidence	Can the supplier provide relevant independent assurance reports or certifications?
+Exit management	Can data be returned or securely deleted at contract termination?
+The level of assessment should be proportional to the supplier's criticality, access and business impact.
+A supplier providing a low-risk office tool does not necessarily need the same depth of assessment as a cloud provider hosting critical customer or financial systems.
+6.3 Vendor security must continue after contract signature
+A common mistake is completing vendor due diligence during procurement and then treating the supplier as permanently approved.
+Supplier risk changes over time.
+A vendor may introduce new subcontractors, change its hosting environment, experience a security incident or modify its product architecture.
+The programme should therefore establish ongoing supplier security oversight.
+The contract and service governance should address:
+•	Security obligations and control expectations.
+•	Incident notification and cooperation.
+•	Audit and assurance rights, where appropriate.
+•	Vulnerability remediation expectations.
+•	Access restrictions.
+•	Data protection and deletion.
+•	Subcontractor disclosure and controls.
+•	Business continuity and recovery obligations.
+•	Service exit and transition arrangements.
+NIST CSF 2.0 includes specific supply-chain risk outcomes covering supplier assessment, monitoring and participation in incident response and recovery.
+The project manager should make these requirements part of procurement, vendor onboarding and operational governance.
+7. Business Continuity and Disaster Recovery: Can the Business Continue When Technology Fails?
+Cybersecurity programmes often focus heavily on preventing attacks.
+However, no organisation can assume that every incident will be prevented.
+A resilient organisation must also be able to detect, respond to and recover from disruption.
+This is where Business Continuity Management (BCM) and Disaster Recovery (DR) become important.
+7.1 Business continuity versus disaster recovery
+These concepts are related but different.
+Area	Business Continuity (BC)	Disaster Recovery (DR)
+Main objective	Maintain critical business operations during disruption	Restore technology systems and services
+Focus	People, processes, facilities, suppliers and operations	Applications, infrastructure, data and technology
+Ownership	Business leadership and process owners, with specialist support	IT, infrastructure and application teams
+Example	Continue customer service through an approved alternative process	Restore the customer service platform from a recovery environment
+Success measure	Critical business activities continue within agreed tolerances	Systems and data are restored within agreed recovery objectives
+A technology recovery plan is not a complete business continuity plan.
+For example, restoring an ERP platform may be technically successful, but the organisation may still be unable to process orders if warehouse systems, supplier connectivity or critical employees are unavailable.
+Continuity planning must consider the complete business service.
+7.2 Key recovery concepts: RTO and RPO
+Two important measures should be established for critical services.
+Recovery Time Objective (RTO)
+The target time within which a system or service should be restored after disruption.
+Recovery Point Objective (RPO)
+The maximum targeted period of data loss measured in time.
+For example:
+Service	Illustrative RTO	Illustrative RPO
+Customer order processing	4 hours	15 minutes
+ERP finance platform	8 hours	1 hour
+Internal knowledge portal	24 hours	8 hours
+Critical production monitoring	2 hours	15 minutes
+These values are examples, not universal standards. Actual objectives should be agreed through business impact analysis, technical feasibility, cost assessment and risk appetite.
+7.3 What should the project manager ensure?
+The programme should include:
+•	Business impact analysis for critical processes.
+•	Identification of critical applications and infrastructure.
+•	Mapping of upstream and downstream dependencies.
+•	Approved RTO and RPO targets.
+•	Backup and restoration strategy.
+•	Disaster recovery architecture.
+•	Business continuity procedures.
+•	Incident escalation and communication plans.
+•	Supplier participation and recovery responsibilities.
+•	Recovery testing and evidence.
+•	Operational ownership after go-live.
+The project manager should also ensure that recovery testing is not limited to checking whether backups exist.
+A backup that cannot be restored within the agreed recovery objectives does not provide the intended business protection.
+7.4 Recovery testing should be part of programme acceptance
+Examples of useful exercises include:
+Tabletop exercise: Key stakeholders discuss how they would respond to a simulated cyber incident.
+Backup restoration test: The technical team restores selected systems and verifies data integrity.
+Disaster recovery exercise: Critical workloads are recovered in an alternate environment.
+Business continuity exercise: Business teams demonstrate how critical activities will continue during technology disruption.
+Supplier recovery exercise: Critical service providers participate in a coordinated recovery scenario.
+The programme should record test results, gaps, corrective actions and retest evidence.
+8. Security Acceptance Criteria: What Must Be True Before Go-Live?
+This is one of the most important areas for project managers.
+A system can be functionally complete and still be unsafe to deploy.
+Go-live approval should therefore consider security readiness alongside functional testing, performance, user acceptance and operational readiness.
+8.1 Establish security gates in the project lifecycle
+Project stage	Security checkpoint	Evidence required
+Discovery	Initial risk assessment	Security scope and risk assessment
+Solution design	Security architecture review	Approved security design and threat assessment
+Procurement	Vendor security assessment	Supplier due diligence and contractual requirements
+Development	Secure implementation	Code and configuration review evidence
+Integration	Interface security validation	API and integration security test results
+Testing	Vulnerability and penetration testing, as applicable	Security testing report and remediation status
+Deployment readiness	Security acceptance review	Signed security readiness assessment
+Go-live	Formal risk and operational approval	Approved go-live decision and exception record
+Post-go-live	Monitoring and operational review	Monitoring evidence, incident process and support ownership
+Security gates should be aligned with the programme's delivery methodology.
+They should not become unnecessary administrative approvals. Each gate should verify evidence that a defined security outcome has been achieved.
+8.2 Example: Security go-live checklist
+A project manager can use the following checklist as a starting point. The CISO or authorised security function should tailor it to the organisation and system risk.
+Security control	Go-live acceptance condition	Evidence
+Security architecture	Approved architecture and documented exceptions	Architecture approval
+Identity and access	Required authentication and authorisation controls implemented	Access test results
+Privileged access	Privileged accounts identified and controlled	Privileged access review
+Data protection	Applicable encryption and data-handling requirements met	Configuration evidence
+Vulnerability management	Critical and high findings handled according to approved risk policy	Vulnerability report
+Penetration testing	Required testing completed and findings assessed	Penetration test report
+Logging and monitoring	Critical security events are logged and monitored	Monitoring validation
+Incident response	Escalation and response procedures are approved	Incident response plan
+Backup and recovery	Backup restoration and recovery requirements validated	Recovery test report
+Vendor security	Critical supplier requirements satisfied	Supplier assessment
+Security awareness	Relevant users and support personnel trained	Training records
+Operational handover	Security ownership and monitoring responsibilities accepted	Handover sign-off
+A useful distinction is between a completed task and accepted residual risk.
+For example, a penetration test may be completed but still contain unresolved findings. The test itself is not proof that the system is ready.
+8.3 What happens when security findings remain open?
+Not every finding has the same severity or business impact.
+The programme should classify findings according to the organisation's approved risk methodology.
+A possible decision structure is:
+•	Critical finding: Normally blocks deployment until remediated or otherwise resolved under an explicitly approved emergency process.
+•	High finding: Requires remediation or formal risk assessment and authorised disposition before deployment.
+•	Medium finding: Requires an agreed remediation plan, owner and due date; acceptance depends on risk and policy.
+•	Low finding: May be managed through the normal security backlog and monitoring process.
+These are illustrative categories, not a universal release policy.
+The project manager should not independently decide that a vulnerability is acceptable because the project schedule is under pressure.
+Risk acceptance must be made by the authorised business or risk owner, with security advice and documented justification.
+9. Illustrative Case Study: Cybersecurity Integration into an Enterprise Cloud and AI Transformation Programme
+The following scenario, organisation, timeline, financial figures and performance targets are hypothetical. They are provided to demonstrate programme governance and are not presented as an actual client deployment.
+9.1 Business situation
+A large manufacturing organisation plans a 12-month digital transformation programme.
+The programme includes:
+•	Migration of selected enterprise applications to cloud infrastructure.
+•	Implementation of a new ERP platform.
+•	Deployment of an AI-powered internal knowledge assistant.
+•	API integration across ERP, CRM and supply-chain systems.
+•	IoT connectivity for production monitoring.
+•	Automation of selected procurement and finance workflows.
+The initial programme plan focuses on technology delivery and business benefits.
+A security assessment identifies several gaps:
+1.	Inconsistent privileged access across legacy applications.
+2.	Incomplete inventory of external system integrations.
+3.	Limited visibility into supplier access.
+4.	Inadequate recovery testing for some critical services.
+5.	No formal security acceptance criteria for the AI assistant.
+6.	Incomplete security incident escalation procedures for the new cloud environment.
+The programme sponsor agrees that cybersecurity must become a formal workstream.
+9.2 Programme objectives
+The security workstream establishes six objectives:
+1.	Integrate security requirements into solution architecture.
+2.	Implement appropriate identity and access controls.
+3.	Assess critical vendors and third-party integrations.
+4.	Establish cloud and application security controls.
+5.	Validate business continuity and disaster recovery readiness.
+6.	Introduce formal security acceptance gates before deployment.
+9.3 Programme workstreams
+Workstream	Main responsibility	Key milestone
+Cloud Transformation	Cloud landing zone and application migration	Cloud security baseline approved
+ERP Modernisation	Secure ERP implementation and role design	ERP security testing completed
+AI Enablement	AI application and data access security	AI security acceptance
+Integration	Secure APIs and system connectivity	Interface security validation
+Cybersecurity Governance	Risk management and design reviews	Security governance established
+Vendor Risk	Supplier assessment and contractual controls	Critical vendor approval
+Resilience	BCP, DR and recovery exercises	Recovery test accepted
+Business Adoption	Training and operational handover	Support teams ready
+9.4 Illustrative 24-week security delivery roadmap
+Period	Activities	Milestone
+Weeks 1–4	Security discovery, risk assessment, application and vendor inventory	Security baseline established
+Weeks 5–8	Architecture review, threat assessment and security requirements	Security design approved
+Weeks 9–12	IAM implementation, cloud controls and supplier remediation	Priority controls implemented
+Weeks 13–16	Application and API security testing	Security test execution completed
+Weeks 17–20	Vulnerability remediation, incident exercises and recovery testing	Critical security findings addressed
+Weeks 21–24	Security readiness review and operational handover	Go-live security approval
+9.5 Sample cybersecurity RAID register
+ID	Type	Description	Owner	Response
+R-01	Risk	Legacy application may not support required identity controls	Application Lead	Implement approved compensating controls or modernisation
+R-02	Risk	Third-party integration may expose sensitive enterprise data	Integration Lead	Complete vendor and interface security assessment
+R-03	Risk	Recovery environment may not meet business RTO	Infrastructure Lead	Conduct recovery test and close gaps
+I-01	Issue	Excessive privileged access identified in a critical application	IAM Lead	Review and reduce permissions
+D-01	Dependency	Cloud security monitoring must be operational before production deployment	Security Operations Lead	Track tooling, configuration and alert validation
+A-01	Assumption	Critical vendors will provide required security assurance evidence	Vendor Manager	Validate evidence during procurement and onboarding
+9.6 Illustrative security readiness dashboard
+KPI	Illustrative baseline	Illustrative target
+Critical applications with approved security design	20%	100%
+Critical vendors assessed	30%	100%
+Priority interfaces security-tested	0%	100%
+Critical privileged accounts reviewed	50%	100%
+Critical vulnerabilities resolved or formally dispositioned	40%	100%
+Critical systems with tested recovery procedures	25%	100%
+Production services with validated security monitoring	30%	100%
+These targets are planning assumptions. Actual thresholds should be approved based on risk, policy and regulatory obligations.
+9.7 Illustrative go-live decision
+At the end of the programme, the steering committee reviews:
+•	Functional acceptance.
+•	Security test results.
+•	Open vulnerabilities and approved exceptions.
+•	Vendor security status.
+•	Incident response readiness.
+•	Backup and recovery evidence.
+•	Security monitoring.
+•	Operational support readiness.
+The go-live decision is based on documented evidence and authorised approvals.
+If a critical security requirement remains unresolved, the programme must follow the agreed escalation and risk acceptance process rather than treating the deployment date as the overriding objective.
+10. Cybersecurity Metrics: What Should the PMO Report?
+A PMO should not report cybersecurity only as a list of open vulnerabilities.
+It should provide management visibility into security readiness, risk exposure, remediation and operational resilience.
+Useful metrics include:
+Security delivery metrics
+•	Percentage of security requirements implemented.
+•	Percentage of architecture reviews completed.
+•	Percentage of critical applications security-tested.
+•	Number of overdue security actions.
+•	Percentage of security findings with assigned owners.
+Vulnerability metrics
+•	Critical and high findings by application.
+•	Age of unresolved vulnerabilities.
+•	Percentage of findings remediated within agreed timelines.
+•	Number of accepted security exceptions.
+•	Number of overdue remediation commitments.
+Access management metrics
+•	Percentage of privileged accounts reviewed.
+•	Percentage of critical applications using required authentication controls.
+•	Number of excessive access permissions identified.
+•	Percentage of service accounts with named owners.
+Third-party metrics
+•	Percentage of critical suppliers assessed.
+•	Number of vendors with outstanding high-risk findings.
+•	Percentage of critical contracts containing required security clauses.
+•	Percentage of critical suppliers included in incident and recovery planning.
+Resilience metrics
+•	Percentage of critical systems with approved RTO/RPO.
+•	Percentage of critical recovery tests completed.
+•	Recovery test success rate.
+•	Number of unresolved recovery gaps.
+•	Percentage of critical suppliers participating in recovery exercises.
+Business outcome metrics
+•	Reduction in security-related service disruption.
+•	Reduction in recovery time following incidents.
+•	Improved availability of critical business services.
+•	Reduced operational exposure.
+•	Improved audit and compliance readiness.
+Metrics must be interpreted carefully. For example, an increase in reported vulnerabilities may reflect better detection rather than deteriorating security. A low number of reported incidents does not automatically demonstrate strong protection.
+11. Common Project Management Mistakes in Cybersecurity
+Mistake 1: Involving security only at the end
+Security teams are brought into the project just before go-live.
+Better approach: Include security in discovery, design, procurement, development and testing.
+Mistake 2: Treating security as someone else's responsibility
+The programme manager assumes the CISO or security team owns every security-related deliverable.
+Better approach: Define responsibilities across business, technology, vendors, security and operations.
+Mistake 3: Focusing only on compliance
+The programme completes required documentation but does not adequately test whether controls work.
+Better approach: Use evidence-based acceptance, security testing and recovery exercises.
+Mistake 4: Ignoring third-party dependencies
+The organisation assesses its own environment but does not assess supplier access and operational dependencies.
+Better approach: Include supplier risk throughout procurement, delivery and operations.
+Mistake 5: Confusing backup with disaster recovery
+The project team confirms that backups exist but does not validate whether systems can actually be restored.
+Better approach: Test restoration and recovery against agreed business objectives.
+Mistake 6: Accepting unresolved risks to protect the schedule
+A go-live date becomes more important than the consequences of a material security weakness.
+Better approach: Establish formal risk acceptance authority and security release gates before the final deployment decision.
+Mistake 7: Ignoring post-go-live security ownership
+The project closes after deployment without clearly transferring monitoring, patching, incident response and access review responsibilities.
+Better approach: Make operational security handover a formal project acceptance requirement.
+12. A Practical 90-Day Roadmap for Project Managers
+A project manager introducing cybersecurity governance into an existing transformation programme can use a focused 90-day plan.
+Days 1–30: Understand and establish ownership
+Activities:
+•	Meet the CISO, security architects, infrastructure leads and business owners.
+•	Review the programme scope and solution architecture.
+•	Identify critical applications, data and interfaces.
+•	Review existing security policies and risk registers.
+•	Identify critical third-party suppliers.
+•	Understand business continuity and disaster recovery requirements.
+•	Establish cybersecurity governance and escalation routes.
+Expected outputs:
+•	Cybersecurity workstream charter.
+•	Initial security risk register.
+•	Application and integration inventory.
+•	Vendor criticality register.
+•	Security stakeholder and responsibility matrix.
+•	Initial security delivery plan.
+Days 31–60: Integrate controls into delivery
+Activities:
+•	Conduct security design reviews.
+•	Define security requirements and acceptance criteria.
+•	Review identity and access management.
+•	Confirm cloud and application security requirements.
+•	Start supplier assessments.
+•	Include security testing in the integrated schedule.
+•	Establish vulnerability remediation governance.
+•	Define incident response and recovery dependencies.
+Expected outputs:
+•	Security requirements register.
+•	Approved security architecture.
+•	Vendor security assessment tracker.
+•	Security test plan.
+•	Vulnerability remediation tracker.
+•	BCP/DR requirements and test plan.
+•	Updated programme RAID register.
+Days 61–90: Establish readiness and assurance
+Activities:
+•	Review implementation evidence.
+•	Track open security findings.
+•	Validate monitoring and incident escalation.
+•	Conduct selected security and recovery exercises.
+•	Review supplier readiness.
+•	Confirm operational security ownership.
+•	Establish go-live security gates.
+•	Present security readiness to programme governance.
+Expected outputs:
+•	Security readiness dashboard.
+•	Security testing and remediation report.
+•	Vendor risk status.
+•	Recovery test report.
+•	Security acceptance checklist.
+•	Go-live assurance report.
+•	Operational security handover plan.
+The first 90 days should establish control and visibility. The complete cybersecurity programme will continue throughout delivery and after go-live.
+13. The Evolving Role of the Project Manager
+Cybersecurity does not make the project manager responsible for designing every security control or investigating every security incident.
+Those responsibilities belong to appropriately qualified security, technology, risk and operational professionals.
+However, the project manager has a critical coordination and governance role.
+The project manager must make sure that cybersecurity requirements are not disconnected from the programme's delivery objectives.
+This requires the ability to:
+•	Translate business risks into programme-level risks.
+•	Include security workstreams in the integrated plan.
+•	Coordinate security architects, developers, infrastructure teams and vendors.
+•	Manage dependencies between security and technical delivery.
+•	Ensure that findings have accountable owners and due dates.
+•	Escalate decisions that exceed project authority.
+•	Prevent schedule pressure from bypassing required security gates.
+•	Make sure recovery and operational readiness are tested.
+•	Ensure security ownership continues after project closure.
+A mature project manager does not ask only:
+"Is the solution ready for deployment?"
+The more important question is:
+"Is the solution secure, resilient, supportable and approved to operate?"
+That is a much stronger definition of delivery readiness.
+14. Conclusion: A Transformation Is Not Successful If It Creates an Unacceptable Security Risk
+Enterprise transformation is changing how organisations operate.
+Cloud platforms, AI applications, APIs, automation and interconnected systems provide significant opportunities to improve efficiency, customer experience and business performance.
+But these capabilities also expand the technology environment that organisations must protect.
+Cybersecurity can no longer be treated as an isolated IT activity or a final approval before go-live.
+It must be part of programme strategy, solution architecture, procurement, delivery governance, testing, operational readiness and benefits realisation.
+For project managers, this means making security visible from the beginning.
+It means establishing dedicated workstreams, defining clear accountability, assessing third-party risks, planning business continuity and disaster recovery, and enforcing evidence-based security acceptance criteria.
+The goal is not to eliminate every possible risk. That is unrealistic.
+The goal is to understand the risks, implement appropriate safeguards, prepare for disruption and ensure that authorised business leaders make informed decisions about residual exposure.
+A successful digital transformation does more than introduce new technology. It creates a secure and resilient business capability that the organisation can confidently operate.
+________________________________________
+15. Key Takeaways
+1.	Cybersecurity is an enterprise risk: Its consequences affect business continuity, customer trust, finance and reputation—not just IT operations.
+2.	Security-by-Design starts early: Security requirements belong in discovery, architecture, procurement, development and testing.
+3.	Cybersecurity needs programme governance: Dedicated workstreams, clear owners, integrated schedules and escalation routes make security deliverable.
+4.	Cloud and AI introduce new dependencies: Identity, data access, API permissions, supplier controls and AI-specific risks must be addressed.
+5.	Third-party risk continues after procurement: Supplier security must be monitored throughout the relationship.
+6.	Resilience requires tested recovery: Backup, RTO, RPO, business continuity and disaster recovery must be validated.
+7.	Go-live requires security evidence: Functional completion is not enough; security acceptance and residual-risk decisions must be formally governed.
+16. A Question for the Project Management Community
+In your organisation, when does the cybersecurity team become involved in a digital transformation programme—during initial planning, solution design, testing or just before go-live?
+And who should have the authority to stop a deployment when critical security requirements have not been met?
+Share your experience and perspective.
+________________________________________
+17. References and Further Reading
+1.	NIST — The Cybersecurity Framework (CSF) 2.0 (2024).
+https://www.nist.gov/publications/nist-cybersecurity-framework-csf-20
+2.	NIST — Cybersecurity Framework 2.0: Cybersecurity, Enterprise Risk Management, and Workforce Management Quick-Start Guide (2026).
+https://www.nist.gov/publications/nist-cybersecurity-framework-20-cybersecurity-enterprise-risk-management-and-workforce
+3.	CISA and partner agencies — Shifting the Balance of Cybersecurity Risk: Principles and Approaches for Secure by Design and Default.
+https://www.cisa.gov/resources-tools/resources/secure-by-design
+4.	CISA — Secure by Demand Guide: How Software Customers Can Drive a Secure Technology Ecosystem (2024).
+https://www.cisa.gov/resources-tools/resources/secure-demand-guide
+5.	NIST — Incident Response Recommendations and Considerations for Cybersecurity Risk Management: A CSF 2.0 Community Profile, SP 800-61 Rev. 3 (2025).
+https://csrc.nist.gov/pubs/sp/800/61/r3/final
+6.	NIST — Integrating Cybersecurity and Enterprise Risk Management, IR 8286 Rev. 1 (2025).
+https://csrc.nist.gov/pubs/ir/8286/r1/final
+7.	CISA — Secure by Design: Software Must Be Secure by Design, and Artificial Intelligence Is No Exception.
+https://www.cisa.gov/news-events/news/software-must-be-secure-design-and-artificial-intelligence-no-exception
+________________________________________
+About the Author
+Pradeep Dhote
+Project Management & AI / Digital Transformation Professional
+This article examines cybersecurity through the perspective of enterprise programme delivery, project governance, technology transformation, risk management and operational resilience.
+Copyright and Usage
+© 2026 Pradeep Dhote. All rights reserved.
+This article is intended for professional learning, knowledge sharing and portfolio publication. The manufacturing transformation scenario, project schedule, sample risks, security metrics and performance targets are illustrative examples created to explain project management practices. They do not represent an actual client deployment or personal delivery claim.

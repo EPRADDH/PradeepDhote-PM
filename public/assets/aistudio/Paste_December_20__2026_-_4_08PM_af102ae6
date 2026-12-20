@@ -1,0 +1,731 @@
+From AI Assistants to AI Agents: Are Enterprises Ready for Autonomous Project Execution?
+How Project Managers Can Govern AI Agents as Digital Team Members, Delegate Work Responsibly and Maintain Human Accountability
+________________________________________
+Article Information & Document Control
+Field	Details
+Article Series	Project Management & AI Transformation
+Article ID	PM-AI-021
+Category	Artificial Intelligence | Agentic AI | Project Management | Enterprise Transformation
+Author	Pradeep Dhote
+Professional Role	Project Management & AI / Digital Transformation Professional
+Version	1.0
+Status	Portfolio Publication Draft
+Publication Date	20 December 2026
+Estimated Reading Time	18–22 minutes
+Target Audience	Project Managers, Programme Managers, PMO Leaders, CIOs, CTOs, AI Leaders, Transformation Leaders and Technology Professionals
+Keywords	Agentic AI, AI Agents, Autonomous Project Execution, AI Governance, Human-in-the-Loop, Project Management, AI Accountability, Enterprise Automation, Digital Workforce
+________________________________________
+1. Introduction: The Next Evolution of AI in Project Management
+Imagine starting your Monday morning as a programme manager.
+Instead of spending the first two hours collecting updates from workstream leads, checking spreadsheets, reviewing overdue actions and preparing a status report, you open your project management workspace.
+An AI agent has already:
+•	Collected updates from approved project management systems.
+•	Compared actual progress against the baseline schedule.
+•	Identified milestones at risk.
+•	Checked unresolved dependencies.
+•	Followed up with workstream owners for missing information.
+•	Updated draft risk and issue entries.
+•	Prepared an executive status report.
+•	Recommended actions for the next governance meeting.
+It has also identified that a network integration milestone may slip because the infrastructure team has not completed its environment readiness activities.
+The agent has not simply told you that a problem exists. It has gathered the evidence, identified the dependency, drafted an escalation and prepared a recovery recommendation.
+You review the evidence, approve the escalation and decide whether the recovery plan should be adopted.
+This is the direction in which agentic AI is taking enterprise project work.
+For several years, generative AI has helped professionals write emails, summarise meetings, prepare presentations, analyse documents and generate ideas. These capabilities are useful, but they generally follow a request-and-response pattern.
+AI agents introduce another level of capability. They can pursue defined objectives, break work into steps, use tools, interact with enterprise applications and execute parts of a workflow with varying degrees of autonomy.
+This changes the project management conversation.
+The question is no longer only:
+How can AI help a project manager work faster?
+It becomes:
+How can a project manager safely delegate work to AI agents while retaining control, accountability and business ownership?
+The opportunity is significant. So is the responsibility.
+An AI agent may update a project tracker incorrectly, send an unauthorised communication, change a task assignment, trigger a workflow or make a recommendation based on incomplete information. If multiple agents interact with one another, an error can travel across several processes before a person notices it.
+Enterprises therefore need more than capable AI models. They need a new operating model for human and AI collaboration.
+________________________________________
+2. AI Assistants vs AI Agents: What Is Actually Changing?
+The distinction between an AI assistant and an AI agent is important for project managers.
+An AI assistant primarily responds to instructions. An AI agent can take a goal, plan the steps needed to achieve it and execute authorised actions through connected tools.
+The distinction is not absolute: modern systems can combine assistant and agent capabilities. The practical difference is the degree of autonomy and permission to act.
+Dimension	AI Assistant	AI Agent
+Primary role	Helps a person complete a task	Works towards a defined objective
+Interaction	Usually prompt and response	Can operate through multi-step workflows
+Planning	Suggests steps	Can create and adapt an execution plan
+Enterprise access	May retrieve information	May retrieve and modify information, subject to permissions
+Execution	Usually prepares content for a person	Can execute authorised actions
+Decision-making	Provides recommendations	May make bounded workflow decisions
+Monitoring	User generally initiates interaction	Can monitor defined conditions and triggers
+Human involvement	Often required for each task	Depends on autonomy and approval controls
+Risk	Incorrect or misleading output	Incorrect output plus potentially incorrect action
+Example: Preparing a project status report
+With an AI assistant:
+The project manager uploads updates and asks the AI to prepare a report. The AI generates a draft. The project manager checks the information and distributes it.
+With an AI agent:
+The agent accesses approved project data sources, checks reporting completeness, identifies variances, requests missing updates, prepares the report and routes it to the project manager for approval.
+The agent may also update the reporting system after approval.
+The second workflow involves more than content generation. It involves process execution.
+What makes an AI agent?
+A typical enterprise AI agent may include:
+1.	Objective: The business or operational outcome it has been assigned.
+2.	Instructions: The rules and boundaries within which it operates.
+3.	Reasoning and planning: Its ability to break an objective into smaller tasks.
+4.	Tools: APIs, applications, databases and enterprise systems it can access.
+5.	Memory and context: Relevant information needed to complete work.
+6.	Execution: The ability to perform authorised actions.
+7.	Feedback: The ability to evaluate results and continue, retry or escalate.
+8.	Governance: Identity, permissions, approval controls, monitoring and accountability.
+The critical point is that an agent's technical ability to perform an action must never be confused with organisational authority to perform it.
+________________________________________
+3. How AI Agents Could Manage Project Workflows
+Project management contains many repetitive, information-intensive activities. These are potential candidates for agentic automation, provided the process is sufficiently defined and the risks are controlled.
+Consider the major project management functions.
+3.1 Project planning and scheduling
+An AI planning agent could:
+•	Read an approved project charter and scope statement.
+•	Analyse work packages and dependencies.
+•	Prepare an initial Work Breakdown Structure (WBS).
+•	Suggest activities and durations.
+•	Identify missing predecessors and successors.
+•	Compare resource availability with planned demand.
+•	Identify potential schedule conflicts.
+•	Recommend alternative sequencing.
+•	Prepare a draft project schedule for review.
+For example, in a Private 5G deployment programme, the agent could identify that site installation cannot begin until the site survey, power readiness and equipment delivery are complete.
+It could highlight the dependency chain and recommend a revised sequence.
+However, it should not independently change the approved baseline or commit delivery dates to the customer.
+Those decisions involve contractual commitments, technical judgement and stakeholder expectations.
+3.2 Risk and issue management
+A risk management agent could monitor project information and identify warning signals.
+For example:
+•	A vendor repeatedly misses update deadlines.
+•	A critical dependency remains unresolved.
+•	Equipment delivery dates have changed.
+•	Testing defects are increasing.
+•	A milestone has no confirmed owner.
+•	A high-priority issue remains open beyond its target date.
+The agent could propose a risk entry, estimate potential schedule impact and recommend mitigation actions.
+A project manager would then validate the risk, assign ownership and decide whether escalation is required.
+The agent can help identify risk earlier. It should not automatically determine that a business risk is acceptable.
+3.3 Meeting and action management
+Meeting management is another practical area.
+An AI agent could:
+1.	Retrieve the meeting agenda.
+2.	Review previous action items.
+3.	Prepare relevant project context.
+4.	Summarise meeting discussions.
+5.	Extract decisions and action items.
+6.	Identify owners and due dates where explicitly agreed.
+7.	Draft meeting minutes.
+8.	Update the action tracker after approval.
+9.	Follow up on overdue actions.
+One important control is distinguishing between a statement made during a meeting and an approved decision.
+For example, if a technical lead says, "We may be able to complete integration next week," the agent must not record this as a committed milestone without confirmation.
+3.4 Vendor and procurement coordination
+Vendor coordination creates substantial administrative work.
+An AI agent could:
+•	Review vendor progress reports.
+•	Compare delivery commitments with the project schedule.
+•	Track pending technical submissions.
+•	Identify overdue acceptance documents.
+•	Prepare vendor review summaries.
+•	Highlight contract milestones requiring attention.
+•	Draft clarification requests.
+However, commercial approvals, purchase orders, contract variations and supplier commitments should remain within authorised procurement and financial approval processes.
+3.5 Project reporting and PMO operations
+A PMO reporting agent could:
+•	Collect project updates from approved systems.
+•	Validate required reporting fields.
+•	Compare actuals with baselines.
+•	Identify inconsistencies.
+•	Prepare project health summaries.
+•	Generate portfolio-level exception reports.
+•	Highlight projects requiring management intervention.
+•	Prepare executive dashboards.
+This could reduce the administrative effort associated with reporting.
+But a dashboard should not become the source of truth merely because an AI agent populated it. Data ownership, validation and reporting definitions remain essential.
+A practical opportunity map
+Project Management Activity	Potential Agent Responsibility	Human Responsibility
+Project planning	Draft WBS and schedule	Validate scope, estimates and baseline
+Risk management	Detect patterns and propose risks	Assess exposure and approve response
+Meeting management	Draft minutes and action items	Confirm decisions and commitments
+Vendor management	Monitor submissions and milestones	Manage commercial and contractual decisions
+Project reporting	Prepare status reports	Validate and communicate official status
+Resource management	Identify capacity conflicts	Approve allocation and resolve priorities
+Change management	Analyse change requests	Approve changes through governance
+Testing	Summarise defects and trends	Accept quality and release decisions
+Project closure	Prepare closure documentation	Confirm acceptance and operational handover
+The most promising early applications are often those where the workflow is repeatable, information is available, outputs can be checked and mistakes can be corrected before they cause material harm.
+________________________________________
+4. From Individual Agents to an AI-Enabled Project Workforce
+The next stage is not necessarily one agent doing everything.
+Enterprises may use multiple specialised agents, each responsible for a defined function.
+Consider an AI-enabled project management environment.
+Illustrative multi-agent project operating model
+1. Project Planning Agent
+Maintains draft schedules, dependencies, milestone tracking and planning documentation.
+2. Risk and Issue Agent
+Monitors project signals, identifies potential risks and prepares risk assessments.
+3. Meeting and Communication Agent
+Prepares agendas, minutes, action items and communication drafts.
+4. Vendor Coordination Agent
+Tracks vendor commitments, submissions, deliverables and pending dependencies.
+5. Financial Monitoring Agent
+Analyses approved financial data, budget variances, forecasts and cost trends.
+6. Quality and Testing Agent
+Summarises test progress, defect trends, acceptance evidence and outstanding quality concerns.
+7. PMO Reporting Agent
+Consolidates approved information and prepares project and portfolio reporting.
+8. Governance and Compliance Agent
+Checks whether required approvals, documentation and governance controls are present.
+These agents could operate within a coordinated workflow.
+For example, the Risk and Issue Agent identifies a delayed equipment delivery. It passes the relevant information to the Planning Agent, which evaluates affected milestones. The Vendor Coordination Agent prepares a supplier clarification. The PMO Reporting Agent includes the validated impact in the project status report.
+The project manager receives a consolidated exception summary.
+This is an example of a human-led, agent-supported delivery environment.
+It is not a model in which AI independently owns the project.
+Why multi-agent coordination creates additional risk
+Multiple agents introduce additional dependencies:
+•	One agent may pass incorrect information to another.
+•	Different agents may interpret project data differently.
+•	An agent may act on outdated information.
+•	Conflicting instructions may produce inconsistent actions.
+•	A workflow may repeat an action or create duplicate records.
+•	A failure in one agent may affect downstream processes.
+•	It may become difficult to identify which agent initiated an incorrect action.
+Therefore, enterprises need to govern not only individual agents but also the complete workflow connecting them.
+A multi-agent system needs clear ownership, defined interfaces, controlled permissions, traceable handoffs and a way to stop or isolate a failing workflow.
+________________________________________
+5. Human Approval vs Autonomous Decisions: Where Should the Boundary Be?
+This is probably the most important governance question for project managers.
+If every action requires human approval, the organisation may lose much of the efficiency that agentic AI promises.
+If agents are allowed to make unrestricted decisions, the organisation may introduce operational, financial, security and reputational risks.
+The answer is not to choose between complete human control and complete autonomy.
+It is to establish risk-based, bounded autonomy.
+5.1 Four levels of agent autonomy
+The following model can help organisations define how much authority an agent should receive.
+Level	Autonomy	Agent Capability	Example
+Level 1	Assist	Retrieves information and prepares drafts	Drafting project minutes
+Level 2	Recommend	Analyses information and recommends actions	Suggesting risk mitigation
+Level 3	Execute with approval	Prepares and executes actions after human authorisation	Updating an approved project baseline
+Level 4	Bounded autonomous execution	Executes predefined, low-risk actions within approved limits	Sending routine reminders or updating validated task metadata
+Level 4 does not mean unrestricted autonomy.
+An agent operating at this level still needs defined permissions, operational limits, monitoring and escalation mechanisms.
+The organisation should also be able to suspend the agent's authority.
+5.2 Which decisions should remain human-controlled?
+Some decisions require authority, judgement or accountability that cannot simply be delegated to an AI system.
+Examples include:
+•	Approving a project charter or business case.
+•	Changing contractual commitments.
+•	Approving significant budget changes.
+•	Accepting material project risks.
+•	Authorising production network changes.
+•	Approving customer-facing commitments.
+•	Making employee-related decisions.
+•	Accepting safety-critical or regulated outcomes.
+•	Approving project closure and operational handover.
+An agent may analyse evidence and prepare recommendations. The authorised human must make the decision.
+5.3 A practical decision framework
+Before allowing an agent to execute an action, the project manager and governance team should ask:
+1.	Is the action clearly defined?
+2.	Does the agent have access to reliable and authorised information?
+3.	Is the action reversible?
+4.	What happens if the agent makes a mistake?
+5.	Could the action affect customers, finances, security, compliance or safety?
+6.	Is human approval required by policy or contract?
+7.	Can the action be monitored and audited?
+8.	Is there a clear escalation and recovery process?
+The higher the impact and irreversibility, the stronger the human approval requirement should be.
+This is particularly important in telecom and enterprise infrastructure programmes, where a seemingly small configuration or deployment action can affect live services.
+________________________________________
+6. Who Is Accountable When an AI Agent Makes a Mistake?
+Consider this hypothetical situation.
+A project reporting agent identifies a delay in a critical workstream. It incorrectly interprets an unconfirmed vendor update as a committed delivery date.
+The agent updates the project schedule and prepares an executive report showing that the milestone remains on track.
+Management makes a decision based on the report.
+Two weeks later, the actual delivery date is confirmed to be significantly later. The project now faces a schedule impact.
+Who is accountable?
+•	The AI development team?
+•	The technology vendor?
+•	The project manager?
+•	The PMO?
+•	The business owner?
+•	The organisation that deployed the agent?
+This is not a question that should be answered after an incident.
+It must be addressed before the agent is authorised to operate.
+6.1 An AI agent cannot own organisational accountability
+An AI agent can perform work, generate outputs and execute authorised actions.
+It cannot take organisational responsibility in the same way a human employee or authorised business owner can.
+The organisation must identify the people responsible for:
+•	Approving the agent's purpose and scope.
+•	Defining its permitted actions.
+•	Providing reliable data and business rules.
+•	Approving access to enterprise systems.
+•	Validating outputs.
+•	Monitoring performance.
+•	Managing incidents.
+•	Accepting the business outcome.
+A technology team may own the platform, but that does not automatically make it accountable for the business process.
+For example, if an agent supports project reporting, the project reporting owner or designated PMO leader should remain accountable for the official reporting process.
+6.2 Proposed accountability structure
+Role	Responsibility
+Executive Sponsor	Approves strategic use and risk appetite
+Business Process Owner	Owns the process outcome and business rules
+Project Manager	Governs project use, workflow adoption, dependencies and escalation
+AI Product / Agent Owner	Owns agent configuration, lifecycle and performance
+Technology / Platform Team	Manages infrastructure, integration, access and technical operations
+Data Owner	Ensures data quality, access and authorised usage
+Risk / Compliance / Security	Defines and assesses applicable controls
+Human Approver	Reviews and authorises designated high-impact actions
+Operations Team	Monitors the live workflow and handles incidents
+One person may hold more than one role in a smaller organisation, but the responsibilities must still be explicit.
+6.3 The accountability principle
+A useful principle for enterprise adoption is:
+Delegate tasks to agents, but retain accountability with named human owners.
+A project manager should not be expected to take responsibility for every technical failure in an AI platform. Equally, the technology team should not be treated as the owner of every business decision made through that platform.
+Accountability must follow the actual process, authority and decision rights.
+________________________________________
+7. Managing AI Agents as Part of the Project Workforce
+Project managers are familiar with managing people, vendors, tools and technology resources.
+AI agents introduce another category: digital workers that can perform defined activities and interact with enterprise systems.
+This requires a change in workforce planning and resource governance.
+7.1 Treat each agent as a governed resource
+An enterprise should maintain an AI Agent Register containing information such as:
+Register Field	Purpose
+Agent ID	Unique identification
+Agent Name	Recognisable name
+Business Function	Project planning, reporting, risk, testing, etc.
+Business Owner	Person accountable for the process
+Technical Owner	Person responsible for technical operation
+Objective	Defined business purpose
+Permitted Activities	Actions the agent can perform
+Prohibited Activities	Actions outside its authority
+Connected Systems	Applications and APIs it can access
+Autonomy Level	Approved level of independence
+Approval Requirements	Actions requiring human approval
+Data Classification	Type and sensitivity of information accessed
+Performance Measures	Quality, reliability and business outcomes
+Status	Development, pilot, production, suspended or retired
+Review Date	Next governance review
+This register is important because AI agents may be created by different departments, teams or vendors.
+Without central visibility, an organisation may develop unapproved or duplicated agents, commonly associated with the broader challenge of shadow AI.
+7.2 Define an agent's job description
+Before deploying an agent, the project team should prepare an Agent Definition Document.
+It should include:
+Role: What is the agent expected to do?
+Objective: What business problem does it solve?
+Scope: Which activities are included and excluded?
+Inputs: Which data sources can it use?
+Outputs: What information or actions should it produce?
+Authority: Which actions can it perform independently?
+Approval: Which actions require human authorisation?
+Escalation: When must it stop and contact a person?
+Performance: How will success be measured?
+Security: What identity, permissions and data controls apply?
+Lifecycle: Who can modify, suspend or retire the agent?
+This is similar to defining a role for a team member, but with additional technical and operational controls.
+7.3 Plan agent capacity and cost
+AI agents are not cost-free resources.
+The organisation should account for:
+•	Model and API consumption.
+•	Platform and infrastructure costs.
+•	Integration and maintenance.
+•	Data preparation and governance.
+•	Testing and evaluation.
+•	Human review and exception handling.
+•	Monitoring and incident management.
+•	Vendor licensing and support.
+A workflow that saves employee time but creates excessive AI consumption, review effort or rework may not deliver the expected business value.
+The business case must consider the total cost of operating the agent throughout its lifecycle.
+________________________________________
+8. Agent Performance Monitoring: How Do We Know the Agent Is Working?
+Traditional project performance management focuses on schedule, cost, scope, quality, risk and benefits.
+AI agents require an additional layer of performance measurement.
+An agent may complete thousands of tasks while producing inaccurate or low-quality results. Activity volume alone is not evidence of success.
+The project team should measure reliability, quality, control effectiveness and business outcomes.
+8.1 Recommended AI agent performance indicators
+KPI	What It Measures
+Task Completion Rate	Percentage of assigned tasks completed successfully
+Output Accuracy	Correctness of agent-generated results
+Human Intervention Rate	Frequency of tasks requiring human correction or intervention
+Exception Rate	Percentage of workflows escalated or stopped
+Rework Rate	Percentage of completed work requiring correction
+Policy Violation Rate	Actions that breach defined rules or permissions
+Approval Rejection Rate	Percentage of proposed actions rejected by reviewers
+Workflow Cycle Time	Time taken to complete a defined process
+Cost per Successful Task	Operating cost for each successfully completed task
+Availability	Whether the agent is available when required
+Business Benefit	Measurable improvement in the underlying process
+These measures should be tailored to the agent's purpose.
+For example, a project reporting agent should be evaluated differently from an infrastructure operations agent.
+8.2 Measure quality, not just productivity
+Consider an illustrative reporting agent that prepares 100 project updates every month.
+•	90 reports are accepted without material correction.
+•	7 require minor corrections.
+•	3 contain significant errors and must be reworked.
+The organisation should not simply report that the agent completed 100 reports.
+It should also measure:
+•	The percentage accepted without material correction.
+•	The severity of errors.
+•	The time spent reviewing and correcting outputs.
+•	Whether any incorrect information reached management.
+•	Whether the agent's performance is improving.
+The real question is whether the agent is producing reliable work that improves the project management process.
+8.3 Establish operational monitoring
+Monitoring should not stop after the pilot or production launch.
+The organisation should monitor:
+•	Agent actions and tool usage.
+•	Permission and access changes.
+•	Failed or repeated operations.
+•	Unexpected workflow behaviour.
+•	Data quality and source availability.
+•	Model or configuration changes.
+•	Cost and resource consumption.
+•	Human overrides and rejected recommendations.
+•	Security and policy exceptions.
+For material actions, the organisation should maintain appropriate audit records showing what the agent was asked to do, what it accessed, what action it took, what approval was obtained and what result followed.
+Monitoring must also respect privacy, security and data-retention requirements.
+________________________________________
+9. Governance Framework: From AI Experimentation to Controlled Execution
+An enterprise should not deploy AI agents simply because a demonstration worked.
+A successful demonstration proves that a particular workflow may be technically possible. It does not prove that it is reliable, secure, compliant, economically viable or operationally ready.
+A practical governance framework should cover the complete agent lifecycle.
+9.1 Define the business problem
+Start with the process, not the technology.
+Identify:
+•	The existing process.
+•	Its pain points.
+•	Current performance.
+•	Business impact.
+•	Expected benefits.
+•	Process owner.
+•	Potential agent responsibilities.
+For example, if project reporting takes two working days every week, determine which activities create the delay. The solution may be data integration, better reporting discipline or an AI agent—or a combination.
+Do not automate an inefficient process without understanding why it is inefficient.
+9.2 Classify the use case by risk
+Assess the potential consequences of incorrect or unauthorised actions.
+Consider:
+•	Financial impact.
+•	Customer impact.
+•	Operational disruption.
+•	Cybersecurity exposure.
+•	Privacy and data protection.
+•	Legal and regulatory obligations.
+•	Safety implications.
+•	Reversibility of actions.
+Use the classification to determine testing requirements, approval levels and monitoring intensity.
+9.3 Establish technical and operational controls
+Minimum controls should include:
+•	Unique agent identity.
+•	Least-privilege access.
+•	Approved tools and integrations.
+•	Data access restrictions.
+•	Defined execution limits.
+•	Human approval checkpoints.
+•	Logging and auditability.
+•	Rate and cost limits.
+•	Exception handling.
+•	Emergency suspension capability.
+A written policy is not enough. Controls must be enforced in the systems through which the agent operates.
+9.4 Test before production
+Testing should cover more than whether the agent can complete a normal task.
+The team should evaluate:
+•	Correctness of outputs.
+•	Behaviour with incomplete information.
+•	Behaviour when data sources are unavailable.
+•	Unexpected instructions and prompt injection.
+•	Unauthorised access attempts.
+•	Duplicate actions.
+•	Failed integrations.
+•	Incorrect tool selection.
+•	Recovery after failure.
+•	Human approval and escalation.
+•	Performance under expected workload.
+For high-impact workflows, test in a sandbox or controlled environment before allowing production access.
+9.5 Establish operational ownership
+Before production deployment, confirm:
+•	Who monitors the agent?
+•	Who receives alerts?
+•	Who investigates failures?
+•	Who can suspend execution?
+•	Who approves configuration changes?
+•	Who communicates incidents?
+•	Who owns business continuity?
+•	Who reviews ongoing performance?
+The agent needs an operational support model just like any other enterprise service.
+________________________________________
+10. Illustrative Case Study: Agentic AI in a Private 5G Deployment Programme
+The following hypothetical scenario demonstrates how a project manager could introduce AI agents into a complex telecom programme.
+It is an illustrative portfolio case study, not a claim of an actual deployment.
+10.1 Programme background
+An enterprise is planning a Private 5G network deployment across three manufacturing facilities.
+The programme includes:
+•	5G Core deployment.
+•	Radio Access Network (RAN) installation.
+•	Transport and connectivity.
+•	Cloud and edge infrastructure.
+•	Customer Premises Equipment (CPE).
+•	EMS/NMS integration.
+•	Industrial IoT application integration.
+•	Testing, acceptance and operational handover.
+Illustrative programme duration: 24 weeks.
+The programme involves multiple vendors, technical teams and business stakeholders.
+The project manager is facing several challenges:
+•	Weekly updates arrive in different formats.
+•	Dependencies are not consistently tracked.
+•	Vendor submissions are delayed.
+•	Risks are identified late.
+•	Meeting actions remain open for several weeks.
+•	Executive reporting requires significant manual effort.
+The organisation decides to introduce a controlled AI-agent framework.
+10.2 Proposed agent deployment
+Agent	Responsibility	Autonomy
+Planning Agent	Monitor milestones and identify schedule conflicts	Recommend
+Risk Agent	Analyse updates and propose risks	Recommend
+Vendor Agent	Track submissions and draft follow-ups	Execute routine reminders within approved rules
+Meeting Agent	Prepare minutes and action items	Draft and update after approval
+Testing Agent	Summarise test results and defect trends	Recommend
+PMO Reporting Agent	Prepare weekly reports and dashboards	Prepare for human approval
+Governance Agent	Check document and approval completeness	Flag missing controls
+The project manager remains responsible for programme coordination, stakeholder management, governance and escalation.
+10.3 Example workflow: Delayed 5G Core integration
+Suppose the Core Network vendor has not completed an integration prerequisite.
+The workflow operates as follows:
+Step 1 — Detection
+The Planning Agent identifies that an integration milestone is approaching and that a prerequisite activity remains incomplete.
+Step 2 — Evidence gathering
+The Risk Agent checks the latest approved project updates, open issues and dependency records.
+Step 3 — Impact assessment
+The Planning Agent analyses the dependency chain and identifies the activities potentially affected.
+Step 4 — Vendor coordination
+The Vendor Agent prepares a clarification request using the approved communication template.
+Step 5 — Human review
+The project manager reviews the evidence and approves the communication.
+Step 6 — Risk management
+The Risk Agent proposes a risk entry, including the potential impact and suggested mitigation.
+Step 7 — Reporting
+The PMO Reporting Agent includes the validated issue and proposed recovery action in the weekly report.
+Step 8 — Governance
+If the milestone is likely to breach an agreed programme threshold, the project manager escalates the matter to the programme steering committee.
+The agents support the workflow, but the project manager retains decision-making authority.
+10.4 Illustrative benefits and success measures
+The following figures are hypothetical targets for the proposed pilot, not measured results.
+Measure	Illustrative Baseline	Illustrative Target
+Weekly report preparation	8 hours	3 hours
+Meeting minutes preparation	4 hours per meeting	1 hour
+Manual action tracking	5 hours per week	2 hours
+Risk identification	Primarily manual	Earlier identification through continuous monitoring
+Vendor follow-up	Manual and inconsistent	Standardised, tracked and approval-controlled
+Reporting corrections	Baseline to be measured	Reduction through validation and review
+The organisation should measure actual performance during the pilot and compare it with a reliable baseline.
+It should also measure human review effort, errors, agent operating cost and stakeholder satisfaction.
+A reduction in administrative effort is useful only if project information remains accurate and decision quality improves.
+10.5 Pilot acceptance criteria
+Before expanding the solution, the programme should establish acceptance criteria such as:
+1.	The agent accesses only approved project information.
+2.	It does not change the approved project baseline.
+3.	It does not issue external commitments without approval.
+4.	It correctly identifies defined reporting exceptions.
+5.	Its output meets agreed accuracy and quality thresholds.
+6.	All material actions are traceable.
+7.	Failed workflows generate alerts.
+8.	The project manager can suspend the agent.
+9.	The business owner approves the operational model.
+10.	Benefits are measured against the baseline.
+The pilot should be expanded only when the organisation has sufficient evidence of reliability, control effectiveness and business value.
+________________________________________
+11. Project Manager's Toolkit for Agentic AI Implementation
+Introducing AI agents should be managed as a formal project or programme, not as an informal technology experiment.
+The project manager should ensure that the following artefacts are prepared and maintained.
+Document / Tracker	Purpose
+AI Agent Project Charter	Defines objectives, scope, benefits and sponsorship
+Business Process Assessment	Documents the existing process and pain points
+Agent Use Case Register	Lists proposed agent opportunities
+Agent Definition Document	Defines each agent's role and authority
+AI Agent Register	Maintains ownership, access, status and lifecycle information
+Autonomy and Approval Matrix	Defines permitted actions and human approval points
+Agent RACI Matrix	Establishes human accountability
+Data and Integration Register	Tracks data sources, APIs and system dependencies
+AI Risk and Control Register	Tracks model, operational, security and business risks
+Test and Evaluation Plan	Defines validation and acceptance activities
+Human Oversight Plan	Defines review, escalation and intervention
+Performance KPI Dashboard	Monitors quality, reliability and business outcomes
+Incident and Exception Log	Records failures, unauthorised actions and corrective measures
+Change Control Register	Tracks agent, model, tool and configuration changes
+Benefits Realisation Plan	Measures business value after deployment
+Operational Handover Document	Transfers ownership to the business and operations teams
+These documents should not become unnecessary bureaucracy. They should provide evidence that the organisation understands what its agents can do, what they are allowed to do and who is responsible for the outcome.
+________________________________________
+12. A 90-Day Roadmap for Introducing AI Agents into Project Management
+A controlled adoption approach is more practical than attempting to automate every project function at once.
+Days 1–30: Discover and Assess
+Objective: Identify suitable workflows and establish governance.
+Activities:
+•	Review existing project management processes.
+•	Identify repetitive, information-intensive activities.
+•	Assess data availability and quality.
+•	Identify potential agent use cases.
+•	Evaluate risks and business impact.
+•	Select a process owner and technical owner.
+•	Define autonomy and approval boundaries.
+•	Establish baseline performance measures.
+Deliverables:
+•	AI agent opportunity register.
+•	Process assessment.
+•	Initial business case.
+•	Risk assessment.
+•	Governance and accountability model.
+•	Pilot scope and acceptance criteria.
+Days 31–60: Build and Validate
+Objective: Develop a controlled pilot.
+Activities:
+•	Configure the selected agent.
+•	Connect approved information sources.
+•	Implement access controls.
+•	Define workflow boundaries.
+•	Configure approval and escalation.
+•	Test normal and exception scenarios.
+•	Conduct user acceptance testing.
+•	Train project team members.
+•	Validate security and audit requirements.
+Deliverables:
+•	Configured pilot agent.
+•	Integration and access documentation.
+•	Test results.
+•	Approval workflow.
+•	User guidance.
+•	Pilot readiness assessment.
+Days 61–90: Pilot and Evaluate
+Objective: Demonstrate measurable business value.
+Activities:
+•	Run the agent in a controlled environment.
+•	Monitor performance and exceptions.
+•	Measure human intervention.
+•	Collect user feedback.
+•	Investigate failures and improve controls.
+•	Compare results against the baseline.
+•	Review operating costs.
+•	Decide whether to expand, modify or stop the pilot.
+Deliverables:
+•	Pilot performance report.
+•	Benefits assessment.
+•	Updated risk and control register.
+•	Lessons learned.
+•	Production readiness recommendation.
+•	Scale-up roadmap.
+At the end of 90 days, the decision should be based on evidence—not enthusiasm for AI.
+________________________________________
+13. Common Mistakes Enterprises Should Avoid
+1. Starting with technology instead of the business problem
+An agent is not valuable simply because it is technically impressive. It must solve a meaningful business problem.
+2. Giving agents excessive permissions
+An agent should receive only the access needed for its defined responsibilities. Broad access increases the consequences of errors and misuse.
+3. Treating human approval as a formality
+Approval is meaningful only when the reviewer receives sufficient context, evidence and time to make a decision.
+4. Ignoring data quality
+An agent cannot reliably manage a project using outdated schedules, inconsistent trackers and unverified updates.
+5. Assuming an agent's output is correct
+AI-generated recommendations require validation, particularly when they affect cost, schedule, quality, security or customer commitments.
+6. Failing to define accountability
+If an agent makes a mistake, the organisation should not have to discover who owns the process during the incident.
+7. Measuring activity instead of value
+The number of tasks completed is not enough. The organisation must measure quality, rework, risk, cost and business outcomes.
+8. Treating deployment as the end of the project
+Agents require ongoing monitoring, maintenance, evaluation, access reviews and change management.
+9. Ignoring workforce readiness
+People need to understand how agentic workflows affect their responsibilities, decision rights and daily activities.
+10. Automating an unstable process
+If the underlying process is unclear, inconsistent or poorly governed, introducing an agent may simply accelerate the existing problems.
+________________________________________
+14. How the Project Manager's Role Will Change
+The introduction of AI agents will not make project management unnecessary. It will change where project managers spend their time and where they create value.
+Some administrative activities may require less manual effort. At the same time, new responsibilities will emerge.
+Traditional Focus	Evolving Project Manager Focus
+Collecting project updates	Governing automated information flows
+Preparing status reports	Validating AI-generated insights
+Following up on actions	Managing exceptions and accountability
+Manually tracking risks	Reviewing agent-identified risks
+Coordinating repetitive activities	Orchestrating human and AI workflows
+Assigning tasks to people	Managing work across people, vendors and agents
+Checking documents manually	Governing automated quality and compliance checks
+Managing delivery resources	Managing a hybrid human-AI workforce
+Reporting project progress	Making evidence-based delivery decisions
+The project manager's value will increasingly come from judgement, leadership, negotiation, accountability and the ability to connect technology with business outcomes.
+Five capabilities project managers should develop
+1. AI literacy
+Understand how AI assistants, agents, tools, workflows and integrations operate. A project manager does not need to become an AI engineer, but must understand the capabilities and limitations of the systems being deployed.
+2. Workflow design
+Understand how work moves across people, systems, vendors and agents. Identify where automation creates value and where human judgement is essential.
+3. AI governance
+Understand permissions, accountability, human oversight, risk classification, testing, auditability and operational monitoring.
+4. Data-driven decision-making
+Use reliable data to challenge assumptions, evaluate agent recommendations and make better project decisions.
+5. Change and stakeholder management
+Help teams understand new responsibilities, build confidence in controlled automation and address concerns about job redesign and accountability.
+________________________________________
+15. What Should Enterprise Leaders Do Before Scaling Agentic AI?
+Before moving from isolated pilots to enterprise-wide adoption, leadership should answer a few fundamental questions.
+•	Do we know which AI agents are operating across the organisation?
+•	Does every production agent have a named business owner?
+•	Are agent identities and permissions properly controlled?
+•	Can we see what actions agents perform?
+•	Do we have clear approval and escalation rules?
+•	Can we suspend an agent quickly?
+•	Are business outcomes measured?
+•	Do we have a process for investigating agent-related incidents?
+•	Are operating costs and ongoing support responsibilities understood?
+•	Are employees prepared to work alongside AI agents?
+These questions should be addressed at the enterprise level, not left entirely to individual project teams.
+The organisation should also define how agent governance connects with its existing information security, data governance, enterprise architecture, risk management and operational control frameworks.
+Agentic AI should become part of the organisation's operating model—not a collection of disconnected experiments.
+________________________________________
+16. Conclusion: The Future Is Not Autonomous Projects Without People
+The movement from AI assistants to AI agents represents a meaningful change in how enterprise work can be organised.
+AI assistants help people produce information and make sense of complexity. AI agents can go further by interacting with systems, coordinating tasks and executing defined workflows.
+For project management, this creates opportunities across planning, reporting, risk management, vendor coordination, testing, governance and portfolio operations.
+But autonomous execution also changes the risk profile.
+An incorrect recommendation may mislead a person. An incorrect agent action may directly change a system, trigger a transaction or affect a business process.
+That is why enterprise readiness must be measured by more than technical capability.
+It requires clear ownership, controlled permissions, risk-based autonomy, human approval, reliable data, continuous monitoring and measurable business outcomes.
+The project manager of the future may coordinate work performed by employees, suppliers, software platforms and AI agents.
+The responsibility will remain to ensure that all these contributors work towards the same business objective, within agreed boundaries and with clear accountability.
+The future of project management is not about handing an entire project to AI. It is about knowing which work to delegate to AI, which decisions must remain human and how to govern the relationship between them.
+________________________________________
+17. Key Takeaways
+1.	AI assistants and AI agents are different: Agents can plan and execute multi-step workflows, not just generate responses.
+2.	Start with business processes: Automate clearly defined problems rather than introducing agents simply because the technology is available.
+3.	Use bounded autonomy: Match an agent's authority to the risk, impact and reversibility of its actions.
+4.	Keep accountability human: Every agent-supported process needs a named human owner.
+5.	Treat agents as governed resources: Maintain an agent register, role definition, access controls and lifecycle ownership.
+6.	Measure reliability and outcomes: Task volume is not enough; evaluate quality, exceptions, rework, cost and business value.
+7.	The project manager's role is evolving: Future project leaders will orchestrate people, technology, vendors and AI agents while maintaining governance and delivery accountability.
+________________________________________
+18. A Question for Project Management Professionals
+If an AI agent can prepare a project plan, monitor dependencies, identify risks, follow up with vendors, update trackers and prepare executive reports, how much of the project manager's daily work should be delegated to it?
+More importantly, which project decisions should never be made autonomously by an AI agent?
+I would be interested in hearing how project managers, PMO leaders and enterprise technology teams are approaching this transition.
+________________________________________
+19. References and Further Reading
+The following resources provide additional perspectives on agentic AI, project management, enterprise governance and human oversight.
+1.	Project Management Institute (PMI) — Before You Build an AI Agent, Define the Problem
+https://www.pmi.org/blog/before-you-build-ai-agent
+2.	Project Management Institute — The Standard for Artificial Intelligence in Portfolio, Program, and Project Management (2026)
+https://www.pmi.org/about/press-media/2026/pmi-publishes-worlds-first-global-standard-for-ai-in-project-work
+3.	OECD.AI — Putting Agentic AI Systems to Work: What Practitioners Reveal About Deployment and Governance (2026)
+https://oecd.ai/en/wonk/putting-agentic-ai-systems-to-work-what-practitioners-reveal-about-deployment-and-governance
+4.	PwC — Building Trust in Agentic AI: Three Governance Shifts (2026)
+https://www.pwc.com/gx/en/issues/technology/three-governance-shifts-agentic-ai.html
+5.	Microsoft Learn — AI Agent Shared Responsibility Model
+https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility-ai-agent
+6.	Gartner — AI Agent Success Requires Reliability Before Autonomy (2026)
+https://www.gartner.com/en/articles/ai-agent-reality-check
+7.	IBM — Preparing Your Enterprise to Put AI Agents into Action (2026)
+https://www.ibm.com/think/insights/preparing-your-enterprise-to-put-ai-agents-into-action
+8.	NIST — AI Risk Management Framework
+https://www.nist.gov/itl/ai-risk-management-framework
+________________________________________
+20. About the Author
+Pradeep Dhote
+Project Management & AI / Digital Transformation Professional
+Interested in the intersection of project management, enterprise technology, AI-driven transformation, telecom innovation and digital delivery governance.
+This article is part of the Project Management & AI Transformation thought-leadership series.
+© 2026 Pradeep Dhote. All rights reserved.
+Disclaimer: The Private 5G programme, agent deployment scenario, performance figures and targets presented in this article are illustrative examples created for educational and professional discussion. They do not represent actual client deployments or measured project results. Governance and regulatory requirements should be assessed against the applicable organisation, industry and jurisdiction.
+________________________________________

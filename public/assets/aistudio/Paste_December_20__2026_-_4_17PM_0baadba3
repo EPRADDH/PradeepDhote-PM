@@ -1,0 +1,813 @@
+AI Project ROI: Why Companies Must Stop Measuring AI Success Through the Number of Pilots
+Building a Business Case, Measuring Real Benefits and Turning AI Experiments into Sustainable Business Value
+________________________________________
+Article Information & Document Control
+Field	Details
+Article Series	Project Management & AI Transformation
+Article ID	PM-AI-022
+Category	Artificial Intelligence | Business Value | Project Management | Benefits Realisation
+Author	Pradeep Dhote
+Professional Role	Project Management & AI / Digital Transformation Professional
+Version	1.0
+Status	Portfolio Publication Draft
+Publication Date	20 December 2026
+Estimated Reading Time	18–22 minutes
+Target Audience	Project Managers, Programme Managers, PMO Leaders, CIOs, CTOs, Finance Leaders, AI Leaders and Business Transformation Professionals
+Keywords	AI Project ROI, AI Business Case, AI Investment, Benefits Realisation, AI Pilot, AI Transformation, Return on Investment, Business Value, Cost Optimisation, AI Governance
+________________________________________
+1. Introduction: The AI Pilot Trap
+Imagine an enterprise that has launched 25 AI pilots over the past year.
+It has experimented with:
+•	AI-powered customer support.
+•	Automated document processing.
+•	Generative AI for software development.
+•	AI-based forecasting.
+•	Employee knowledge assistants.
+•	Intelligent workflow automation.
+•	AI-powered project reporting.
+•	Predictive maintenance.
+The organisation proudly presents its progress to the board.
+There are successful demonstrations, enthusiastic employees, technology partnerships and several promising prototypes.
+But when the CFO asks a simple question, the discussion becomes uncomfortable:
+How much measurable business value have these AI initiatives actually delivered?
+The organisation can report how many pilots were launched, how many employees received access to AI tools, how many documents were processed and how many workflows were automated.
+But can it demonstrate:
+•	How much operating cost has actually been reduced?
+•	How much employee capacity has been released?
+•	How much revenue has been generated?
+•	How much customer experience has improved?
+•	How much operational risk has been reduced?
+•	How many pilots have become production capabilities?
+•	Whether the benefits justify the investment?
+This is the gap between AI experimentation and AI business value.
+Many enterprises are becoming more capable of experimenting with AI, but experimentation alone does not create sustainable financial or operational returns.
+McKinsey's 2025 State of AI survey illustrates this challenge. Nearly two-thirds of respondents said their organisations had not yet begun scaling AI across the enterprise. Although 62% reported experimenting with AI agents, only 39% attributed any level of enterprise-wide EBIT impact to AI. These are survey findings rather than universal performance statistics, but they demonstrate the gap between adoption and measurable enterprise impact.
+The lesson for project managers is important.
+An AI project should not be considered successful simply because the model works, the pilot is completed or the solution goes live. It should be evaluated by the business value it creates and sustains.
+That requires a different approach to project initiation, business-case development, investment decisions, delivery governance and benefits realisation.
+________________________________________
+2. Why the Number of AI Pilots Is the Wrong Success Metric
+AI experimentation has a legitimate purpose.
+A pilot helps an organisation test whether a proposed use case is technically feasible, whether users find it useful, whether data is available and whether the expected business improvement is achievable.
+The problem begins when organisations treat the number of pilots as a measure of transformation success.
+Consider two hypothetical organisations.
+Measure	Organisation A	Organisation B
+AI pilots launched	30	8
+Pilots moved to production	3	6
+Business processes improved	2	6
+Benefits measured	Limited	Yes
+Named benefits owners	No	Yes
+Post-implementation reviews	Rare	Established
+Business outcomes	Unclear	Tracked against baselines
+Organisation A appears more innovative because it has launched more pilots.
+Organisation B may be creating more actual value because it has selected fewer use cases, integrated them into business processes and established ownership for their benefits.
+The objective should not be to maximise the number of pilots.
+It should be to maximise the number of valuable, sustainable and economically justified AI capabilities.
+2.1 The difference between AI activity and AI value
+Organisations often report activity-based metrics:
+•	Number of AI use cases identified.
+•	Number of pilots completed.
+•	Number of AI licences distributed.
+•	Number of employees trained.
+•	Number of prompts submitted.
+•	Number of documents processed.
+•	Number of AI models deployed.
+These measures can be useful for understanding adoption and operational activity. However, they do not prove that business value has been created.
+A more meaningful measurement framework should include four levels.
+Measurement Level	Example	What It Tells Management
+Experimentation	10 pilots completed	Is the organisation exploring AI?
+Deployment	5 AI solutions in production	Is AI being implemented?
+Adoption	70% of targeted employees actively using the solution	Is the solution being used?
+Business value	20% lower processing cost or improved customer retention	Is the investment delivering results?
+An organisation needs visibility across all four levels, but the final investment decision should be based on the expected and realised business outcomes.
+________________________________________
+3. Start with the Business Problem, Not the AI Technology
+One of the most common mistakes in AI transformation is beginning with a technology capability and searching for a problem to solve.
+For example:
+"We want to implement a generative AI platform."
+That is a technology objective, not a business case.
+A stronger starting point would be:
+"Our customer service team spends excessive time searching across multiple knowledge repositories. We want to reduce average resolution time while maintaining response quality and customer satisfaction."
+Now the organisation has a problem that can be assessed, measured and addressed.
+3.1 Define the business problem
+Before proposing an AI solution, the project manager should understand:
+1.	What business problem are we trying to solve?
+2.	Which process is affected?
+3.	Who experiences the problem?
+4.	How frequently does it occur?
+5.	What is the current cost or operational impact?
+6.	What is the current performance baseline?
+7.	What improvement is realistically achievable?
+8.	Why might AI be more appropriate than a conventional solution?
+The last question is important.
+Not every process needs AI.
+A standard workflow engine, application integration, process redesign, better reporting or improved data management may solve the problem more simply and economically.
+The project manager should challenge the assumption that AI is automatically the best solution.
+3.2 Translate business problems into measurable objectives
+Consider these examples.
+Business Problem	Weak Objective	Better Business Objective
+High customer support workload	Implement an AI chatbot	Reduce average handling time while maintaining customer satisfaction
+Slow document processing	Deploy generative AI	Reduce document processing cost and turnaround time
+Manual project reporting	Implement an AI reporting assistant	Reduce reporting effort and improve information accuracy
+Unplanned equipment downtime	Introduce predictive AI	Reduce unplanned downtime and maintenance cost
+Slow software delivery	Introduce AI coding tools	Reduce delivery cycle time without increasing defects or rework
+The better objectives describe outcomes rather than technology deployment.
+________________________________________
+4. Building an AI Business Case: What Should the Project Manager Include?
+An AI business case should explain why the organisation should invest, what it expects to achieve, what it will cost and how the results will be measured.
+It should be sufficiently detailed to support an investment decision and sufficiently practical to guide delivery.
+A useful structure includes the following components.
+4.1 Business problem and strategic alignment
+Explain the current situation and why it matters.
+Connect the proposed initiative to organisational priorities such as:
+•	Cost optimisation.
+•	Revenue growth.
+•	Customer experience.
+•	Employee productivity.
+•	Operational resilience.
+•	Risk reduction.
+•	Faster decision-making.
+•	Product and service innovation.
+An AI initiative should have a clear connection to a business priority rather than being funded simply because competitors are experimenting with AI.
+4.2 Current-state baseline
+Document how the process performs today.
+For example:
+Baseline Measure	Current Position
+Monthly customer enquiries	50,000
+Average handling time	12 minutes
+Enquiries requiring manual research	65%
+Average resolution time	2.5 days
+Monthly support operating cost	₹30 lakh
+Customer satisfaction	82%
+These are illustrative figures.
+The baseline should be based on actual operational records wherever possible, not estimates created only to make the business case attractive.
+4.3 Proposed AI solution
+Explain what the solution will do.
+For example:
+•	Retrieve relevant information from approved knowledge repositories.
+•	Summarise customer history.
+•	Suggest responses to support employees.
+•	Classify enquiries.
+•	Recommend next actions.
+•	Automate selected low-risk tasks.
+•	Escalate complex cases to human specialists.
+Also document what the AI solution will not do.
+For example, it may not independently approve refunds, change contractual terms or make sensitive customer decisions.
+4.4 Expected benefits
+Identify the expected improvements.
+Benefits may include:
+Financial benefits
+•	Reduced operating expenditure.
+•	Lower processing costs.
+•	Reduced external service costs.
+•	Increased revenue.
+•	Avoided expenditure.
+Operational benefits
+•	Faster processing.
+•	Reduced manual effort.
+•	Lower rework.
+•	Improved throughput.
+•	Better resource utilisation.
+Customer benefits
+•	Faster resolution.
+•	Improved availability.
+•	More consistent responses.
+•	Higher customer satisfaction.
+Strategic benefits
+•	Better decision-making.
+•	Improved scalability.
+•	Faster innovation.
+•	Greater organisational capability.
+Risk and compliance benefits
+•	Improved consistency.
+•	Better traceability.
+•	Reduced manual errors.
+•	Earlier detection of operational exceptions.
+Not every benefit should be converted into a financial number. However, each material benefit should have an appropriate measure and an owner.
+4.5 Total cost of ownership
+The business case must consider the full cost of operating an AI capability, not just the cost of purchasing a model or platform.
+Typical cost categories include:
+Cost Category	Examples
+AI platform	Model licences, API usage, subscriptions
+Infrastructure	Cloud, storage, compute, GPUs
+Data preparation	Data cleansing, classification, integration
+Development	Application development, prompt design, agent configuration
+Integration	Enterprise systems, APIs, identity management
+Security	Access controls, security testing, privacy assessments
+Testing	Model evaluation, performance and reliability testing
+Change management	Employee training, process redesign, communications
+Human oversight	Reviewers, exception handling, quality assurance
+Operations	Monitoring, maintenance, support and upgrades
+Governance	Audits, risk assessments, documentation and compliance
+Contingency	Uncertainty, unexpected integration and adoption costs
+A solution that appears inexpensive during a pilot may become expensive when deployed to thousands of employees or integrated with multiple enterprise systems.
+Therefore, the project manager should develop a realistic total cost of ownership (TCO) estimate.
+________________________________________
+5. Understanding AI ROI: The Financial Calculation
+ROI is one of the most visible measures in an AI business case, but it is also one of the easiest to misrepresent.
+The first challenge is distinguishing gross benefit from net benefit.
+A commonly used simple ROI formula is:
+ROI = (Total Benefits − Total Costs) ÷ Total Costs × 100
+For a project, the calculation should use benefits and costs over a clearly defined period.
+Consider a hypothetical AI-enabled customer support initiative.
+5.1 Illustrative investment
+Investment Component	Cost
+AI platform and integration	₹30 lakh
+Data preparation	₹10 lakh
+Development and configuration	₹15 lakh
+Security and testing	₹5 lakh
+Training and change management	₹5 lakh
+Initial deployment	₹5 lakh
+Initial investment	₹70 lakh
+Assume the solution also has an annual operating cost of ₹20 lakh.
+This includes platform usage, monitoring, support, maintenance and human review.
+5.2 Illustrative annual benefits
+Assume the organisation estimates:
+Benefit	Annual Value
+Reduced external processing cost	₹30 lakh
+Reduced overtime and temporary staffing	₹20 lakh
+Avoided additional hiring due to increased capacity	₹25 lakh
+Reduced rework and correction costs	₹15 lakh
+Total estimated annual benefits	₹90 lakh
+The organisation now has an estimated annual net operating benefit of:
+₹90 lakh − ₹20 lakh = ₹70 lakh.
+5.3 Simple payback period
+Payback period is the time required for cumulative net cash benefits to recover the initial investment.
+[
+\text{Payback Period} =
+\frac{\text{Initial Investment}}{\text{Annual Net Benefit}}
+]
+[
+= \frac{₹70\text{ lakh}}{₹70\text{ lakh}}
+= 1\text{ year}
+]
+The simplified payback period is 12 months, assuming the annual net benefit is achieved evenly.
+5.4 Simple first-year ROI
+[
+\text{ROI} =
+\frac{₹90\text{ lakh} - ₹20\text{ lakh} - ₹70\text{ lakh}}
+{₹70\text{ lakh}}\times100
+]
+The simplified first-year net ROI is 0%.
+This is different from the annual operating return after the initial investment has been recovered.
+If the same ₹70 lakh annual net operating benefit continues in the second year, the cumulative position improves.
+The example demonstrates why the business case must clearly distinguish:
+•	Initial investment.
+•	Recurring operating costs.
+•	Annual gross benefits.
+•	Annual net operating benefits.
+•	Payback period.
+•	Cumulative return over the selected period.
+For longer-term investments, the organisation should also consider discounted cash flow and Net Present Value (NPV), using an appropriate discount rate and realistic assumptions about benefit timing.
+5.5 Important caution: Time saved is not automatically cash saved
+Suppose an AI assistant saves 1,000 employee hours per month.
+That does not automatically mean the organisation has reduced its payroll expenditure.
+The released capacity may instead be used to:
+•	Handle additional customer enquiries.
+•	Improve service quality.
+•	Reduce backlogs.
+•	Deliver more work with the same workforce.
+•	Avoid future recruitment.
+These are potentially valuable outcomes, but they should not all be reported as direct cash savings.
+A project manager must distinguish between:
+1.	Cash savings: Actual reduction in expenditure.
+2.	Cost avoidance: Expenditure that would otherwise have occurred.
+3.	Capacity release: Employee time made available for other work.
+4.	Revenue improvement: Additional revenue attributable to the initiative.
+5.	Risk reduction: Reduced probability or impact of losses.
+This distinction is essential for credible ROI reporting.
+________________________________________
+6. Defining Measurable Benefits Before Implementation
+A business case should not wait until implementation is complete to decide how success will be measured.
+Benefits should be defined before the project begins.
+This creates a connection between the business problem, solution design, delivery activities, acceptance criteria and post-implementation evaluation.
+6.1 Build a benefits register
+A benefits register should capture the following information.
+Field	Purpose
+Benefit ID	Unique reference
+Benefit Description	What improvement is expected?
+Baseline	Current performance
+Target	Expected future performance
+Measurement Method	How will the benefit be measured?
+Data Source	Where will evidence come from?
+Benefit Owner	Who is accountable for achieving it?
+Target Date	When should the benefit be achieved?
+Dependencies	What must happen for the benefit to materialise?
+Review Frequency	How often will progress be assessed?
+Actual Result	What has been achieved?
+Benefit Status	Not started, on track, at risk or achieved
+6.2 Example AI benefits register
+Benefit	Baseline	Target	Measurement
+Average handling time	12 minutes	9 minutes	Customer support system
+Manual research effort	65% of enquiries	35%	Workflow analytics
+First-contact resolution	70%	80%	CRM records
+Customer satisfaction	82%	86%	Customer survey
+Rework rate	10%	6%	Quality monitoring
+Cost per enquiry	₹60	₹48	Finance and operational records
+All figures are illustrative.
+The target should be validated through process analysis and pilot evidence rather than selected arbitrarily.
+6.3 Assign a benefit owner
+The project manager may coordinate the delivery of the AI solution, but the business owner must take responsibility for achieving the operational benefits.
+For example:
+•	The project manager is responsible for coordinating delivery.
+•	The AI product owner manages solution performance and lifecycle.
+•	The customer support operations head owns the process outcome.
+•	Finance validates the financial benefits.
+•	The PMO tracks progress against the approved benefits plan.
+This avoids a common problem: the project is delivered, the project team moves on and nobody owns the benefits.
+________________________________________
+7. Pilot vs Production: When Should an Enterprise Invest Further?
+An AI pilot is an investment decision under uncertainty.
+Its purpose is to test assumptions and reduce uncertainty before committing to a larger deployment.
+However, a successful pilot should not automatically receive production funding.
+The pilot may work in a controlled environment but fail when exposed to:
+•	Larger data volumes.
+•	Complex enterprise integrations.
+•	Real user behaviour.
+•	Multiple languages.
+•	Unstructured or incomplete information.
+•	Security and privacy requirements.
+•	High availability expectations.
+•	Operating cost constraints.
+•	Continuous maintenance requirements.
+The organisation needs formal stage gates between experimentation and scale.
+7.1 A five-stage AI investment lifecycle
+Stage	Objective	Investment Decision
+1. Discovery	Identify the business problem and potential AI use case	Is the problem worth investigating?
+2. Proof of Concept	Test technical feasibility	Can the proposed approach work?
+3. Pilot	Validate performance in a controlled real-world setting	Does it work for intended users and workflows?
+4. Production	Build, integrate and operate the solution at scale	Is it safe, reliable and economically justified?
+5. Scale and Optimise	Expand adoption and improve performance	Does additional investment create further value?
+Each stage should have entry and exit criteria.
+7.2 Stage-gate questions
+Gate 1: Discovery to PoC
+•	Is the business problem clearly defined?
+•	Is AI a suitable solution?
+•	Is the data available?
+•	Is there a credible value hypothesis?
+•	Are major risks understood?
+Gate 2: PoC to Pilot
+•	Does the solution perform technically?
+•	Is output quality acceptable?
+•	Are the assumptions supported by evidence?
+•	Is the use case worth testing with real users?
+Gate 3: Pilot to Production
+•	Is there measurable improvement against the baseline?
+•	Is the business case still attractive?
+•	Are operating costs understood?
+•	Are security and governance controls in place?
+•	Is there an accountable process owner?
+•	Are users prepared to adopt the solution?
+•	Is operational support available?
+Gate 4: Production to Scale
+•	Is the solution delivering sustained benefits?
+•	Is performance consistent across user groups?
+•	Are error and exception rates acceptable?
+•	Can the solution scale economically?
+•	Does the next expansion have a justified business case?
+A project should be allowed to stop at any gate.
+Stopping an unsuccessful pilot is not necessarily a project failure. It may be evidence of good investment governance because the organisation has avoided committing larger amounts of money to a weak business case.
+________________________________________
+8. The Hidden Costs of Moving from Pilot to Production
+One reason AI pilots struggle to become production solutions is that the pilot often excludes important enterprise costs.
+A demonstration may use a small dataset, limited users and a controlled environment.
+Production requires a different level of engineering and operational maturity.
+Common production costs
+1. Data and integration
+Connecting AI to CRM, ERP, billing, ticketing, document repositories and other enterprise systems can require substantial effort.
+2. Security and privacy
+The organisation must establish identity, permissions, data protection, access controls and security testing.
+3. Reliability and performance
+Production solutions need to handle failures, increased demand, latency, service availability and recovery.
+4. Human oversight
+Employees may need to review AI outputs, approve decisions, resolve exceptions and handle complex situations.
+5. Change management
+People need training, revised operating procedures and support during adoption.
+6. Ongoing AI operations
+Models, prompts, knowledge sources, integrations and workflows require monitoring and maintenance.
+7. Governance and compliance
+Documentation, audit evidence, model evaluation and periodic reviews may create additional costs.
+The project manager should include these elements in the production business case rather than treating them as unexpected post-pilot expenses.
+________________________________________
+9. Measuring AI Benefits Beyond Financial ROI
+Financial return is important, but it is not the only dimension of AI value.
+Some initiatives improve decision quality, operational resilience, customer experience or employee capability.
+These outcomes may be strategically important even when they are difficult to convert into immediate cash savings.
+A balanced benefits framework should include multiple dimensions.
+Dimension	Example KPI
+Financial	Operating cost reduction, revenue growth, payback, NPV
+Productivity	Time saved, throughput, work completed per employee
+Quality	Error rate, rework, accuracy, consistency
+Customer	Satisfaction, resolution time, retention
+Operational	Availability, cycle time, backlog, service reliability
+Risk	Incident reduction, control effectiveness, compliance exceptions
+Adoption	Active usage, workflow adoption, employee confidence
+Strategic	Faster innovation, improved scalability, decision quality
+9.1 AI quality must be included in the benefits calculation
+A solution may reduce processing time but increase errors.
+For example:
+An AI document-processing system reduces average processing time by 40%, but the error rate increases from 2% to 8%.
+If employees must manually correct the additional errors, the apparent productivity improvement may be misleading.
+The business case should therefore measure both speed and quality.
+A good AI solution improves the overall process, not just one isolated task.
+9.2 Define guardrail metrics
+For every productivity or financial target, identify a measure that prevents unintended consequences.
+Examples:
+•	Reduce handling time without reducing customer satisfaction.
+•	Increase automated processing without increasing material errors.
+•	Improve developer productivity without increasing escaped defects.
+•	Reduce manual effort without creating excessive human-review workload.
+•	Increase AI usage without breaching security or privacy requirements.
+These guardrails help ensure that the organisation is not optimising one KPI at the expense of overall business performance.
+________________________________________
+10. Illustrative Case Study: AI-Enabled Telecom Network Operations
+The following hypothetical case study demonstrates how an enterprise could evaluate AI investment through measurable business outcomes.
+It is an illustrative portfolio scenario, not a claim of an actual deployment.
+10.1 Business background
+A telecom operator manages a complex network environment involving:
+•	4G and 5G network functions.
+•	RAN infrastructure.
+•	Transport networks.
+•	5G Core.
+•	EMS/NMS platforms.
+•	Multiple vendors.
+•	Network operations teams.
+•	Customer-impacting service incidents.
+The Network Operations Centre (NOC) receives a large volume of alarms and incidents.
+Engineers spend considerable time correlating alerts, searching historical records, reviewing network logs and preparing incident summaries.
+The operator proposes an AI-powered Network Operations Assistant.
+Business problem
+The existing incident investigation process is time-consuming and heavily dependent on individual engineer experience.
+The organisation wants to:
+•	Reduce manual investigation effort.
+•	Improve incident prioritisation.
+•	Accelerate root-cause investigation.
+•	Reduce repeat incidents.
+•	Improve operational visibility.
+•	Support engineers with relevant historical knowledge.
+10.2 Proposed AI solution
+The proposed solution includes:
+•	AI-based alert summarisation.
+•	Knowledge retrieval from approved network documentation.
+•	Historical incident analysis.
+•	Suggested troubleshooting steps.
+•	Similar-incident identification.
+•	Draft incident reports.
+•	Human-reviewed recommendations.
+The solution does not independently execute high-impact network configuration changes.
+Those remain within approved network change-management and operational authorisation processes.
+10.3 Illustrative project investment
+Investment Component	Cost
+AI platform and infrastructure	₹35 lakh
+Data integration and preparation	₹20 lakh
+AI application development	₹25 lakh
+Network system integration	₹15 lakh
+Security and testing	₹10 lakh
+Training and change management	₹5 lakh
+Initial investment	₹110 lakh
+Illustrative annual operating cost: ₹30 lakh.
+10.4 Illustrative annual benefits
+Benefit	Estimated Annual Value
+Reduced external support and overtime costs	₹30 lakh
+Avoided additional operational hiring	₹25 lakh
+Reduced repeat investigation and rework costs	₹20 lakh
+Reduced operational disruption costs attributable to faster diagnosis	₹35 lakh
+Total estimated annual benefits	₹110 lakh
+These are hypothetical estimates and would require validation by Finance and Network Operations.
+The organisation must avoid counting the same benefit twice. For example, if reduced incident investigation time already contributes to avoided hiring, it should not also be counted as a separate full labour saving.
+10.5 Illustrative ROI assessment
+Annual net operating benefit:
+₹110 lakh − ₹30 lakh = ₹80 lakh.
+Simplified payback period:
+₹110 lakh ÷ ₹80 lakh = 1.375 years, or approximately 16.5 months.
+The simplified first-year ROI, including initial investment and annual operating cost, is:
+[
+\text{ROI} =
+\frac{₹110L-₹30L-₹110L}{₹110L}\times100
+]
+[
+= -27.3%
+]
+The first-year position is negative because the initial investment is included.
+Over a three-year period, assuming the same annual benefits and operating costs, the simplified cumulative ROI is:
+[
+\frac{(₹110L\times3)-(₹30L\times3)-₹110L}
+{₹110L}\times100
+]
+[
+= 118.2%
+]
+This is a simplified, undiscounted calculation. It assumes benefits are fully achieved from the first year and remain constant, which is unlikely during a phased rollout. A real business case should model adoption ramp-up, implementation timing, cash flows, taxes where relevant and discounting.
+10.6 Benefits realisation plan
+The project should not stop measuring success at production deployment.
+It should track:
+KPI	Illustrative Baseline	Illustrative Target
+Average incident investigation time	45 minutes	30 minutes
+Manual incident summarisation effort	100% baseline	50% reduction
+Repeat investigation effort	30%	20%
+Engineer adoption	Not applicable	75% of target users
+Recommendation acceptance	Not applicable	80%, subject to quality validation
+Material AI recommendation errors	To be measured	Within approved tolerance
+The targets are illustrative and should be refined using pilot evidence.
+10.7 Post-production review
+At 30, 90 and 180 days after deployment, the project team and business owner should review:
+•	Actual cost versus approved business case.
+•	Engineer adoption.
+•	Investigation time.
+•	Recommendation quality.
+•	Human correction and rejection rates.
+•	Operational impact.
+•	Security and governance exceptions.
+•	Realised financial benefits.
+•	Outstanding improvement actions.
+If the solution improves investigation speed but does not reduce operating costs, the business may still have achieved a capacity or service-quality benefit.
+The key is to report the actual benefit honestly rather than forcing every outcome into a financial savings claim.
+________________________________________
+11. Benefits Realisation: The Work Continues After Go-Live
+One of the most important distinctions in AI project management is the difference between project delivery and benefits realisation.
+Project delivery produces the solution.
+Benefits realisation ensures that the organisation actually gains value from using it.
+An AI solution may be technically complete but still fail to produce expected benefits because:
+•	Employees do not use it.
+•	The underlying process remains unchanged.
+•	Data quality is poor.
+•	Human approval creates excessive delays.
+•	The solution is not integrated into daily operations.
+•	The operating cost is higher than expected.
+•	The original business assumptions are no longer valid.
+This is why the benefits plan must extend beyond project closure.
+11.1 A practical benefits realisation lifecycle
+Stage 1 — Identify
+Define the business problem, expected outcomes and strategic benefits.
+Stage 2 — Quantify
+Establish the baseline, targets, assumptions and measurement methods.
+Stage 3 — Assign
+Name a benefit owner and confirm the required operational responsibilities.
+Stage 4 — Plan
+Build a benefits realisation roadmap alongside the project delivery plan.
+Stage 5 — Deliver
+Implement the AI solution and manage dependencies, risks and change.
+Stage 6 — Adopt
+Ensure that users and business processes actually adopt the solution.
+Stage 7 — Measure
+Compare actual results with the baseline and approved targets.
+Stage 8 — Improve
+Address gaps, refine the solution and identify additional opportunities.
+Stage 9 — Sustain
+Transfer ongoing responsibility to the business and monitor benefits over time.
+This approach is consistent with PMI's Benefits Realization Management Framework, which emphasises identifying, delivering and sustaining benefits aligned with organisational strategy.
+________________________________________
+12. Post-Implementation Reviews: Did the AI Project Deliver What It Promised?
+A post-implementation review (PIR) should be a formal part of the AI project lifecycle.
+It should assess not only whether the technology works but whether the business case remains valid.
+A useful PIR should answer the following questions.
+Business outcomes
+•	Was the original business problem addressed?
+•	Were the expected benefits achieved?
+•	Did the organisation achieve the planned financial return?
+•	Did customer or operational performance improve?
+Technology performance
+•	Is the AI solution reliable?
+•	Are accuracy and quality within approved thresholds?
+•	Are there recurring errors?
+•	Are monitoring and support arrangements effective?
+Adoption
+•	Are employees using the solution?
+•	Has the workflow changed?
+•	Are users satisfied?
+•	Are additional training or process changes needed?
+Financial performance
+•	Was the project delivered within the approved budget?
+•	Are operating costs within forecast?
+•	Are actual benefits aligned with the business case?
+•	Has the payback period changed?
+Governance and risk
+•	Were security and compliance controls effective?
+•	Were incidents handled appropriately?
+•	Were approval and escalation processes followed?
+•	Are there unresolved risks?
+Lessons learned
+•	Which assumptions were correct?
+•	Which assumptions were wrong?
+•	What should be repeated?
+•	What should be avoided in future AI initiatives?
+A PIR should be conducted after enough operational evidence is available. A 30-day review may identify adoption issues, while a 90-day or 180-day review may provide a better understanding of financial and operational benefits.
+Some strategic benefits require longer measurement periods.
+________________________________________
+13. The Role of the Project Manager, PMO and Finance Team
+AI ROI cannot be managed by the technology team alone.
+It requires collaboration between business leadership, project management, finance, operations, technology and risk functions.
+Role	Primary Responsibility
+Executive Sponsor	Confirms strategic alignment and investment priorities
+Business Owner	Owns the business outcome and operational benefits
+Project Manager	Coordinates scope, schedule, cost, delivery, risks and governance
+AI Product Owner	Owns solution capabilities, roadmap and product performance
+AI / Engineering Team	Builds, integrates and evaluates the solution
+Finance Partner	Validates assumptions, costs, savings and financial returns
+Operations Team	Adopts the solution and embeds it into daily processes
+Change Management Lead	Drives employee readiness, communication and adoption
+Risk / Security / Compliance	Reviews relevant risks and controls
+PMO	Tracks portfolio performance, investment gates and benefits reporting
+The project manager's most important contribution
+The project manager must maintain the connection between:
+Business problem → Business case → Delivery scope → Acceptance criteria → Adoption → Measurable benefits.
+If this connection breaks, an organisation may deliver an impressive AI solution without delivering the original business objective.
+________________________________________
+14. AI Portfolio Governance: How Should the PMO Manage Multiple AI Investments?
+As organisations expand AI adoption, they need a portfolio-level view of investments.
+A PMO should not simply maintain a list of AI projects and their status.
+It should help management understand which initiatives are:
+•	Still exploring feasibility.
+•	Ready for pilot.
+•	Ready for production.
+•	Delivering measurable value.
+•	Underperforming.
+•	Requiring additional investment.
+•	Suitable for expansion.
+•	Better stopped or retired.
+14.1 Proposed AI portfolio dashboard
+Portfolio Measure	Management Question
+Total AI investments	How much are we investing?
+Pilots in progress	How much experimentation is taking place?
+Production deployments	How many solutions are operational?
+Pilot-to-production conversion	Are experiments becoming usable capabilities?
+Total implementation cost	What have we spent to build the solutions?
+Annual operating cost	What will it cost to maintain them?
+Forecast benefits	What value do we expect to achieve?
+Realised benefits	What value has actually been delivered?
+ROI / NPV	Are investments economically justified?
+Adoption rate	Are intended users adopting the solutions?
+Risk and compliance status	Are material controls working?
+Benefit owner coverage	Does every major benefit have an accountable owner?
+14.2 Portfolio-level investment decisions
+The PMO and investment committee should periodically decide whether to:
+•	Continue an initiative.
+•	Increase investment.
+•	Change scope.
+•	Improve adoption.
+•	Rework the business case.
+•	Delay deployment.
+•	Stop an underperforming initiative.
+•	Expand a proven use case across the organisation.
+A mature AI portfolio should optimise for value, not the volume of activity.
+________________________________________
+15. Common Mistakes in AI ROI Management
+1. Measuring pilots instead of business outcomes
+Pilot count demonstrates experimentation, not realised value.
+2. Starting with a technology vendor
+Selecting a platform before defining the business problem can create unnecessary investment and weak adoption.
+3. Using unrealistic savings assumptions
+Projected time savings should not automatically be treated as cash savings.
+4. Ignoring operating costs
+Model usage, cloud infrastructure, integration, monitoring, support and human review must be included.
+5. Failing to define a baseline
+Without reliable current-state data, organisations cannot credibly demonstrate improvement.
+6. Measuring benefits only at go-live
+Many benefits appear only after adoption and operational stabilisation.
+7. Ignoring process redesign
+An AI tool may make individual tasks faster while leaving the overall workflow unchanged.
+8. Not assigning benefit owners
+The project manager should not be the only person expected to deliver business benefits after the solution moves into operations.
+9. Overlooking quality and risk
+A faster process that creates more errors or customer complaints may destroy value.
+10. Continuing unsuccessful pilots indefinitely
+Investment decisions should be based on evidence and defined stage gates, not the desire to report that every experiment succeeded.
+________________________________________
+16. A Practical 90-Day Roadmap for Improving AI Investment Governance
+Organisations do not need to redesign their entire AI investment model at once.
+A focused 90-day improvement programme can establish the foundations.
+Days 1–30: Assess the AI Portfolio
+Objective: Understand current AI investments and their business justification.
+Activities:
+•	Inventory ongoing AI initiatives.
+•	Classify pilots, production deployments and experiments.
+•	Identify business sponsors and owners.
+•	Review existing business cases.
+•	Identify missing baselines and benefit measures.
+•	Review total implementation and operating costs.
+•	Identify initiatives without a clear business outcome.
+Deliverables:
+•	AI portfolio register.
+•	Business case assessment.
+•	Initial cost and benefit inventory.
+•	Benefits ownership assessment.
+•	Portfolio risk summary.
+Days 31–60: Establish Value Governance
+Objective: Introduce consistent investment and benefits controls.
+Activities:
+•	Create an AI business case template.
+•	Establish standard ROI and TCO assumptions.
+•	Define benefits measurement rules.
+•	Introduce a benefits register.
+•	Define pilot-to-production stage gates.
+•	Assign benefit owners.
+•	Establish finance validation.
+•	Define post-implementation review requirements.
+Deliverables:
+•	AI investment governance framework.
+•	Business case template.
+•	ROI calculation model.
+•	Benefits realisation plan.
+•	Stage-gate approval framework.
+•	AI portfolio dashboard design.
+Days 61–90: Apply and Review
+Objective: Apply the framework to selected initiatives.
+Activities:
+•	Select high-priority AI use cases.
+•	Validate their business cases.
+•	Compare projected benefits with available evidence.
+•	Review production readiness.
+•	Establish measurement baselines.
+•	Start post-implementation reviews for existing deployments.
+•	Recommend scale, continue, improve or stop decisions.
+Deliverables:
+•	Validated AI investment portfolio.
+•	Updated business cases.
+•	Benefits dashboard.
+•	Pilot-to-production recommendations.
+•	Post-implementation review reports.
+•	Prioritised investment roadmap.
+At the end of 90 days, leadership should have a clearer view of where AI investment is creating value and where further spending needs stronger justification.
+________________________________________
+17. The Future of AI Project Management: From Delivery Metrics to Value Metrics
+AI will increasingly influence how enterprises design processes, allocate resources, manage knowledge and deliver services.
+As this happens, project managers will need to change how they define and report success.
+Traditional project management focuses on:
+•	Scope.
+•	Schedule.
+•	Cost.
+•	Quality.
+•	Risk.
+•	Delivery milestones.
+These remain important. However, AI transformation requires additional questions:
+•	Has the business process improved?
+•	Are employees adopting the solution?
+•	Is the solution producing reliable outcomes?
+•	Is the total cost justified?
+•	Are the benefits being sustained?
+•	Is further investment creating additional value?
+This does not mean project delivery discipline becomes less important.
+It means delivery discipline must be connected to the business outcome.
+The project manager's role will increasingly include:
+•	Challenging weak AI business cases.
+•	Translating business problems into measurable objectives.
+•	Coordinating technology and operational stakeholders.
+•	Managing pilot-to-production investment gates.
+•	Tracking implementation and operating costs.
+•	Ensuring benefit ownership.
+•	Monitoring adoption and quality.
+•	Supporting post-implementation reviews.
+•	Helping leadership make evidence-based investment decisions.
+The PMO must also evolve from reporting project completion to reporting investment performance and benefits realisation.
+________________________________________
+18. Conclusion: Stop Counting AI Pilots. Start Measuring Business Value.
+AI experimentation is necessary. Organisations need to test new capabilities, understand their limitations and identify where AI can create meaningful improvements.
+But experimentation is only the beginning.
+An AI pilot that works technically may still fail commercially. A solution that goes live may still fail operationally. A tool that saves employee time may not reduce costs. A successful deployment may not deliver benefits if employees do not adopt it or if the underlying process remains unchanged.
+This is why AI project ROI must be considered from the beginning.
+The business problem must be clear. Benefits must be measurable. Costs must include the full lifecycle. Pilot-to-production decisions must be evidence-based. Operational ownership must be assigned. Benefits must be reviewed after go-live.
+The project manager's responsibility is to ensure that the organisation does not confuse activity with achievement.
+A successful AI initiative is not the one that produces the most pilots, the most impressive demonstration or the largest number of AI-generated outputs.
+It is the one that solves a meaningful business problem, delivers measurable benefits, justifies its investment and continues creating value after the project team has moved on.
+The next phase of enterprise AI transformation will not be won by organisations that experiment the most.
+It will be won by organisations that convert experimentation into sustained business performance.
+________________________________________
+19. Key Takeaways
+1.	Pilot count is not business value: AI experimentation should be measured separately from production adoption and realised benefits.
+2.	Start with the business problem: Define the operational or commercial challenge before selecting an AI technology.
+3.	Build a credible business case: Include baselines, measurable benefits, total cost of ownership, assumptions and risks.
+4.	Calculate ROI carefully: Distinguish cash savings, cost avoidance, released capacity, revenue improvement and risk reduction.
+5.	Use evidence-based investment gates: A successful PoC or pilot does not automatically justify production investment.
+6.	Assign benefit owners: The business must own outcomes beyond project closure.
+7.	Continue measuring after go-live: Adoption, quality, operating costs and sustained benefits determine whether an AI investment has truly succeeded.
+________________________________________
+20. A Question for Project Management Professionals
+If an organisation launches 20 AI pilots but only two reach production and deliver measurable financial or operational benefits, should that be considered a successful AI transformation?
+Or should success be measured by the value created rather than the number of experiments completed?
+I would be interested in hearing how project managers, PMO leaders and finance teams are measuring AI ROI in their organisations.
+________________________________________
+21. References and Further Reading
+1.	McKinsey — The State of AI in 2025: Agents, Innovation, and Transformation
+https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai-2025
+2.	McKinsey — The Operating Model Advantage: Why AI Winners Are Rewiring Their Organizations
+https://www.mckinsey.com/industries/industrials/our-insights/the-operating-model-advantage-why-ai-winners-are-rewiring-their-organizations
+3.	Project Management Institute — Benefits Realization Management Framework
+https://www.pmi.org/learning/thought-leadership/series/benefits-realization/benefits-realization-management-framework
+4.	Project Management Institute — Delivering Project Benefits: A Practical Plan for Success
+https://www.pmi.org/learning/library/delivering-project-benefits-model-overview-6904
+5.	Project Management Institute — Beyond Project Success: Benefits Realization Opportunities and Challenges
+https://www.pmi.org/learning/library/success-benefits-realization-opportunities-challenges-9272
+6.	NIST — Artificial Intelligence Risk Management Framework (AI RMF 1.0)
+https://www.nist.gov/itl/ai-risk-management-framework
+7.	NIST — AI RMF Core: Measure
+https://airc.nist.gov/airmf-resources/airmf/5-sec-core/
+8.	Project Management Institute — Benefits Realization Management: A Practice Guide
+https://www.pmi.org/standards/benefits-realization
+________________________________________
+22. About the Author
+Pradeep Dhote
+Project Management & AI / Digital Transformation Professional
+Interested in the intersection of project management, AI-driven transformation, enterprise technology, telecom innovation, business value and delivery governance.
+This article is part of the Project Management & AI Transformation thought-leadership series.
+© 2026 Pradeep Dhote. All rights reserved.
+Disclaimer: All financial figures, ROI calculations, business scenarios and performance targets in this article are illustrative examples for educational and professional discussion. They do not represent actual client results or guaranteed returns. Actual business cases should be validated using organisation-specific data, finance-approved assumptions and appropriate risk assessments

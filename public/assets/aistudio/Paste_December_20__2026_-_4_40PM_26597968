@@ -1,0 +1,732 @@
+The Human + AI Workforce: How Project Managers Should Prepare Teams for the Next Operating Model
+Redesigning Roles, Developing New Skills and Building Effective Human–AI Collaboration Across the Enterprise
+________________________________________
+Article Information & Document Control
+Field	Details
+Article Series	Project Management & AI Transformation
+Article ID	PM-WORKFORCE-026
+Category	AI Transformation	Workforce Strategy	Project Leadership	Organisational Change
+Author	Pradeep Dhote			
+Professional Role	Project Management & AI / Digital Transformation Professional			
+Version	1.0			
+Status	Portfolio Publication Draft			
+Publication Date	20 December 2026			
+Estimated Reading Time	18–22 minutes			
+Target Audience	Project Managers, Programme Managers, PMO Leaders, HR Leaders, CIOs, CTOs, AI Leaders, Operations Managers and Business Transformation Professionals			
+Keywords	Human-AI Collaboration, AI Workforce, Workforce Transformation, Reskilling, AI Adoption, Job Redesign, Change Management, Future of Work, Skills Development, Project Management			
+________________________________________
+1. Introduction: The Organisation Has Introduced AI. Has the Workforce Changed?
+Imagine an enterprise that has recently introduced AI across several departments.
+The customer service team uses AI to summarise conversations and prepare responses. The finance team uses AI to extract invoice information and identify anomalies. The HR department uses AI to support recruitment administration. The IT operations team uses AI to analyse alerts, summarise incidents and recommend corrective actions.
+The organisation reports improved productivity.
+However, a different set of questions begins to emerge:
+•	If AI prepares the first draft, who validates the final output?
+•	If AI analyses incidents, who decides which issue requires escalation?
+•	If AI automates repetitive activities, what should employees focus on?
+•	Which existing roles need new skills?
+•	Will employees have opportunities to move into higher-value responsibilities?
+•	Who is accountable when an AI-supported decision is incorrect?
+•	How should managers measure individual and team performance when AI performs part of the work?
+These questions reveal a challenge that many AI transformation programmes underestimate.
+Introducing AI into an organisation is not the same as transforming the way its workforce operates.
+An organisation may purchase AI tools, provide licences to employees and conduct introductory training. But if job responsibilities, workflows, performance measures and management practices remain unchanged, the organisation may capture only a fraction of the potential benefits.
+The World Economic Forum's Future of Jobs research highlights the importance of reskilling, workforce adaptation and changing skill requirements as technology reshapes work. Its 2025 report identifies skills gaps as a significant barrier to AI adoption.
+Microsoft's 2026 Work Trend Index also emphasises the need for organisations to redesign work and rethink how employees, leaders and AI agents collaborate.
+The message is increasingly clear:
+The next stage of AI transformation is not just about making employees more productive. It is about redesigning work so that people and AI can contribute effectively together.
+For project managers, this introduces a new dimension of programme delivery: workforce transformation.
+This article examines how project managers can assess workforce impact, allocate tasks between humans and AI, develop new capabilities, manage resistance and redesign team responsibilities.
+2. From Traditional Teams to Human–AI Teams
+Traditional organisational structures are built around human roles.
+A team has a manager, specialists, analysts, coordinators and operational employees. Each role has defined responsibilities, skills, performance expectations and reporting relationships.
+AI introduces another capability into this environment.
+It can analyse information, generate content, classify records, identify patterns, prepare recommendations, interact with systems and execute selected workflows under defined permissions.
+AI agents may also perform sequences of tasks rather than responding to individual requests.
+This changes how work can be organised.
+Consider a traditional procurement process:
+1.	An employee receives a purchase request.
+2.	The employee checks the required information.
+3.	The employee verifies supplier details.
+4.	The employee checks procurement policy.
+5.	The employee prepares the approval package.
+6.	A manager reviews and approves the request.
+7.	The procurement team creates the purchase order.
+An AI-enabled workflow may perform several preparation and validation activities automatically.
+However, supplier exceptions, commercial decisions, policy interpretation and approval authority may still require human involvement.
+The process is therefore not simply a matter of replacing employees with AI.
+It is a matter of redesigning the workflow.
+2.1 Traditional workforce versus human–AI workforce
+Dimension	Traditional operating model	Human–AI operating model
+Task execution	Primarily human-driven	Shared between employees and AI
+Information processing	Manual research and analysis	AI-assisted retrieval and analysis
+Reporting	Manually prepared reports	AI-generated drafts and automated reporting
+Decision support	Human analysis using available information	AI-supported recommendations with human judgement
+Work allocation	Based mainly on job descriptions	Based on skills, task suitability and workflow design
+Quality control	Human review and standard checks	AI validation plus human oversight where required
+Skills	Functional and domain expertise	Domain expertise plus AI literacy and critical evaluation
+Management	Supervision of employees and processes	Management of people, AI-enabled workflows and outcomes
+The human–AI model does not mean that every organisation must introduce autonomous agents.
+Some workflows may use simple AI assistants. Others may use automated classification, predictive models or AI agents capable of performing controlled tasks.
+The appropriate model depends on the business process, risk, technology maturity and required level of human control.
+3. Human Versus AI: How Should Work Be Allocated?
+One of the first responsibilities of a project manager in workforce transformation is to understand which tasks are suitable for AI and which require human ownership.
+This should be done at the task level, not simply by looking at job titles.
+A job may contain dozens of activities. Some may be suitable for automation, some may benefit from AI assistance, and others may remain predominantly human-led.
+For example, a project manager's role includes preparing meeting summaries, analysing project risks, negotiating with stakeholders, making delivery decisions and managing conflicts.
+AI may help with meeting summaries and risk analysis, but stakeholder negotiation and accountability remain human responsibilities.
+3.1 A practical task allocation framework
+A useful starting point is to classify activities into four categories.
+Category 1: AI-led tasks
+Activities that are repetitive, rules-based or sufficiently well-defined for automation, subject to appropriate controls.
+Examples:
+•	Document classification.
+•	Routine data extraction.
+•	Duplicate-record identification.
+•	Basic report generation.
+•	Standard data validation.
+•	Automated notification and workflow routing.
+Category 2: AI-assisted tasks
+Activities where AI prepares information, recommendations or drafts, but a person validates the output.
+Examples:
+•	Financial analysis.
+•	Project risk identification.
+•	Customer response preparation.
+•	Technical documentation.
+•	Incident summarisation.
+•	Forecasting and trend analysis.
+Category 3: Human-led tasks
+Activities that depend heavily on context, judgement, relationships, accountability or complex trade-offs.
+Examples:
+•	Strategic decisions.
+•	Stakeholder negotiations.
+•	Conflict resolution.
+•	Leadership and coaching.
+•	Sensitive employee discussions.
+•	Approval of high-impact business decisions.
+Category 4: Human-controlled AI execution
+Activities where an AI system can perform an action, but only within clearly defined permissions, limits and approval conditions.
+Examples:
+•	Creating a purchase request within an approved threshold.
+•	Raising an incident ticket.
+•	Initiating a standard service workflow.
+•	Preparing a deployment request for human approval.
+•	Updating a controlled system after validation.
+This fourth category is particularly important as organisations move from AI assistants to agentic workflows.
+3.2 Example: Human and AI task allocation
+Business activity	AI contribution	Human contribution
+Meeting management	Transcription, summary and action extraction	Validate actions and resolve disagreements
+Project reporting	Consolidate data and prepare status drafts	Validate progress and communicate implications
+Customer service	Retrieve information and draft responses	Handle sensitive cases and exceptions
+Recruitment administration	Organise applications and summarise qualifications	Assess suitability, fairness and final selection
+Financial analysis	Identify patterns and prepare forecasts	Review assumptions and approve decisions
+IT operations	Correlate alerts and suggest probable causes	Validate diagnosis and authorise high-impact actions
+Procurement	Check completeness and flag policy exceptions	Negotiate, approve and manage supplier relationships
+Software development	Generate code suggestions and tests	Design, review, validate and take responsibility for releases
+The allocation should be based on the actual capabilities and limitations of the AI system.
+A task should not be automated simply because a tool can produce an output.
+The organisation must also assess the cost of errors, the need for explainability, information sensitivity, regulatory obligations and the consequences of an incorrect action.
+3.3 A simple decision framework
+Before allocating a task to AI, the project team should ask:
+1.	Is the task sufficiently structured and repeatable?
+2.	Is the required information available and reliable?
+3.	Can the AI output be evaluated against clear quality criteria?
+4.	What happens if the AI produces an incorrect result?
+5.	Does the task require human judgement or formal authority?
+6.	Is the action reversible?
+7.	What level of human approval is necessary?
+8.	Can the organisation monitor performance and detect failures?
+For low-risk activities, automation may be appropriate with periodic monitoring.
+For higher-risk activities, human review or explicit approval may be necessary.
+The objective is not maximum automation. It is the most effective and responsible allocation of work.
+4. Workforce Impact Assessment: Understand What Will Change Before Implementing AI
+One of the biggest mistakes in AI transformation is introducing technology before understanding its impact on employees and business operations.
+A programme may have a detailed technical implementation plan but no clear answer to these questions:
+•	Which teams will experience changes?
+•	Which tasks will be automated?
+•	Which roles will be redesigned?
+•	Which skills will become more important?
+•	Which employees require reskilling?
+•	Which new responsibilities will be introduced?
+•	How will performance expectations change?
+A workforce impact assessment should therefore be an early programme deliverable.
+4.1 What should a workforce impact assessment cover?
+Assessment dimension	Questions to investigate
+Current workforce	Which teams and roles perform the activities today?
+Task composition	What proportion of work is repetitive, analytical, decision-based or relationship-driven?
+AI suitability	Which tasks can be automated, assisted or left human-led?
+Role impact	How will responsibilities change within each job?
+Skills gap	What capabilities are missing?
+Training requirements	What learning is required for each employee group?
+Capacity impact	Will AI reduce workload, increase output or create new responsibilities?
+Organisational impact	Are reporting lines, team structures or job descriptions affected?
+Employee impact	What concerns, risks and support needs are likely?
+Performance impact	How should productivity and quality be measured?
+4.2 Example: Workforce impact assessment
+Consider a customer support team with 100 employees.
+The organisation introduces an AI assistant to help with knowledge retrieval, case summaries and response preparation.
+The assessment identifies:
+Current activity	Current effort	Expected AI impact	Future human responsibility
+Searching knowledge articles	High	AI-assisted retrieval	Validate relevance and accuracy
+Preparing standard responses	High	AI-generated drafts	Review and personalise responses
+Case categorisation	Medium	Automated classification	Resolve exceptions
+Complex complaint handling	High	AI-supported context summary	Investigation and customer resolution
+Customer relationship management	High	Limited assistance	Human ownership
+Quality reporting	Medium	Automated analysis	Interpret results and improve service
+The organisation should not immediately assume that 100 employees can be reduced to a smaller team.
+Instead, it should assess:
+•	Whether increased case-handling capacity can reduce backlogs.
+•	Whether employees can handle more complex customer issues.
+•	Whether service quality can improve.
+•	Whether additional services can be offered.
+•	Whether employees need different skills.
+•	Whether staffing requirements change after actual performance is measured.
+The impact on headcount, job design and capacity should be assessed using evidence, not assumed productivity gains.
+4.3 Build a workforce impact register
+A workforce impact register can help the programme track changes across departments.
+Field	Description
+Department	Business unit affected
+Role	Job or role category
+Current responsibilities	Activities performed today
+AI-enabled changes	Activities automated or assisted
+New responsibilities	Tasks employees will perform in future
+Skills gap	Capabilities that need development
+Training requirement	Learning intervention
+Impact level	Low, medium or high
+Employee concerns	Potential adoption or workforce issues
+Business owner	Accountable department lead
+Action plan	Reskilling, role redesign or transition activity
+Status	Planned, in progress or completed
+This register should be reviewed regularly by the programme team, business leaders and HR.
+5. Reskilling and Capability Development: Preparing Employees for the Next Operating Model
+Providing access to AI tools does not automatically create an AI-capable workforce.
+Employees need to understand how to use AI effectively, assess its limitations, protect information and apply their professional judgement.
+Training must therefore go beyond basic prompting.
+An employee who knows how to ask an AI assistant a question may still lack the skills to validate the response, identify missing context or determine whether the output is suitable for business use.
+The objective should be to build role-specific AI capability.
+5.1 Five capability areas for the human–AI workforce
+1. AI literacy
+Employees should understand:
+•	What AI systems can and cannot do.
+•	The difference between generative AI, predictive AI and AI agents.
+•	Why AI outputs may be incorrect.
+•	How to provide appropriate context.
+•	When human review is required.
+2. Data and information literacy
+Employees should be able to:
+•	Interpret information and business data.
+•	Identify unreliable or incomplete inputs.
+•	Understand data privacy and confidentiality.
+•	Validate AI-generated analysis.
+•	Recognise information quality problems.
+3. Critical thinking and judgement
+Employees need to develop the ability to:
+•	Challenge AI recommendations.
+•	Evaluate evidence.
+•	Recognise assumptions and bias.
+•	Compare alternative solutions.
+•	Make decisions under uncertainty.
+4. Collaboration and communication
+As AI handles more routine work, human collaboration becomes increasingly important.
+Employees need skills in:
+•	Stakeholder management.
+•	Negotiation.
+•	Cross-functional teamwork.
+•	Problem-solving.
+•	Coaching and knowledge sharing.
+5. AI workflow and governance skills
+Selected employees will need to understand:
+•	How AI-enabled workflows operate.
+•	How to validate AI outputs.
+•	How to escalate exceptions.
+•	How to monitor automated processes.
+•	How to manage permissions and approvals.
+•	How to document and report AI-related issues.
+5.2 Role-based capability development
+Training should be different for different employee groups.
+Employee group	Capability to develop	Example learning activity
+Project Managers	AI-assisted planning, reporting, risk analysis and governance	Build an AI-supported project reporting workflow
+Business Analysts	AI-assisted requirements analysis and process mapping	Compare AI-generated requirements against stakeholder needs
+Developers	AI-assisted coding, testing and secure development	Review and validate AI-generated code
+Operations Teams	AI-assisted monitoring and exception management	Analyse incident summaries and validate recommendations
+Customer Service	AI-supported knowledge retrieval and response preparation	Practice reviewing AI-generated customer responses
+HR Teams	Responsible AI use in workforce processes	Review fairness, privacy and human decision controls
+Managers	Workflow redesign, capability planning and performance management	Redesign a team process using AI
+Senior Leaders	AI strategy, risk ownership and investment decisions	Evaluate AI transformation business cases
+5.3 A practical learning pathway
+An enterprise can structure workforce development into four levels.
+Level 1: AI awareness
+For all employees.
+Topics:
+•	AI fundamentals.
+•	Approved tools.
+•	Responsible usage.
+•	Data protection.
+•	Common AI limitations.
+Level 2: AI-enabled productivity
+For employees using AI in daily work.
+Topics:
+•	Prompting and context management.
+•	Document and data analysis.
+•	AI-assisted communication.
+•	Output validation.
+•	Workflow integration.
+Level 3: AI workflow specialists
+For employees who redesign or operate AI-enabled processes.
+Topics:
+•	Process automation.
+•	Agent workflow design.
+•	Human approval controls.
+•	Exception management.
+•	AI evaluation and monitoring.
+Level 4: AI leadership and governance
+For managers, programme leaders and senior specialists.
+Topics:
+•	AI operating models.
+•	Workforce impact.
+•	Investment decisions.
+•	Risk governance.
+•	Organisational change.
+•	Benefits realisation.
+The organisation should also measure whether employees can apply these capabilities in actual work. Training attendance alone is not evidence of readiness.
+6. Redesigning Team Responsibilities: From Job Descriptions to Workflows
+Many organisations introduce AI while retaining the same job descriptions, approval structures and operating procedures.
+This creates a mismatch.
+Employees may have AI tools available, but their responsibilities still require them to perform tasks manually or duplicate AI-generated work.
+For example, an analyst may use AI to prepare a report but still be required to collect and consolidate all source information manually because the process has not been redesigned.
+The result is additional work rather than productivity improvement.
+A better approach is to redesign the workflow first.
+6.1 Start with the process, not the job title
+Consider a traditional project reporting process.
+Current workflow:
+1.	Project teams update multiple spreadsheets.
+2.	PMO analysts consolidate information.
+3.	The PMO prepares a status report.
+4.	Project managers review and correct the report.
+5.	The programme manager prepares an executive summary.
+6.	Senior management reviews the report during a meeting.
+An AI-enabled workflow could look different:
+1.	Project teams update a controlled source of delivery information.
+2.	Automated integrations consolidate relevant data.
+3.	AI identifies missing updates, unusual changes and potential risks.
+4.	AI prepares a draft status narrative.
+5.	The project manager validates progress, exceptions and recommendations.
+6.	The PMO checks consistency and governance compliance.
+7.	The programme manager presents decisions and escalations.
+The technology changes the workflow, but it does not remove the need for accountable project leadership.
+6.2 Before-and-after team responsibility matrix
+Responsibility	Traditional owner	Human–AI operating model
+Data consolidation	PMO analyst	Automated integration with PMO oversight
+Draft report preparation	PMO analyst	AI-assisted
+Data accuracy	Project team / PMO	Project team and source owners remain accountable
+Risk identification	Project manager	AI-assisted identification and human assessment
+Risk ownership	Project manager / risk owner	Remains with accountable human owners
+Executive communication	Programme manager	Programme manager using AI-supported insights
+Governance decisions	Steering committee	Remains with authorised decision-makers
+The aim is to remove unnecessary manual effort while strengthening accountability.
+6.3 Define new responsibilities
+Human–AI teams may require responsibilities that were not clearly defined in traditional operating models.
+Examples include:
+•	AI workflow owner.
+•	AI product owner.
+•	AI operations specialist.
+•	AI quality evaluator.
+•	Data steward.
+•	Human-in-the-loop reviewer.
+•	AI risk and governance specialist.
+•	Agent operations coordinator.
+Not every organisation needs a separate job title for each responsibility.
+Some may be assigned to existing roles, while others may require dedicated positions as AI adoption expands.
+The important point is that responsibility must be explicit.
+7. Managing Resistance to AI Adoption
+Workforce transformation is not only a technology challenge.
+It is also a human and organisational change challenge.
+Employees may have legitimate concerns about AI adoption.
+Some worry about job security. Others fear that their existing skills will become less valuable. Some may distrust AI outputs or believe that management is using AI primarily to reduce headcount.
+There may also be concerns about surveillance, performance measurement, workload and loss of professional autonomy.
+Ignoring these concerns can undermine adoption.
+7.1 Why employees resist AI adoption
+Employee concern	What may be behind it	Project management response
+"AI will replace my job"	Uncertainty about employment	Explain the workforce strategy honestly and provide transition support
+"AI cannot do my work correctly"	Concerns about accuracy and context	Demonstrate real use cases and limitations
+"I do not know how to use these tools"	Skills gap or lack of confidence	Provide role-specific learning and practice
+"AI creates more work for me"	Poor workflow design	Measure end-to-end workload and redesign processes
+"Management will monitor everything I do"	Privacy and trust concerns	Explain data usage and monitoring policies transparently
+"My experience is being ignored"	Lack of employee involvement	Involve domain experts in design and evaluation
+"The system makes mistakes"	Lack of trust and control	Establish validation, feedback and escalation processes
+7.2 A practical change management approach
+Step 1: Explain the business reason
+Employees need to understand why the organisation is introducing AI.
+Is the objective to reduce manual work, improve customer experience, increase operational efficiency, strengthen decision-making or introduce new services?
+The reason should be clear.
+Step 2: Involve employees early
+Employees understand how work actually happens.
+They can identify exceptions, undocumented processes and operational risks that may not appear in formal process documentation.
+Involve them in workflow discovery and pilot design.
+Step 3: Demonstrate practical value
+Instead of generic AI presentations, demonstrate how AI can reduce a specific repetitive activity or improve an existing workflow.
+Step 4: Provide training and support
+Give employees opportunities to experiment in approved environments, receive coaching and raise concerns.
+Step 5: Establish feedback mechanisms
+Collect feedback on output quality, workflow problems, adoption barriers and unintended consequences.
+Step 6: Recognise new capabilities
+Recognise employees who develop useful AI-enabled processes, share knowledge or help their colleagues adapt.
+7.3 Use change champions
+A change champion network can support adoption across departments.
+These employees help:
+•	Demonstrate approved AI tools.
+•	Share practical examples.
+•	Collect feedback.
+•	Identify training needs.
+•	Support colleagues.
+•	Escalate adoption barriers.
+•	Promote responsible AI practices.
+Change champions should not replace formal project ownership or security governance. They support the programme by connecting central transformation teams with everyday business operations.
+8. Measuring Productivity Without Creating the Wrong Incentives
+One of the biggest risks in AI workforce transformation is measuring success using only the number of tasks automated or hours saved.
+For example, an AI assistant may reduce the time needed to prepare a report from four hours to one hour.
+That appears to create three hours of productivity improvement.
+But what happens next?
+•	Is the employee now completing more valuable analysis?
+•	Is the time being used to improve customer service?
+•	Has report quality improved?
+•	Has the workload simply increased?
+•	Is the employee still required to verify every output?
+•	Has the organisation realised any measurable business benefit?
+Productivity measurement must consider the entire process.
+8.1 Five dimensions of workforce performance
+Dimension	Example metric	What it measures
+Efficiency	Time per completed task	Reduction in effort
+Quality	Error and rework rate	Accuracy and consistency
+Adoption	Percentage of eligible employees actively using approved AI	Actual usage
+Capability	Percentage of employees meeting role-specific AI competency standards	Workforce readiness
+Business value	Customer satisfaction, process cycle time or cost improvement	Operational impact
+8.2 Example: Measuring AI-enabled productivity
+Consider a hypothetical finance team processing 1,000 invoices per month.
+Before AI adoption:
+•	Average processing time: 12 minutes per invoice.
+•	Manual exception handling: 20% of invoices.
+•	Processing errors: 5%.
+•	Monthly total processing effort: 200 hours.
+After AI adoption:
+•	Average processing time for standard invoices: 5 minutes.
+•	Manual exception handling: 15%.
+•	Processing errors: 3%.
+•	Monthly processing effort: 100 hours.
+The illustrative outcome is:
+Metric	Before AI	After AI
+Average processing time for standard invoices	12 minutes	5 minutes
+Manual exception rate	20%	15%
+Error rate	5%	3%
+Monthly processing effort	200 hours	100 hours
+The reduction in effort is approximately 50%.
+However, the organisation must also account for AI platform costs, exception handling, human review, ongoing monitoring and training.
+The project should determine how the released capacity will be used.
+Possible outcomes include:
+•	Processing a higher volume of invoices.
+•	Improving supplier query resolution.
+•	Reducing the backlog.
+•	Reallocating employees to financial analysis.
+•	Improving financial control and reconciliation.
+Released capacity is not automatically a realised financial saving.
+A business benefit is realised only when the organisation can demonstrate an actual improvement against an agreed baseline.
+9. Illustrative Case Study: Human–AI Workforce Transformation in a Telecom Network Operations Centre
+The following scenario, organisation, workforce numbers, timeline, targets and business outcomes are hypothetical. They are intended to demonstrate project management practices and do not represent an actual deployment.
+9.1 Business situation
+A telecom operator plans to modernise its Network Operations Centre (NOC) using AI.
+The existing operations team handles:
+•	Network alarm monitoring.
+•	Incident classification.
+•	Ticket creation.
+•	Initial fault investigation.
+•	Incident escalation.
+•	Daily reporting.
+•	Root-cause analysis support.
+•	Coordination with field engineers and vendors.
+The operator wants to introduce an AI-enabled NOC assistant that can:
+•	Correlate related alarms.
+•	Summarise incidents.
+•	Retrieve relevant troubleshooting procedures.
+•	Suggest probable causes.
+•	Draft incident tickets.
+•	Recommend escalation paths.
+•	Prepare operational reports.
+The technology team begins solution development.
+However, the programme sponsor identifies a larger question:
+How will the responsibilities of the NOC workforce change when AI begins performing part of the operational workload?
+The organisation establishes a dedicated workforce transformation workstream.
+9.2 Current operating model
+For this hypothetical example, the NOC has 60 employees across monitoring, incident management, technical support and reporting.
+The current process includes significant manual activity.
+Activity	Current operating approach
+Alarm monitoring	Engineers monitor multiple dashboards
+Alarm correlation	Engineers manually investigate related alarms
+Ticket creation	Tickets created through operational tools
+Incident summarisation	Manually prepared by engineers
+Troubleshooting	Engineers search knowledge repositories
+Escalation	Based on severity, experience and operational procedures
+Reporting	Shift and daily reports prepared manually
+9.3 Proposed human–AI operating model
+Activity	AI responsibility	Human responsibility
+Alarm correlation	Identify related alarm patterns	Validate high-impact correlations
+Incident summary	Prepare initial incident summary	Confirm technical accuracy
+Knowledge retrieval	Retrieve relevant troubleshooting procedures	Interpret and apply procedures
+Ticket creation	Draft and populate standard ticket fields	Review exceptions and validate critical information
+Root-cause support	Suggest possible causes	Perform technical diagnosis
+Escalation	Recommend priority and escalation path	Authorise critical escalation
+Reporting	Prepare operational report drafts	Review performance and communicate decisions
+Network changes	No unrestricted execution	Authorised engineering approval and controlled execution
+The AI assistant is initially deployed in a recommendation and support role.
+It is not given unrestricted authority to make production network changes.
+This is a deliberate operating model decision based on operational risk.
+9.4 Workforce impact assessment
+The programme identifies the following changes:
+Existing role	Current focus	Future responsibility
+NOC Engineer	Alarm monitoring and manual investigation	Validate AI findings, handle exceptions and investigate complex incidents
+Incident Manager	Ticket coordination and escalation	Manage complex incidents and AI-assisted workflows
+Network Specialist	Technical troubleshooting	Resolve complex issues and improve AI knowledge and evaluation
+Reporting Analyst	Manual operational reporting	Validate AI-generated insights and analyse trends
+NOC Shift Lead	Shift supervision	Manage human–AI workflow performance and operational decisions
+The programme does not assume that every existing position will disappear.
+It assesses workload, service demand, operational performance, capability requirements and future staffing needs before making workforce decisions.
+9.5 Illustrative 24-week programme roadmap
+Period	Main activities	Milestone
+Weeks 1–4	Current-state assessment, workforce mapping and AI use-case discovery	Workforce impact baseline
+Weeks 5–8	Future operating model and role redesign	Operating model approval
+Weeks 9–12	AI solution development and training design	Pilot solution ready
+Weeks 13–16	Employee training, pilot deployment and supervised usage	Pilot adoption review
+Weeks 17–20	Workflow optimisation and performance measurement	Operational acceptance
+Weeks 21–24	Role transition, handover and benefits review	Future operating model approved
+9.6 Illustrative workforce development plan
+Employee group	Training focus	Expected capability
+NOC Engineers	AI-assisted incident analysis and validation	Validate AI findings and manage exceptions
+Incident Managers	AI workflow governance and escalation	Manage incidents across human–AI workflows
+Network Specialists	AI evaluation and troubleshooting knowledge	Improve technical analysis and knowledge quality
+Reporting Analysts	AI-supported data analysis	Interpret operational trends and insights
+Shift Leads	Workforce and AI operations management	Monitor workflow performance and team readiness
+9.7 Illustrative programme KPIs
+KPI	Baseline	Illustrative target
+Average time to prepare incident summary	15 minutes	5 minutes
+Standard incident tickets requiring manual data entry	100%	30%
+Priority incidents with AI-assisted knowledge retrieval	0%	80%
+NOC employees completing role-based AI training	0%	100%
+AI-assisted incident summaries accepted after review	Not measured	90%
+Critical incidents escalated through approved human workflow	100%	100%
+The targets are hypothetical planning assumptions. The operator must establish actual baselines and validate that the AI system can meet operational quality and safety requirements.
+9.8 Governance and accountability
+The programme establishes the following ownership:
+•	NOC Operations Head: Accountable for operational performance.
+•	Programme Manager: Coordinates transformation delivery.
+•	AI Product Owner: Owns the AI solution roadmap and business requirements.
+•	Network Engineering Lead: Validates technical use cases.
+•	AI Engineering Lead: Develops and evaluates the AI system.
+•	HR / Workforce Lead: Coordinates skills development and role transition.
+•	Security Lead: Reviews access, data protection and operational security.
+•	NOC Shift Leads: Manage day-to-day human–AI workflow adoption.
+The programme uses controlled pilot deployment, human review, incident escalation and operational acceptance before expanding the AI assistant to additional network domains.
+9.9 Expected transformation outcome
+The intended outcome is not simply a reduction in the number of manual tasks.
+The organisation aims to create a more capable NOC in which:
+•	Routine information processing is increasingly automated.
+•	Engineers spend more time on complex incidents.
+•	Incident managers focus on coordination and service impact.
+•	Network specialists improve operational knowledge and technical resolution.
+•	Shift leads manage both employee and AI-enabled workflows.
+•	Management receives more consistent operational insights.
+This illustrates how AI can change the operating model without removing the need for experienced telecom professionals.
+10. The Project Manager's Workforce Transformation Toolkit
+Workforce transformation should be managed through formal project artefacts and governance.
+The following documents help make people-related changes visible and measurable.
+Document / tracker	Purpose	Key information
+Workforce Impact Assessment	Understand affected teams and roles	Current roles, task changes, impact and actions
+Task Allocation Matrix	Define human and AI responsibilities	Task, AI role, human role, approval level
+Future Operating Model	Describe how work will operate after AI adoption	Workflows, roles, responsibilities and governance
+Skills Gap Assessment	Identify capability gaps	Current skills, future skills and proficiency
+Reskilling Plan	Organise training and development	Audience, learning path, schedule and assessment
+Role Redesign Register	Track job responsibility changes	Existing role, new duties, owner and approval
+Change Impact Assessment	Understand organisational changes	Process, people, technology and culture impacts
+Stakeholder Register	Identify affected stakeholders	Influence, concerns and engagement plan
+Communications Plan	Manage employee communication	Message, audience, channel and timing
+Adoption Tracker	Monitor employee usage	Active usage, training, feedback and barriers
+AI Exception Register	Track human intervention and AI failures	Exception, cause, severity, owner and resolution
+Benefits Register	Measure workforce and business value	Baseline, target, realised benefits and owner
+Decision Log	Record key operating model decisions	Decision, rationale, approver and impact
+Operational Handover Checklist	Transfer ownership into operations	Support, monitoring, training and responsibilities
+These artefacts should be connected to the integrated programme plan and reviewed through programme governance.
+11. Workforce Governance: Who Is Accountable for the Human–AI Operating Model?
+A human–AI workforce introduces responsibilities that cross traditional organisational boundaries.
+HR cannot redesign workflows without business involvement. Technology teams cannot determine job responsibilities independently. Project managers cannot make workforce policy decisions without authorised leadership.
+A clear governance structure is necessary.
+11.1 Recommended stakeholder responsibilities
+Role	Main responsibility
+Executive Sponsor	Strategic direction and major workforce decisions
+Programme Manager	Integrated delivery, dependencies, governance and outcomes
+HR / Workforce Transformation Lead	Workforce assessment, role design and reskilling
+Business Process Owner	Future workflow and operational accountability
+AI Product Owner	AI capabilities, requirements and product performance
+Technology / AI Lead	Technical development and system operation
+Risk / Compliance Lead	Responsible AI controls and regulatory considerations
+Line Managers	Employee engagement, coaching and adoption
+Employees / Domain Experts	Practical feedback, validation and process improvement
+PMO	Programme reporting, dependencies, benefits and decision tracking
+11.2 Governance decisions that must remain explicit
+The programme should define:
+•	Who approves the future operating model?
+•	Who approves changes to job responsibilities?
+•	Who owns employee reskilling?
+•	Who approves AI systems for operational use?
+•	Who is accountable for AI-generated decisions?
+•	Who can authorise an AI agent to execute an action?
+•	Who handles AI-related incidents?
+•	Who measures workforce and business benefits?
+The project manager coordinates these decisions and ensures that ownership is documented. The authority to approve workforce policies, business decisions and AI risks remains with the designated organisational leaders.
+12. Common Mistakes in Human–AI Workforce Transformation
+Mistake 1: Treating AI adoption as a software deployment
+The organisation implements an AI tool but does not redesign business workflows.
+Better approach: Assess processes, roles and responsibilities before implementation.
+Mistake 2: Assuming AI will eliminate entire jobs
+Management focuses on job titles rather than the actual tasks performed within each role.
+Better approach: Assess task-level impact, future demand, capability gaps and opportunities for redeployment.
+Mistake 3: Providing generic AI training
+Employees attend introductory sessions but do not learn how AI applies to their actual responsibilities.
+Better approach: Create role-based training with practical exercises and competency assessments.
+Mistake 4: Ignoring employee concerns
+Management communicates only the technology benefits and avoids discussing job security or changing responsibilities.
+Better approach: Communicate transparently, involve employees early and provide clear transition support.
+Mistake 5: Measuring AI usage instead of business value
+The organisation celebrates the number of employees using AI without assessing quality, adoption or productivity.
+Better approach: Measure end-to-end process outcomes and realised benefits.
+Mistake 6: Giving AI too much authority
+AI systems receive permissions to execute important business actions without adequate restrictions or human approval.
+Better approach: Define risk-based autonomy, access controls, monitoring and escalation.
+Mistake 7: Failing to update roles and performance expectations
+Employees continue to be measured against responsibilities that have changed.
+Better approach: Update job responsibilities, performance measures, skills expectations and management practices together.
+13. A Practical 90-Day Roadmap for Project Managers
+A project manager responsible for introducing a human–AI operating model can begin with a focused 90-day plan.
+Days 1–30: Understand the current workforce and work
+Activities:
+•	Identify business processes targeted for AI adoption.
+•	Map current workflows and task volumes.
+•	Identify affected teams and job roles.
+•	Conduct employee and manager discussions.
+•	Assess AI suitability at task level.
+•	Identify workforce concerns and skills gaps.
+•	Establish baseline productivity and quality metrics.
+Expected outputs:
+•	Workforce impact assessment.
+•	Current-state process maps.
+•	Task allocation matrix.
+•	Stakeholder register.
+•	Skills gap assessment.
+•	Initial change impact assessment.
+Days 31–60: Design the future operating model
+Activities:
+•	Define future human–AI workflows.
+•	Agree which tasks are AI-led, AI-assisted or human-led.
+•	Define new roles and responsibilities.
+•	Establish human approval and escalation controls.
+•	Prepare role-based training plans.
+•	Define future performance measures.
+•	Conduct pilot readiness assessments.
+Expected outputs:
+•	Future operating model.
+•	Role redesign register.
+•	Reskilling plan.
+•	Human–AI responsibility matrix.
+•	Change management plan.
+•	Pilot implementation plan.
+Days 61–90: Launch controlled adoption
+Activities:
+•	Train selected employees.
+•	Deploy the AI solution to a controlled pilot group.
+•	Monitor adoption and output quality.
+•	Collect employee and manager feedback.
+•	Track AI exceptions and human interventions.
+•	Compare performance against baseline.
+•	Refine workflows and training.
+•	Present pilot findings to the steering committee.
+Expected outputs:
+•	Training completion and competency report.
+•	Adoption dashboard.
+•	AI exception register.
+•	Pilot performance report.
+•	Updated workforce impact assessment.
+•	Scale-up recommendation.
+The first 90 days should establish a credible future operating model and demonstrate that employees can work effectively with AI. Large-scale organisational restructuring should not be assumed to be the immediate outcome.
+14. The Future Project Manager: Managing People, Processes and AI Capabilities Together
+The traditional project manager focuses on scope, schedule, cost, quality, risk, resources and stakeholder expectations.
+These responsibilities remain important.
+However, AI transformation adds another layer.
+Project managers must increasingly understand:
+•	How AI changes business workflows.
+•	Which tasks are suitable for automation.
+•	Where human judgement must remain.
+•	How skills and responsibilities evolve.
+•	How employees experience organisational change.
+•	How to measure productivity and business value.
+•	How to govern human–AI collaboration.
+This does not mean that project managers must become HR specialists or AI engineers.
+It means that they must coordinate technology, people and process transformation as one integrated programme.
+A strong project manager will ask questions beyond:
+"Has the AI solution been implemented?"
+They will also ask:
+•	Are employees prepared to use it?
+•	Are responsibilities clear?
+•	Are AI outputs being validated appropriately?
+•	Have workflows been redesigned?
+•	Are employees developing relevant skills?
+•	Is the organisation measuring meaningful outcomes?
+•	Are managers equipped to lead human–AI teams?
+•	Is the future operating model sustainable?
+These questions help move the organisation from AI experimentation to genuine workforce transformation.
+15. Conclusion: The Future Workforce Will Be Designed Around Outcomes, Not Just Tasks
+AI is changing how organisations perform work.
+Some tasks will be automated. Others will become faster through AI assistance. New responsibilities will emerge around AI supervision, workflow orchestration, quality assurance, governance and decision-making.
+But the impact will not be identical across every industry, organisation or job role.
+The future workforce should not be designed around the assumption that AI will replace people wherever automation is technically possible.
+It should be designed around the capabilities needed to deliver business outcomes effectively, safely and sustainably.
+For project managers, this requires a broader approach to transformation delivery.
+They must assess workforce impact before implementation, identify new skill requirements, redesign responsibilities, involve employees, manage resistance and establish measurable adoption outcomes.
+The organisations that prepare their people alongside their technology will be better positioned to turn AI investment into lasting business value.
+The next operating model is not simply a workforce using AI. It is a workforce deliberately designed to combine human judgement, domain expertise and AI capabilities.
+________________________________________
+16. Key Takeaways
+1.	AI transformation is workforce transformation: Introducing technology without changing how work is organised limits the potential benefits.
+2.	Allocate work at task level: Some activities are AI-led, some AI-assisted, and others require human judgement and accountability.
+3.	Assess workforce impact early: Understand role changes, capacity, skills gaps and employee concerns before deployment.
+4.	Reskilling must be role-specific: Employees need practical AI literacy, data skills, critical thinking and workflow capabilities.
+5.	Redesign processes and responsibilities: AI should change how work is performed, not simply add another tool to an unchanged process.
+6.	Manage resistance transparently: Employee involvement, communication, training and support are essential to adoption.
+7.	Measure business outcomes: AI usage and hours saved are not sufficient; measure quality, productivity, adoption and realised value.
+17. A Question for the Project Management Community
+In your organisation, do you see AI as a tool that helps employees perform existing jobs more efficiently, or as a catalyst for redesigning the entire workforce operating model?
+What should project managers do first: introduce AI tools, assess workforce impact or redesign business processes?
+Share your experience and perspective.
+________________________________________
+18. References and Further Reading
+1.	World Economic Forum — The Future of Jobs Report 2025.
+Workforce transformation, emerging skills, reskilling and changing job requirements.
+https://www.weforum.org/publications/the-future-of-jobs-report-2025/
+2.	Microsoft — 2026 Work Trend Index: Agents, Human Agency, and the Opportunity for Every Organization (5 May 2026).
+Human–AI collaboration, work redesign, organisational capabilities and the evolving role of employees.
+https://www.microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization
+3.	NIST — Artificial Intelligence Risk Management Framework (AI RMF 1.0).
+Roles, responsibilities, human oversight and AI risk management across the lifecycle.
+https://www.nist.gov/itl/ai-risk-management-framework
+4.	McKinsey & Company — The State of AI: How Organizations Are Rewiring to Capture Value (12 March 2025).
+Organisational change, workflow redesign, AI governance and workforce development.
+https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai-how-organizations-are-rewiring-to-capture-value
+5.	World Economic Forum — The Future of Jobs Report 2025: Skills Outlook.
+How technology is influencing skill requirements and task substitution potential.
+https://www.weforum.org/publications/the-future-of-jobs-report-2025/3-skills-outlook
+6.	Microsoft — New Future of Work Report 2026.
+Research on work redesign, task allocation and the organisational changes needed to realise AI productivity benefits.
+https://www.microsoft.com/en-us/research/project/future-of-work/
+________________________________________
+About the Author
+Pradeep Dhote
+Project Management & AI / Digital Transformation Professional
+This article explores the human and organisational dimensions of AI transformation, with a focus on workforce planning, role redesign, capability development, project governance and measurable business outcomes.
+Copyright and Usage
+© 2026 Pradeep Dhote. All rights reserved.
+This article is intended for professional learning, knowledge sharing and portfolio publication. The telecom NOC workforce transformation scenario, employee numbers, performance measures, timeline and targets are illustrative examples. They do not represent an actual client deployment or personal delivery claim.
