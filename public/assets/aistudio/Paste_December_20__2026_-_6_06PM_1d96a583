@@ -1,0 +1,929 @@
+Project-Based vs Product-Based Organizations: Is the Traditional Delivery Model Changing?
+Why Enterprises Are Moving Towards Persistent Product Teams, Continuous Funding and Long-Term Business Value
+________________________________________
+1. Article Information and Document Control
+Field	Details
+Article Series	Project Management & AI Transformation
+Article ID	PM-ORG-018
+Category	Project Management | Product Management | Enterprise Transformation | PMO
+Author	Pradeep Dhote
+Professional Role	Project Management & AI / Digital Transformation Professional
+Version	1.0
+Status	Portfolio Publication Draft
+Publication Date	20 December 2026
+Estimated Reading Time	18–22 minutes
+Target Audience	Project Managers, Programme Managers, Product Managers, PMO Leaders, CIOs, CTOs, Business Leaders and Enterprise Transformation Professionals
+Keywords	Project-Based Organization, Product-Based Organization, Product Operating Model, Project Management, Product Management, Persistent Teams, Product Funding, Value Streams, Business Value, Enterprise Transformation
+________________________________________
+2. Introduction: Are Projects Becoming Less Important?
+For decades, organisations have relied on project-based delivery to implement technology, launch products, modernise infrastructure and execute business transformation.
+A business identifies a requirement, approves a business case, allocates a budget, appoints a project manager, forms a temporary team and executes the work.
+The project progresses through defined milestones:
+•	Initiation.
+•	Planning.
+•	Design.
+•	Development.
+•	Testing.
+•	Deployment.
+•	Closure.
+Once the agreed deliverables are completed, the project team is disbanded or reassigned.
+This model has delivered significant value across industries. It remains highly relevant for construction, infrastructure deployment, enterprise migrations, regulatory programmes and time-bound business change.
+However, enterprise technology is changing.
+Modern digital platforms, cloud services, AI systems, customer applications and enterprise software rarely reach a point where they are permanently complete.
+They require continuous improvement.
+A customer application needs new features. A cloud platform requires security updates and optimisation. A telecom network needs capacity expansion and performance improvements. An AI platform requires model updates, monitoring and governance.
+The business requirement does not end when the original project closes.
+Yet many organisations continue to manage these evolving capabilities through a sequence of separate projects.
+This creates a recurring challenge:
+The project team delivers the solution, closes the project and moves on. The business inherits the responsibility for operating and improving what has been delivered.
+Knowledge is lost. New teams need time to understand the solution. Funding must be requested again. Enhancements compete with operational priorities. Ownership becomes fragmented.
+This is one reason organisations are increasingly considering a product-based operating model.
+Instead of creating a temporary team for every initiative, they establish persistent, cross-functional teams responsible for a product, platform or business capability over its lifecycle.
+The focus shifts from:
+•	Delivering a defined project scope.
+•	Completing milestones.
+•	Closing the project.
+•	Transferring the solution to operations.
+Towards:
+•	Owning a product over time.
+•	Continuously improving customer experience.
+•	Managing a prioritised product roadmap.
+•	Measuring business outcomes.
+•	Balancing innovation, operations and technical debt.
+But does this mean traditional project management is becoming outdated?
+Not necessarily.
+The more important question is:
+How should organisations decide when to use project-based delivery, when to use product-based delivery and when to combine both?
+________________________________________
+3. Understanding the Project-Based Operating Model
+A project-based organisation structures work around temporary initiatives with defined objectives, scope, timelines and budgets.
+A project is established to deliver a specific outcome or capability.
+For example, a telecom operator may launch a project to deploy a private 5G network at an industrial facility.
+The project may include:
+•	5G Core deployment.
+•	Radio Access Network installation.
+•	Transport network integration.
+•	CPE deployment.
+•	EMS/NMS integration.
+•	Security implementation.
+•	Application integration.
+•	Testing and commissioning.
+•	Operational handover.
+The project manager coordinates the workstreams, vendors, schedule, budget, risks, dependencies and stakeholders.
+Once the network is accepted and handed over, the project moves towards closure.
+3.1 Characteristics of a Project-Based Organisation
+1. Temporary delivery teams
+Resources are allocated to a project for a defined period. Team composition may change when the project ends.
+2. Defined scope and deliverables
+The project has an agreed scope, requirements, milestones and acceptance criteria.
+3. Project-specific funding
+Investment is approved for a defined initiative, normally supported by a business case and budget.
+4. Milestone-based governance
+Management reviews progress through schedules, stage gates, deliverable approvals, budget reports and project status reviews.
+5. Project manager-led coordination
+The project manager coordinates delivery activities, manages dependencies and ensures that the project meets its approved objectives.
+6. Formal closure and handover
+The solution is transferred to business operations or another designated owner after acceptance.
+3.2 Where the Project Model Works Well
+Project-based delivery is particularly useful when the work has:
+•	A clearly defined beginning and end.
+•	A specific implementation objective.
+•	A substantial one-time investment.
+•	Multiple vendors or contractors.
+•	Significant engineering or deployment activities.
+•	Formal regulatory or contractual milestones.
+•	A need for coordinated change across several business units.
+Examples include:
+Initiative	Why Project-Based Delivery Fits
+Data centre construction	Defined infrastructure delivery and commissioning
+Private 5G network deployment	Time-bound deployment and acceptance
+ERP implementation	Defined implementation scope and migration
+Enterprise cloud migration	Coordinated migration with cutover milestones
+Telecom network expansion	Defined sites, capacity and deployment scope
+Merger system integration	Time-bound integration and transition
+Regulatory compliance programme	Defined requirements and implementation deadlines
+The project model is not inherently inefficient. Problems usually emerge when organisations use temporary project structures to manage capabilities that require continuous ownership.
+________________________________________
+4. Understanding the Product-Based Operating Model
+A product-based organisation structures delivery around products, platforms or business capabilities that continue to evolve over time.
+Instead of forming a new team for every enhancement, the organisation maintains a stable, cross-functional team responsible for a product.
+For example, a telecom operator may establish a permanent team responsible for its customer digital experience platform.
+The team may include:
+•	Product Manager.
+•	Product Owner.
+•	Solution Architect.
+•	Software Engineers.
+•	UX/UI Designers.
+•	Data Analysts.
+•	QA Engineers.
+•	DevOps or Platform Engineers.
+•	Security Specialists.
+•	Business Operations Representatives.
+The team owns the product roadmap and continuously prioritises improvements.
+Its work may include:
+•	New customer features.
+•	Performance improvements.
+•	Defect resolution.
+•	Security enhancements.
+•	Technical debt reduction.
+•	Integration improvements.
+•	User experience optimisation.
+•	Platform reliability.
+The team does not disappear after one release.
+It continues to manage the product throughout its lifecycle.
+4.1 Characteristics of a Product-Based Organisation
+1. Persistent teams
+Cross-functional teams remain aligned to a product or business capability.
+2. Long-term ownership
+The team is responsible for product performance, improvement and lifecycle management.
+3. Product-oriented funding
+Investment is allocated to products, product areas or value streams rather than only to individual projects.
+4. Continuous prioritisation
+The product roadmap and backlog evolve as customer needs, business priorities and technology conditions change.
+5. Outcome-based accountability
+Success is measured through customer experience, adoption, operational efficiency, revenue, reliability or other relevant business outcomes.
+6. Integrated build and run responsibility
+The team maintains a connection between development, deployment and ongoing operations, although specialised operational teams may still provide shared services.
+4.2 Example: Digital Banking Product Team
+A bank establishes a persistent team responsible for its mobile banking application.
+The team continuously manages:
+•	Customer onboarding.
+•	Account management.
+•	Payment features.
+•	Security improvements.
+•	Application performance.
+•	Customer feedback.
+•	Regulatory enhancements.
+•	Platform reliability.
+Instead of approving a separate project every time a new feature is required, the product owner prioritises work within an agreed roadmap and funding envelope.
+The product team remains responsible for the overall experience.
+This creates continuity between development, operations and business outcomes.
+________________________________________
+5. Project-Based vs Product-Based: What Actually Changes?
+The difference is not simply whether an organisation uses project managers or product managers.
+The underlying operating model changes across funding, ownership, planning, resource allocation, governance and performance measurement.
+5.1 Comparison
+Dimension	Project-Based Model	Product-Based Model
+Organising principle	Projects and initiatives	Products, platforms and value streams
+Team structure	Temporary or matrixed teams	Persistent cross-functional teams
+Funding	Project-specific budget	Ongoing product or team investment
+Primary ownership	Project manager for delivery	Product leadership for product outcomes
+Planning	Scope and milestone-based plan	Product roadmap and evolving backlog
+Prioritisation	Project scope and change control	Continuous product backlog prioritisation
+Delivery	Defined project lifecycle	Continuous or incremental delivery
+Success measurement	Scope, schedule, cost, quality and agreed outcomes	Customer, business, product and operational outcomes
+Resource allocation	Resources assigned to initiatives	Capacity allocated to persistent teams
+Governance	Stage gates and project approvals	Product guardrails and outcome reviews
+Operations	Often handed over after delivery	Continuous lifecycle responsibility
+Technical debt	May be deferred or transferred	Managed as part of ongoing product priorities
+Knowledge retention	Risk of loss after project closure	Greater continuity within persistent teams
+The distinction is important, but it should not be overstated.
+Projects can deliver business outcomes, and product teams must still manage scope, budgets, schedules, risks and governance.
+A product-based organisation does not mean the organisation stops planning or controlling work.
+It means the unit of organising and funding work changes.
+________________________________________
+6. Why Are Organisations Moving Towards Product-Based Delivery?
+Several changes in enterprise technology and business operations are encouraging organisations to reconsider traditional delivery structures.
+6.1 Digital Products Never Really Finish
+A traditional implementation may have a formal go-live date.
+However, the product continues to evolve.
+For example, a cloud-based customer management platform requires:
+•	New integrations.
+•	Security updates.
+•	Performance optimisation.
+•	User experience improvements.
+•	New business functionality.
+•	Regulatory changes.
+•	Data quality improvements.
+Managing every enhancement as a separate project can create unnecessary administration and repeated mobilisation.
+A persistent product team provides continuity.
+6.2 Repeated Project Mobilisation Creates Overhead
+In a project-based structure, teams may need to repeatedly:
+•	Understand the business requirements.
+•	Identify stakeholders.
+•	Recruit or allocate resources.
+•	Establish governance.
+•	Understand the architecture.
+•	Onboard vendors.
+•	Rebuild delivery knowledge.
+When the work involves a continuously evolving product, repeated mobilisation can reduce productivity.
+Persistent teams can retain product knowledge and established working relationships.
+6.3 Business Priorities Change Faster
+Traditional project budgets may be approved against assumptions that change during delivery.
+For example, an organisation may approve a six-month digital platform enhancement programme.
+Three months later, customer feedback indicates that a different feature has become more important.
+In a rigid project model, changing the priority may require scope changes, reapproval and budget adjustments.
+A product team operating within approved funding and governance boundaries can often reprioritise its backlog more easily.
+This does not eliminate the need for financial control. It changes how decisions are made.
+6.4 Build and Run Are Increasingly Connected
+Modern software development and operations are closely linked.
+The team building a digital service may also need to understand:
+•	Production performance.
+•	Customer complaints.
+•	System availability.
+•	Security incidents.
+•	Technical debt.
+•	Infrastructure costs.
+•	Operational reliability.
+If development teams disappear immediately after deployment, operational teams may inherit solutions without sufficient product knowledge.
+Persistent teams can reduce this separation.
+6.5 Enterprises Want to Measure Actual Business Value
+A project may deliver every agreed feature and still fail to achieve the expected business result.
+For example:
+A digital customer portal is delivered on schedule, but customer adoption remains low.
+The project may be technically successful, but the expected reduction in manual customer service workload does not occur.
+A product-based approach encourages ongoing measurement and improvement after release.
+The team can review user behaviour, identify adoption barriers and improve the product.
+________________________________________
+7. Product Ownership: Who Is Responsible for the Product?
+One of the most important changes in a product-based organisation is the introduction of clear, persistent product ownership.
+A product needs an accountable owner who understands both business priorities and customer needs.
+However, product ownership is often confused with project management.
+The responsibilities are related but different.
+7.1 Product Manager
+The product manager is generally responsible for product strategy and long-term success.
+Typical responsibilities include:
+•	Defining product vision.
+•	Understanding customer needs.
+•	Analysing market or business opportunities.
+•	Developing product strategy.
+•	Defining product outcomes.
+•	Managing the product roadmap.
+•	Prioritising investment opportunities.
+•	Aligning product decisions with business strategy.
+•	Tracking product performance.
+The product manager asks:
+Are we building the right product, and is it delivering the intended value?
+7.2 Product Owner
+The product owner is commonly responsible for maximising product value through backlog management and prioritisation.
+Typical responsibilities include:
+•	Maintaining the product backlog.
+•	Defining and clarifying requirements.
+•	Prioritising features.
+•	Working with development teams.
+•	Defining acceptance criteria.
+•	Reviewing delivered functionality.
+•	Managing stakeholder expectations.
+•	Ensuring that the team understands priorities.
+In Scrum, the Product Owner is a specific accountability defined by the Scrum framework. In other organisations, the title and responsibilities may differ.
+7.3 Project Manager
+The project manager is responsible for coordinating a defined delivery initiative.
+Typical responsibilities include:
+•	Defining project objectives.
+•	Establishing delivery plans.
+•	Managing scope, schedule and budget.
+•	Coordinating workstreams.
+•	Managing risks, assumptions, issues and dependencies.
+•	Managing vendors and contracts.
+•	Coordinating governance and reporting.
+•	Managing implementation and transition.
+•	Ensuring agreed acceptance criteria are met.
+The project manager asks:
+Are we delivering the approved change in a controlled and coordinated way?
+7.4 Product Manager vs Product Owner vs Project Manager
+Responsibility	Product Manager	Product Owner	Project Manager
+Product vision	Leads	Supports	Consulted
+Product strategy	Leads	Supports	Consulted
+Product roadmap	Leads	Contributes	Coordinates project dependencies
+Backlog prioritisation	Strategic direction	Leads operational prioritisation	Manages approved project scope and changes
+Delivery schedule	Provides product priorities	Supports team planning	Leads project planning
+Project budget	Contributes to product investment	Provides estimates and priorities	Manages project budget
+Risk management	Product and market risks	Backlog and delivery risks	Integrated project risks
+Stakeholder management	Product stakeholders	Product users and delivery stakeholders	Project stakeholders
+Product performance	Accountable within delegated remit	Supports	Tracks project outcomes and transition
+Project closure	Participates where relevant	Supports acceptance	Coordinates closure
+These responsibilities can overlap depending on organisational structure.
+The important requirement is that decision rights are explicit.
+A product manager should not be expected to own every project delivery dependency, and a project manager should not automatically become responsible for long-term product strategy.
+________________________________________
+8. Funding and Capacity Planning: The Biggest Operating Model Challenge
+A shift towards product-based delivery is not simply a change in team structure.
+It requires changes to how organisations fund work.
+This is often one of the most difficult parts of the transition.
+8.1 Traditional Project Funding
+Under a traditional model:
+1.	Business identifies an initiative.
+2.	A business case is prepared.
+3.	Project budget is estimated.
+4.	Management approves investment.
+5.	Resources are allocated.
+6.	Project delivery begins.
+7.	Budget is tracked against the approved baseline.
+8.	Project closes after acceptance.
+This works well for initiatives with defined scope and a clear endpoint.
+However, the product may require further investment after the original project closes.
+For example, an organisation spends ₹5 crore implementing a customer platform.
+After go-live, it needs additional investment for:
+•	Security enhancements.
+•	New customer features.
+•	Performance improvements.
+•	Integration with new systems.
+•	Infrastructure optimisation.
+If every enhancement requires a new project approval, the organisation may create repeated funding cycles.
+8.2 Product-Based Funding
+In a product-based model, funding is allocated to a product, product area or value stream over an agreed planning period.
+The organisation funds the persistent team and the capabilities required to maintain and improve the product.
+For example:
+Investment Area	Annual Illustrative Funding
+Product team personnel	₹1.20 crore
+Cloud and infrastructure	₹30 lakh
+Software licences and tools	₹15 lakh
+Security and compliance	₹15 lakh
+External specialist support	₹20 lakh
+Product improvement reserve	₹20 lakh
+Total	₹2.20 crore
+The product team manages priorities within its agreed funding and governance boundaries.
+Investment is reviewed periodically based on:
+•	Strategic importance.
+•	Customer demand.
+•	Product performance.
+•	Business outcomes.
+•	Operational risk.
+•	Technology lifecycle.
+•	Regulatory requirements.
+Product funding does not mean unlimited funding or permanent approval without review.
+It means the organisation evaluates investment continuously rather than treating every enhancement as a completely separate project.
+8.3 Capacity-Based Planning
+Product-based organisations need to understand how team capacity is distributed.
+For example, a team of ten people may allocate its available capacity across:
+Work Category	Illustrative Capacity
+New features and enhancements	45%
+Defects and production support	20%
+Security and compliance	15%
+Technical debt and architecture	10%
+Discovery and experimentation	10%
+Total	100%
+These percentages are illustrative, not universal standards.
+The allocation should be reviewed as business conditions change.
+A critical production issue may temporarily require more operational capacity. A major regulatory requirement may increase compliance work. A strategic product launch may require additional feature development.
+The product leader and team should make these trade-offs visible.
+8.4 The Role of Finance and PMO
+A product operating model does not eliminate financial governance or the PMO.
+Instead, these functions may need to evolve.
+Finance should help establish:
+•	Product investment budgets.
+•	Operating and capital expenditure treatment.
+•	Cost transparency.
+•	Product-level financial reporting.
+•	Investment review cycles.
+•	Benefits and performance measurement.
+The PMO or enterprise portfolio function should support:
+•	Strategic alignment.
+•	Portfolio-level prioritisation.
+•	Investment visibility.
+•	Cross-product dependencies.
+•	Capacity and resource planning.
+•	Governance standards.
+•	Benefits tracking.
+•	Executive reporting.
+The organisation must ensure that continuous funding does not become an excuse for weak financial discipline.
+________________________________________
+9. Measuring Success: From Project Deliverables to Continuous Business Value
+One of the biggest differences between project and product management is the time horizon used to measure success.
+A project may be assessed against approved scope, schedule, budget and quality.
+A product needs to be assessed continuously against customer and business outcomes.
+9.1 Project Performance Measures
+Typical project KPIs include:
+•	Schedule performance.
+•	Budget performance.
+•	Milestone achievement.
+•	Scope completion.
+•	Defect closure.
+•	Test completion.
+•	Resource utilisation.
+•	Vendor delivery performance.
+•	Risk and issue status.
+•	Acceptance and handover.
+These measures remain important in product organisations, particularly for major initiatives.
+9.2 Product Performance Measures
+Product teams may use different measures depending on the product.
+Examples include:
+Product Dimension	Example KPI
+Customer adoption	Active users
+Customer experience	Customer satisfaction or task completion
+Business performance	Revenue per customer or conversion rate
+Operational efficiency	Cost per transaction
+Reliability	Availability and service error rate
+Delivery effectiveness	Lead time for changes
+Product quality	Defect escape rate
+Engineering health	Technical debt indicators
+Innovation	Experiment-to-release cycle time
+Value realisation	Measured benefits against product objectives
+No single KPI is appropriate for every product.
+Metrics should be linked to the product's purpose and business case.
+9.3 Output vs Outcome vs Impact
+Consider a digital banking application.
+Output: A new mobile payment feature is released.
+Outcome: More customers successfully use digital payments.
+Business impact: Branch workload decreases, customer experience improves and digital transaction costs reduce.
+A project team may complete the feature release.
+A product team continues to monitor whether the feature is being adopted and whether it creates the intended value.
+This is the difference between measuring delivery and measuring the sustained impact of delivery.
+9.4 Using OKRs
+Objectives and Key Results can help connect product strategy to measurable outcomes.
+Example:
+Objective: Improve the digital customer experience.
+Key Results:
+•	Increase monthly active users from 100,000 to 140,000.
+•	Reduce failed digital transactions from 3% to 1.5%.
+•	Reduce average customer onboarding time from 12 minutes to 7 minutes.
+•	Improve customer satisfaction from 75 to 85 points.
+These figures are hypothetical.
+The product team can use the results to evaluate priorities and adjust the roadmap.
+However, OKRs should not become a substitute for project-level controls, financial reporting or risk governance.
+________________________________________
+10. The Transition: Moving from Project-Based to Product-Based Delivery
+Moving to a product operating model is an organisational transformation.
+It affects more than delivery teams.
+It may require changes to:
+•	Organisational structure.
+•	Leadership roles.
+•	Funding processes.
+•	Resource management.
+•	Finance and accounting.
+•	PMO governance.
+•	Procurement.
+•	Vendor contracts.
+•	Performance management.
+•	Career development.
+•	Technology architecture.
+This transition should be treated as a programme rather than a simple reorganisation.
+10.1 Step 1: Assess the Existing Operating Model
+Start by understanding how the organisation currently delivers technology and business change.
+Questions include:
+•	How many projects are active?
+•	Which products require continuous enhancement?
+•	Where are teams repeatedly mobilised and disbanded?
+•	Which capabilities have fragmented ownership?
+•	Where are handovers creating delays?
+•	Which products have ongoing operational dependencies?
+•	How is investment approved?
+•	How are benefits measured?
+•	Where is technical debt accumulating?
+The objective is to identify where the current model creates unnecessary friction.
+10.2 Step 2: Identify Products and Value Streams
+Not every project should become a product.
+The organisation should identify durable business capabilities or products that require ongoing investment.
+Examples include:
+•	Customer digital experience.
+•	Enterprise data platform.
+•	Cloud infrastructure platform.
+•	Telecom network management platform.
+•	Billing and charging platform.
+•	AI and analytics platform.
+•	Cybersecurity services.
+The boundaries should be clear enough to establish ownership, priorities and measurable outcomes.
+10.3 Step 3: Establish Product Ownership
+Each product should have:
+•	An accountable business or product leader.
+•	A product vision.
+•	Defined users or customers.
+•	Clear business outcomes.
+•	A roadmap.
+•	A prioritised backlog.
+•	An agreed funding envelope.
+•	A persistent team.
+•	Performance and risk measures.
+The organisation should also define how product leaders coordinate with portfolio management, finance and enterprise architecture.
+10.4 Step 4: Establish Persistent Cross-Functional Teams
+The organisation should gradually move from temporary resource pools towards stable teams where the work justifies continuous ownership.
+A product team may include:
+•	Product management.
+•	Engineering.
+•	Architecture.
+•	UX and design.
+•	Quality assurance.
+•	Data and analytics.
+•	Security.
+•	Operations.
+Not every capability needs to sit inside every team.
+Shared platform teams and specialist functions may support multiple products.
+The important principle is to minimise unnecessary handoffs while preserving appropriate specialist governance.
+10.5 Step 5: Change Funding and Capacity Planning
+Product teams need stable funding and predictable capacity.
+Finance and portfolio leaders should establish:
+•	Product investment budgets.
+•	Team capacity assumptions.
+•	Review cycles.
+•	Cost allocation.
+•	Investment guardrails.
+•	Escalation mechanisms.
+•	Funding adjustment criteria.
+The organisation should pilot this approach before scaling it across the enterprise.
+10.6 Step 6: Introduce Outcome-Based Governance
+Traditional project reports may focus on:
+•	Milestones.
+•	Schedule variance.
+•	Budget variance.
+•	Risks and issues.
+Product governance should additionally examine:
+•	Product adoption.
+•	Customer satisfaction.
+•	Business outcomes.
+•	Product reliability.
+•	Cost to operate.
+•	Technical health.
+•	Investment performance.
+•	Roadmap progress.
+The governance model should remain proportionate to product risk and investment.
+10.7 Step 7: Transition Gradually
+A full organisational transition should not be attempted without considering existing commitments.
+Some initiatives may already be halfway through delivery. Others may have contractual obligations or fixed deadlines.
+A gradual transition allows the organisation to:
+•	Preserve existing project commitments.
+•	Establish pilot product teams.
+•	Learn new funding processes.
+•	Clarify product ownership.
+•	Adjust PMO governance.
+•	Develop product management capabilities.
+•	Improve financial transparency.
+A hybrid operating model is often a practical starting point.
+________________________________________
+11. The Hybrid Model: Why Enterprises May Need Both
+The discussion is often presented as a choice between projects and products.
+In reality, large enterprises frequently need both.
+Consider a telecom organisation.
+It may operate a persistent product team responsible for its network management platform.
+That team continuously manages:
+•	Network performance dashboards.
+•	Fault management.
+•	Configuration automation.
+•	Software upgrades.
+•	New integrations.
+•	Platform security.
+•	Operational improvements.
+However, the organisation may launch a major programme to replace its legacy network management infrastructure.
+That initiative has:
+•	A defined scope.
+•	A multi-year budget.
+•	Multiple vendors.
+•	Complex integration.
+•	Migration milestones.
+•	Formal acceptance requirements.
+•	A fixed programme governance structure.
+The programme is managed using project and programme management disciplines.
+After the new platform is implemented, the persistent product team takes responsibility for ongoing evolution.
+This is an example of combining both models.
+11.1 When to Use Which Model?
+Situation	Suitable Delivery Structure
+New data centre construction	Project-based
+Ongoing customer application enhancements	Product-based
+Enterprise ERP implementation	Project/programme-based, with product ownership for the resulting platform
+Cloud platform operations and continuous improvement	Product/platform-based
+Private 5G deployment at a new site	Project-based
+Ongoing private 5G network service evolution	Product/service-based
+Major legacy system replacement	Programme-based with persistent product teams involved
+Continuous AI platform development	Product-based with risk-governed projects where required
+Regulatory remediation with a fixed deadline	Project-based within product or platform ownership
+Enterprise-wide digital transformation	Programme governance combined with product-oriented delivery teams
+The decision should be based on the nature of the work, not organisational fashion.
+________________________________________
+12. Illustrative Enterprise Case Study: Transitioning a Telecom Organisation to a Product-Based Model
+Scenario: Telecom Digital Platform Transformation
+The following case study is hypothetical and is intended to demonstrate enterprise operating model transformation. It does not describe an actual programme delivered by the author.
+12.1 Business Background
+A telecom operator manages multiple digital and network platforms.
+Its delivery model is largely project-based.
+Whenever a business unit requests a new capability, a separate project is initiated.
+The organisation frequently creates temporary teams involving:
+•	IT.
+•	Network engineering.
+•	Enterprise architecture.
+•	Data engineering.
+•	Security.
+•	External vendors.
+•	Business operations.
+After project completion, teams are reassigned.
+The business begins to experience recurring challenges.
+•	Product knowledge is lost after project closure.
+•	Enhancement requests take a long time to approve.
+•	Teams repeatedly onboard new resources.
+•	Operational ownership is fragmented.
+•	Technical debt is not consistently prioritised.
+•	Business benefits are difficult to track after handover.
+Leadership decides to pilot a product-based operating model for selected digital platforms.
+12.2 Programme Objectives
+The programme aims to:
+1.	Establish persistent cross-functional teams.
+2.	Improve product ownership.
+3.	Introduce product-oriented funding.
+4.	Reduce repeated team mobilisation.
+5.	Improve release frequency and delivery predictability.
+6.	Improve product adoption and operational performance.
+7.	Strengthen business and technology accountability.
+12.3 Illustrative Programme Details
+Parameter	Details
+Programme Duration	12 months
+Illustrative Budget	₹15 crore
+Executive Sponsor	CIO
+Business Sponsor	Chief Digital Officer
+Programme Manager	Enterprise Transformation Programme Manager
+PMO	Enterprise Transformation PMO
+Initial Scope	Three digital and technology products
+Delivery Approach	Hybrid project and product operating model
+Key Workstreams	Organisation, Product Ownership, Funding, Governance, Technology, Change Management
+12.4 Current Operating Model
+The organisation has three major platforms:
+1.	Customer Digital Platform.
+2.	Network Management Platform.
+3.	Enterprise Data Platform.
+Each platform is managed through multiple short-term projects.
+The same technical specialists are repeatedly assigned to different initiatives.
+This creates resource conflicts and inconsistent priorities.
+12.5 Proposed Product Structure
+The organisation establishes three persistent product teams.
+Product Team	Primary Responsibility	Example Capabilities
+Customer Digital Product Team	Customer-facing digital experience	Mobile application, self-service, onboarding
+Network Management Product Team	Network operations and management	Fault management, performance analytics, automation
+Enterprise Data Product Team	Data and analytics platform	Data integration, reporting, AI analytics
+Each team has an accountable product leader and a cross-functional delivery structure.
+A central platform architecture and security function provides shared standards and specialist support.
+12.6 Twelve-Month Transformation Roadmap
+Phase	Timeline	Key Activities	Deliverables
+Phase 1: Assessment	Months 1–2	Current operating model, product inventory, capability assessment	Assessment report
+Phase 2: Design	Months 3–4	Product boundaries, roles, governance and funding design	Target operating model
+Phase 3: Pilot	Months 5–7	Establish three product teams and initial roadmaps	Pilot product teams
+Phase 4: Funding and Governance	Months 8–9	Introduce product budgets, OKRs and review cadence	Product funding framework
+Phase 5: Scale and Optimise	Months 10–12	Evaluate pilot, resolve issues and prepare wider rollout	Transformation review and scale roadmap
+12.7 Illustrative Budget Distribution
+Workstream	Budget
+Operating Model and Organisation Design	₹2.0 crore
+Product Team Enablement	₹4.0 crore
+Technology and Tooling	₹2.5 crore
+Product Management Capability Development	₹1.5 crore
+Data and Reporting Improvements	₹1.5 crore
+Change Management and Training	₹1.0 crore
+Programme Governance and PMO	₹1.0 crore
+Contingency	₹1.5 crore
+Total	₹15.0 crore
+These figures are illustrative planning assumptions.
+12.8 Key Programme Risks
+Risk	Potential Impact	Mitigation
+Unclear product boundaries	Overlapping responsibilities	Define product taxonomy and ownership
+Resistance from project managers	Role uncertainty and disengagement	Establish clear career paths and involve PMs in design
+Funding model not aligned	Product teams lack stable capacity	Involve finance early and pilot product funding
+Resource conflicts	Persistent teams remain partially allocated	Establish dedicated capacity and escalation
+Weak product management capability	Poor roadmap and prioritisation	Training, coaching and recruitment
+Existing project commitments	Disruption to current delivery	Maintain controlled transition plan
+Vendor contracts remain project-based	Delivery model mismatch	Review contracts and sourcing strategy
+Benefits are not measurable	Weak management confidence	Define baseline KPIs and outcome ownership
+12.9 Illustrative Success Measures
+Measure	Initial State	12-Month Target
+Persistent product teams	0 in pilot scope	3 established
+Product ownership	Fragmented	Named ownership for all 3 products
+Product roadmaps	Project-specific plans	Approved continuous roadmaps
+Dedicated team capacity	Frequently shared	Stable capacity for pilot teams
+Release planning	Primarily project milestones	Regular product release planning
+Product outcome reporting	Limited	Quarterly product outcome reviews
+Technical debt tracking	Fragmented	Product-level technical health register
+The programme should also establish baselines for lead time, deployment frequency, production incidents, customer adoption and cost to operate.
+Targets should be confirmed after the baseline assessment rather than assumed in advance.
+12.10 Programme Manager's Role
+The programme manager is responsible for coordinating the operating model transformation.
+Key responsibilities include:
+•	Establishing the programme charter.
+•	Defining transformation workstreams.
+•	Coordinating business and technology leadership.
+•	Managing product taxonomy decisions.
+•	Aligning HR, finance and procurement.
+•	Managing role and responsibility changes.
+•	Coordinating product team mobilisation.
+•	Managing funding model dependencies.
+•	Tracking programme benefits.
+•	Maintaining RAID and decision registers.
+•	Reporting progress to the steering committee.
+•	Coordinating organisational change and communications.
+The programme manager is not expected to own every product roadmap.
+Instead, the programme manager ensures that the transformation creates the structure, governance and capabilities required for product teams to operate successfully.
+The programme delivers the operating model change; product teams use that model to deliver continuous value.
+________________________________________
+13. How Does the Role of the Project Manager Change?
+A product-based operating model does not automatically eliminate project management.
+It changes where and how project management expertise is applied.
+In a traditional project-centric environment, project managers may spend much of their time coordinating individual projects.
+In a product-oriented enterprise, project management skills may be applied across:
+•	Major product launches.
+•	Platform migrations.
+•	Enterprise transformation.
+•	Regulatory programmes.
+•	Cross-product dependencies.
+•	Vendor transitions.
+•	Infrastructure deployments.
+•	Organisational change.
+•	Complex integration initiatives.
+The project manager may also work closely with product managers to convert strategic priorities into controlled delivery initiatives.
+13.1 Traditional Project Manager vs Project Manager in a Product Organisation
+Traditional Environment	Product-Oriented Environment
+Manages temporary delivery teams	Coordinates complex initiatives across persistent teams
+Focuses on project scope and milestones	Focuses on delivery coordination and strategic outcomes
+Manages project-specific budgets	May manage initiative budgets within product investment structures
+Coordinates handover at closure	Coordinates transitions into ongoing product ownership
+Reports project health	Reports initiative health and cross-product dependencies
+Manages project risks	Manages programme, project and integration risks
+Coordinates temporary resource allocation	Works with product leaders on capacity and dependencies
+The project manager's core disciplines remain valuable.
+Planning, governance, risk management, stakeholder management, vendor management and financial control are still required.
+13.2 New Skills Worth Developing
+Project managers working in product-oriented organisations should develop:
+1.	Product management fundamentals.
+2.	Business outcome and benefits measurement.
+3.	Value stream thinking.
+4.	Product roadmap awareness.
+5.	Capacity and investment planning.
+6.	Agile portfolio management.
+7.	Continuous delivery concepts.
+8.	Product performance metrics.
+9.	Technology lifecycle management.
+10.	Cross-functional leadership.
+The objective is not necessarily to become a product manager.
+It is to become an effective delivery leader in an environment where products evolve continuously.
+________________________________________
+14. What Happens to the PMO in a Product-Based Organisation?
+A traditional PMO may focus on:
+•	Project status reporting.
+•	Schedule tracking.
+•	Budget control.
+•	RAID management.
+•	Stage-gate governance.
+•	Resource reporting.
+•	Portfolio dashboards.
+In a product-oriented organisation, these capabilities remain relevant, but the PMO may need to broaden its role.
+It can evolve towards enterprise portfolio and value management.
+14.1 Evolving PMO Responsibilities
+Traditional PMO	Evolving Product-Oriented PMO
+Project portfolio reporting	Product and project portfolio visibility
+Project budget tracking	Product investment and cost transparency
+Resource allocation	Capacity and capability planning
+Milestone governance	Outcome and investment governance
+Project prioritisation	Strategic product and initiative prioritisation
+Project risk reporting	Cross-product and enterprise risk visibility
+Project benefits tracking	Continuous benefits realisation
+Project closure	Product lifecycle and transition oversight
+14.2 A Unified Portfolio View
+The enterprise PMO should not create a separate governance universe for projects and products.
+It should provide leadership with visibility across both.
+For example, an executive portfolio dashboard may include:
+•	Active programmes and projects.
+•	Strategic products and platforms.
+•	Product investment allocation.
+•	Project delivery health.
+•	Product outcome performance.
+•	Resource capacity.
+•	Cross-product dependencies.
+•	Enterprise risks.
+•	Benefits realisation.
+•	Technology health.
+This allows executives to make investment decisions based on the overall portfolio rather than only the status of individual projects.
+________________________________________
+15. Common Mistakes During the Transition
+Mistake 1: Rebranding Project Teams as Product Teams
+Changing job titles does not create a product operating model.
+If teams continue to work on temporary initiatives with no long-term product ownership, the operating model has not fundamentally changed.
+Better approach: Establish persistent teams, clear product boundaries and long-term accountability.
+Mistake 2: Changing Team Structure Without Changing Funding
+Organisations may create product teams while continuing to allocate funding exclusively through individual project approvals.
+This creates structural and financial misalignment.
+Better approach: Align product team capacity, funding and governance.
+Mistake 3: Assuming Product Teams Do Not Need Governance
+Product teams still require financial controls, security, architecture standards, risk management and performance oversight.
+Better approach: Replace unnecessary delivery bureaucracy with appropriate strategic guardrails, not with the absence of governance.
+Mistake 4: Eliminating Project Management Too Early
+Large enterprise initiatives still require integrated planning, dependencies, vendor coordination and executive governance.
+Better approach: Retain project and programme management disciplines for work that requires them.
+Mistake 5: Creating Too Many Products
+If every application, feature or component becomes a separate product, ownership becomes fragmented.
+Better approach: Define product boundaries around meaningful business capabilities and value streams.
+Mistake 6: Ignoring Technical Debt
+Product teams may become occupied with feature delivery while neglecting architecture, security and maintainability.
+Better approach: Make technical health an explicit part of product planning.
+Mistake 7: Measuring Activity Instead of Outcomes
+Counting releases, completed backlog items or team utilisation does not demonstrate business value.
+Better approach: Link product metrics to customer and business outcomes.
+Mistake 8: Ignoring Organisational Culture
+The transition changes authority, decision-making and career paths.
+Better approach: Invest in leadership alignment, communication, capability development and change management.
+________________________________________
+16. A Practical 90-Day Roadmap for Project Managers
+Project managers can use the following roadmap to understand and prepare for a product-oriented operating environment.
+Days 1–30: Understand the Model
+Objectives:
+•	Understand the difference between project and product delivery.
+•	Identify where current delivery structures create friction.
+•	Understand product ownership and accountability.
+Activities:
+1.	Study the organisation's product portfolio.
+2.	Identify products requiring ongoing investment.
+3.	Review existing project-to-operations handovers.
+4.	Understand product manager and product owner responsibilities.
+5.	Identify current funding and resource allocation processes.
+6.	Review product performance measures.
+Deliverables:
+•	Project/product comparison.
+•	Stakeholder map.
+•	Product operating model assessment.
+•	Skills development plan.
+Days 31–60: Build Practical Capability
+Objectives:
+•	Develop product-oriented delivery knowledge.
+•	Understand portfolio and capacity planning.
+•	Improve outcome-based reporting.
+Activities:
+1.	Learn product roadmap management.
+2.	Understand product backlog prioritisation.
+3.	Study OKRs and product KPIs.
+4.	Learn capacity-based funding concepts.
+5.	Participate in product planning discussions.
+6.	Map project dependencies across product teams.
+Deliverables:
+•	Sample product roadmap.
+•	Product KPI dashboard.
+•	Capacity planning model.
+•	Product/project governance comparison.
+Days 61–90: Apply the Hybrid Approach
+Objectives:
+•	Apply project management within a product-oriented environment.
+•	Understand continuous value delivery.
+•	Strengthen cross-functional leadership.
+Activities:
+1.	Identify an initiative suitable for project governance.
+2.	Identify the persistent product team that will own the resulting capability.
+3.	Define transition and operational ownership.
+4.	Establish delivery and product outcome measures.
+5.	Coordinate dependencies between product teams.
+6.	Review lessons learned with product leadership.
+Deliverables:
+•	Hybrid delivery plan.
+•	Project-to-product transition plan.
+•	Product ownership and RACI.
+•	Benefits tracking framework.
+•	Governance and reporting model.
+________________________________________
+17. The Future: Project and Product Management Will Need to Work Together
+The future of enterprise delivery is unlikely to be a universal replacement of projects with products.
+Different types of work require different delivery structures.
+A large infrastructure programme may need a formal project governance framework.
+A customer application may benefit from a persistent product team.
+A cloud platform may need continuous platform ownership.
+An enterprise-wide AI transformation may require programme governance combined with product teams responsible for individual AI capabilities.
+The more important shift is from treating project completion as the only measure of success towards understanding the full lifecycle of business value.
+This has implications for leadership.
+Executives must decide how to organise work, fund teams, assign ownership and measure results.
+Finance must understand how to provide financial control in a continuous investment environment.
+PMOs must provide portfolio transparency across projects, products and programmes.
+Product managers must connect customer needs to strategic investment.
+Project managers must coordinate complex change and ensure controlled delivery.
+Technology teams must own reliability, security and continuous improvement.
+These responsibilities are complementary.
+A mature enterprise should be able to use the project model where time-bound coordination is needed and the product model where continuous ownership creates value.
+________________________________________
+18. Conclusion: The Delivery Model Is Changing, but Project Management Is Not Disappearing
+The traditional project-based model has played a major role in enterprise technology and business transformation.
+It remains essential for initiatives with defined scope, deadlines, investment and implementation objectives.
+However, modern digital products and technology platforms require continuous ownership.
+A product does not stop evolving when its first implementation project closes.
+This is driving organisations to establish persistent teams, product-oriented funding, continuous prioritisation and outcome-based performance management.
+The transition is not simply about replacing project managers with product managers or replacing project plans with product roadmaps.
+It is about creating an operating model that connects strategy, investment, delivery and long-term value.
+For project managers, this is an opportunity to expand their capabilities.
+They can continue to lead complex projects and programmes while developing stronger knowledge of product strategy, portfolio management, capacity planning and benefits realisation.
+The future is not necessarily project versus product. It is understanding when each model creates value and ensuring that both work together effectively.
+The organisation that manages this balance can deliver major transformation while maintaining continuous ownership of the products and platforms created through that transformation.
+________________________________________
+19. Key Takeaways
+1.	Projects and products serve different purposes. Projects coordinate time-bound change; products require continuous lifecycle ownership.
+2.	Persistent teams improve continuity. Stable cross-functional teams can retain knowledge and manage ongoing product evolution.
+3.	Funding must align with the operating model. Product teams need predictable capacity and investment with periodic financial reviews.
+4.	Product ownership must be explicit. Product managers, product owners and project managers have related but distinct responsibilities.
+5.	Business value must be measured continuously. Product success extends beyond feature delivery and project closure.
+6.	The PMO must evolve. Portfolio governance should provide visibility across projects, products, investment, capacity and benefits.
+7.	Hybrid delivery is important. Enterprises often need project, programme and product models operating together.
+________________________________________
+20. Reader Engagement Question
+Does your organisation still create a new project for every major technology enhancement, or does it have persistent product teams responsible for long-term business outcomes?
+Do you believe project managers should transition towards product management, or should both roles remain specialised and work together?
+Share your experience and perspective.
+________________________________________
+21. References and Further Reading
+1.	Deloitte – From Project to Product: The Next Frontier of Value Creation
+https://www.deloitte.com/us/en/services/consulting/articles/product-operating-model-framework.html
+2.	McKinsey – What Makes Product Teams Effective?
+https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/what-makes-product-teams-effective
+3.	McKinsey – The Big Product and Platform Shift: Five Actions to Get the Transformation Right
+https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/the-big-product-and-platform-shift-five-actions-to-get-the-transformation-right
+4.	McKinsey – Agile Funding: An Investment Management Approach to Funding Outcomes
+https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/agile-funding-an-investment-management-approach-to-funding-outcomes
+5.	Thoughtworks – Funding Agility: Moving Beyond Project Budgets (23 April 2025)
+https://www.thoughtworks.com/en-in/insights/blog/leadership/funding-agility-moving-beyond-project-budgets
+6.	Martin Fowler – Products Over Projects
+https://martinfowler.com/articles/products-over-projects.html
+7.	Scrum Guide – The Official Guide to Scrum
+https://scrumguides.org/scrum-guide.html
+8.	Project Management Institute – PMBOK Guide and Standards
+https://www.pmi.org/standards/pmbok
+________________________________________
+22. Author Information
+Pradeep Dhote
+Project Management & AI / Digital Transformation Professional
+This article is part of the Project Management & AI Transformation series, exploring the evolving relationship between project management, product management, enterprise governance, technology delivery and business value.
+Copyright: © 2026 Pradeep Dhote. All rights reserved.
+Disclaimer: This article is intended for professional education and discussion. The enterprise case study, programme details, budgets, capacity allocations and performance targets are illustrative. Actual operating models should be designed according to organisational context, regulatory requirements, financial controls and business strategy.

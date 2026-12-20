@@ -1,0 +1,909 @@
+AI Model Governance: Who Is Accountable When an AI System Makes the Wrong Decision?
+Why Enterprise AI Needs Continuous Monitoring, Explainability, Human Oversight and Clear Accountability After Deployment
+________________________________________
+1. Article Information and Document Control
+Field	Details
+Article Series	Project Management & AI Transformation
+Article ID	PM-AI-017
+Category	Artificial Intelligence Governance | Enterprise Risk Management | Project Management
+Author	Pradeep Dhote
+Professional Role	Project Management & AI / Digital Transformation Professional
+Version	1.0
+Status	Portfolio Publication Draft
+Publication Date	20 December 2026
+Estimated Reading Time	18–22 minutes
+Target Audience	AI Programme Managers, Project Managers, CIOs, CTOs, Chief Risk Officers, Data Science Leaders, Compliance Teams and Enterprise Governance Professionals
+Keywords	AI Model Governance, Responsible AI, AI Risk Management, Model Validation, Model Drift, Explainable AI, Human Oversight, AI Accountability, Model Monitoring, Enterprise AI Governance
+________________________________________
+2. Introduction: AI Deployment Is Not the End of AI Accountability
+Imagine an enterprise deploying an AI model to support credit decisions.
+The model has completed development, passed its initial testing, received management approval and gone live. During the first few months, it performs within the agreed accuracy threshold.
+Then something changes.
+The organisation's customer profile evolves. Economic conditions shift. The data entering the model begins to differ from the data used during training. The model continues producing recommendations, but its performance gradually deteriorates.
+Some customers who should qualify for credit are rejected. Others receive approvals that do not align with the organisation's risk policy.
+A customer raises a complaint. The business team investigates and discovers that the AI model influenced the decision.
+The immediate question is:
+Who is accountable for the wrong decision?
+•	The data scientist who developed the model?
+•	The technology vendor who supplied it?
+•	The project manager who coordinated implementation?
+•	The business team that used the recommendation?
+•	The risk officer who approved the deployment?
+•	The organisation's leadership that authorised the investment?
+This is where AI model governance becomes essential.
+AI systems are not ordinary software applications that can be approved once and assumed to behave consistently forever. Their performance can be affected by changing data, business conditions, user behaviour, system integrations, model updates and operating environments.
+A model that performed well during testing may not perform equally well after deployment.
+This creates a fundamental project management challenge.
+Traditional project governance often concentrates on whether the solution was delivered according to scope, schedule, cost and quality requirements. AI governance must go further. It must establish how the system will be monitored, challenged, controlled and improved after it enters business operations.
+The project manager's responsibility is therefore not simply to coordinate model development and deployment. It is to ensure that the organisation has an accountable operating model for the AI system.
+The central principle is simple: an AI model may produce a decision, but accountability for its use must remain with identifiable people and organisations.
+________________________________________
+3. What Is AI Model Governance?
+AI model governance is the framework of policies, processes, responsibilities, controls and monitoring mechanisms used to ensure that AI models are developed, validated, deployed and operated responsibly.
+It establishes how an organisation will:
+1.	Approve AI models before deployment.
+2.	Validate model accuracy and suitability.
+3.	Identify and assess bias and other risks.
+4.	Explain and document model outputs.
+5.	Monitor model performance after deployment.
+6.	Detect model drift and unexpected behaviour.
+7.	Define human review and intervention mechanisms.
+8.	Manage incidents, complaints and model failures.
+9.	Control model changes and retraining.
+10.	Maintain audit trails and operational accountability.
+AI governance is broader than model accuracy.
+A model may achieve high accuracy while still creating unacceptable business, legal, operational or ethical risks.
+For example:
+•	A recruitment model may accurately reproduce historical hiring patterns but disadvantage certain groups.
+•	A fraud detection model may identify suspicious activity but generate excessive false positives.
+•	A customer service AI assistant may provide convincing but incorrect information.
+•	A predictive maintenance model may fail to identify a critical equipment condition.
+•	A financial decision model may produce recommendations that cannot be adequately explained to reviewers.
+The organisation must therefore evaluate whether the model is suitable for its intended purpose, not simply whether it performs well against a technical benchmark.
+3.1 AI Model Governance vs Traditional IT Governance
+Traditional IT Governance	AI Model Governance
+Application availability	Application and model availability
+Software functionality	Model behaviour and performance
+Functional testing	Model validation and performance testing
+Access control	Data, model and output access control
+Software change management	Model, data, prompt and configuration change management
+Application monitoring	Model, data and operational monitoring
+Incident management	Model-related incident management and recovery
+Release approval	Model risk-based approval and deployment acceptance
+Application ownership	Business, model and operational ownership
+Traditional IT controls remain necessary, but AI introduces additional areas of uncertainty.
+For example, a software application may execute the same programmed logic consistently when given the same inputs. An AI system may produce different outputs depending on the model, data, configuration, context or other system conditions.
+This makes continuous evaluation particularly important.
+________________________________________
+4. Why AI Governance Must Continue After Deployment
+One of the most common governance mistakes is treating production deployment as the final project milestone.
+In reality, deployment marks the beginning of a new responsibility: operating and controlling the AI system.
+There are several reasons why an AI model can become unreliable after go-live.
+4.1 Model Drift
+Model drift occurs when the model's behaviour or predictive performance changes over time.
+Two important forms are:
+Data drift: The statistical characteristics of incoming data change compared with the data used during model development or validation.
+Example: A customer segmentation model was trained using historical purchasing patterns. A major change in customer behaviour alters the incoming data distribution.
+Concept drift: The relationship between input variables and the outcome being predicted changes.
+Example: A fraud detection model was trained on historical fraud patterns. Fraud techniques evolve, and previously reliable indicators become less useful.
+Both conditions can affect model performance.
+The project team should establish monitoring thresholds, review responsibilities and corrective actions before deployment.
+4.2 Bias and Unfair Outcomes
+AI models learn patterns from the data and processes used to develop them.
+If historical data contains bias, the model may reproduce or amplify that bias.
+For example, an AI-assisted recruitment system might give lower scores to certain candidate profiles because historical hiring decisions favoured a narrower set of backgrounds.
+Bias testing should examine whether model outcomes differ across relevant groups and whether those differences can be justified for the intended use.
+The assessment must consider:
+•	Data representativeness.
+•	Data quality.
+•	Selection and sampling bias.
+•	Historical decision patterns.
+•	Relevant demographic or protected-group impacts.
+•	False-positive and false-negative rates.
+•	Differences in model performance across user groups.
+•	The consequences of incorrect decisions.
+A single overall accuracy score cannot demonstrate that a model is fair.
+4.3 Changing Business Conditions
+A model may be technically sound but unsuitable when business conditions change.
+Examples include:
+•	New regulatory requirements.
+•	Changes in customer behaviour.
+•	New products or services.
+•	Changes in operational processes.
+•	New fraud patterns.
+•	Changes in network traffic.
+•	New equipment or infrastructure.
+•	Changes in the business rules surrounding the model.
+The organisation must assess whether the model remains appropriate for its intended business purpose.
+4.4 Model and Vendor Updates
+Enterprise AI increasingly depends on external providers, foundation models, cloud platforms and third-party services.
+A vendor may update:
+•	The underlying model.
+•	Model weights or versions.
+•	APIs and interfaces.
+•	Safety controls.
+•	Data processing arrangements.
+•	Prompt templates or system configurations.
+•	Supporting infrastructure.
+A change that appears minor from a technology perspective may affect business outputs.
+The organisation should therefore establish change notification, impact assessment, regression testing and approval requirements for third-party AI services.
+________________________________________
+5. Who Is Accountable When an AI System Makes the Wrong Decision?
+This is the most important question in AI governance.
+The answer is not that one individual is automatically responsible for every AI failure. Accountability depends on the organisation's role, the system's purpose, applicable laws and regulations, contractual arrangements, and the circumstances of the incident.
+However, an enterprise should never allow accountability to disappear between departments or vendors.
+A practical governance model separates several types of ownership.
+5.1 Business Owner
+The business owner is accountable for the business purpose and the consequences of using the AI system within their area.
+Responsibilities include:
+•	Defining the business problem.
+•	Approving the intended use.
+•	Confirming that AI is appropriate for the use case.
+•	Defining acceptable business outcomes.
+•	Approving operational use within delegated authority.
+•	Ensuring that business users follow approved procedures.
+•	Reviewing business impact and customer complaints.
+•	Supporting decisions to restrict or suspend use.
+For example, if an AI system recommends whether a customer transaction should be blocked, the business owner must ensure that the organisation has an appropriate decision process around that recommendation.
+5.2 Model Owner
+The model owner is responsible for the model's lifecycle and technical governance.
+Responsibilities include:
+•	Model documentation.
+•	Model validation coordination.
+•	Performance monitoring.
+•	Model version control.
+•	Drift assessment.
+•	Retraining recommendations.
+•	Model limitations and known risks.
+•	Technical incident investigation.
+•	Model retirement recommendations.
+The model owner should ensure that the model continues to meet its approved performance and risk requirements.
+5.3 Data Owner
+The data owner is responsible for the quality, governance and authorised use of relevant data.
+Responsibilities include:
+•	Data quality.
+•	Data lineage.
+•	Data access and permissions.
+•	Data classification.
+•	Data retention.
+•	Data representativeness.
+•	Data protection requirements.
+•	Investigation of data-related incidents.
+Poor model performance may be caused by changes in input data rather than a defect in the model itself.
+5.4 AI Governance or Risk Committee
+The governance committee provides oversight of AI-related risks and approval decisions.
+Its responsibilities may include:
+•	Reviewing high-risk use cases.
+•	Approving risk acceptance within delegated authority.
+•	Reviewing validation findings.
+•	Assessing fairness and explainability requirements.
+•	Reviewing material model incidents.
+•	Approving significant changes.
+•	Monitoring the AI portfolio.
+•	Escalating matters requiring executive attention.
+The committee should include appropriate representation from business, technology, data science, security, legal, compliance, risk and operations.
+5.5 Project Manager or Programme Manager
+The project manager coordinates the implementation and ensures that governance requirements are translated into deliverables, activities, acceptance criteria and operational handover.
+Responsibilities include:
+•	Establishing governance workstreams.
+•	Identifying stakeholders and accountable owners.
+•	Integrating model validation into the project plan.
+•	Ensuring that risk assessments are completed.
+•	Tracking bias and accuracy testing.
+•	Coordinating security and compliance reviews.
+•	Ensuring that monitoring arrangements are ready.
+•	Managing vendor dependencies.
+•	Maintaining decision and approval records.
+•	Ensuring operational ownership before go-live.
+The project manager does not become the technical owner of the model or the legal decision-maker simply by coordinating the project.
+However, the project manager must ensure that the right people make the required decisions and that unresolved governance gaps are escalated.
+5.6 Human Decision-Maker or Operational User
+Where human oversight is required, the person reviewing an AI recommendation must be adequately trained and empowered.
+Responsibilities may include:
+•	Reviewing AI-generated recommendations.
+•	Recognising system limitations.
+•	Identifying unusual or inconsistent outputs.
+•	Requesting additional review.
+•	Overriding recommendations where authorised.
+•	Escalating suspected model failures.
+•	Recording decisions and reasons.
+Human oversight must be meaningful. A person who is expected to approve hundreds of AI recommendations without sufficient time, information or authority may provide only superficial oversight.
+5.7 Example Accountability Matrix
+Activity	Accountable Owner	Supporting Roles
+Business use-case approval	Business sponsor	Project Manager, Risk
+Model development	Model owner / AI lead	Data scientists, architects
+Data quality	Data owner	Data engineering
+Model validation	Designated validation authority	Model owner, independent reviewers
+Bias and fairness assessment	AI risk / responsible AI function	Business, data science, legal
+Security assessment	Security owner	Architecture, IT
+Deployment approval	Designated business and governance authority	Model owner, operations
+Production monitoring	Operational model owner	MLOps, data science, business
+Human oversight	Business process owner	Trained operational users
+Incident response	Designated incident owner	Business, technology, risk
+Model retirement	Business and model governance authority	Operations, architecture
+Project governance and handover	Project Manager	All workstream owners
+The exact allocation should be documented in the organisation's governance model, RACI and approval framework.
+The key lesson: the project manager coordinates accountability; the organisation must assign accountability to the people who own the business, technical and operational decisions.
+________________________________________
+6. Model Validation: What Must Be Tested Before Approval?
+Model validation is the process of assessing whether an AI model is appropriate, reliable and sufficiently controlled for its intended use.
+It should not be reduced to a demonstration showing that the model produces expected outputs.
+The validation approach should reflect the model type, intended use, risk level and potential consequences of failure.
+6.1 Define Model Acceptance Criteria
+Before development and testing are completed, the project team should agree on measurable acceptance criteria.
+For example, a hypothetical fraud detection model may have the following criteria:
+Validation Area	Illustrative Acceptance Criteria
+Accuracy	Meets an agreed performance threshold on an approved test dataset
+Precision	Meets the business-approved threshold for positive predictions
+Recall	Detects an acceptable proportion of known fraud cases
+False positives	Remains within the agreed operational tolerance
+Fairness	No unexplained material performance disparity across relevant groups
+Explainability	Provides information suitable for the intended reviewer
+Robustness	Handles defined unusual or degraded input conditions
+Security	Passes approved security testing
+Latency	Meets the agreed response-time requirement
+Auditability	Records model version, relevant inputs, output and decision events
+Monitoring	Production monitoring and alerting are operational
+Human oversight	Review and override process is tested where required
+The thresholds must be established by the relevant business, model risk and technical owners. There is no universal accuracy or fairness threshold that is appropriate for every AI use case.
+6.2 Testing Should Cover More Than Accuracy
+A complete validation plan should consider:
+Functional testing: Does the model perform the intended task?
+Performance testing: Does it meet the required performance measures?
+Bias and fairness testing: Are there unjustified differences in outcomes?
+Robustness testing: Does it behave acceptably when inputs are incomplete, unusual or unexpected?
+Explainability testing: Can relevant users understand the factors influencing the output to a level appropriate for the use case?
+Security testing: Can the system be manipulated, accessed improperly or exposed to unacceptable threats?
+Integration testing: Does the model interact correctly with connected applications, data platforms and business workflows?
+Operational testing: Can the organisation monitor, support, recover and control the system?
+User acceptance testing: Can intended users operate the system correctly and understand its limitations?
+6.3 Independent Validation
+For higher-risk applications, validation should not rely exclusively on the same team that developed the model.
+Independent review can help identify:
+•	Weak testing assumptions.
+•	Data leakage.
+•	Overfitting.
+•	Inappropriate evaluation metrics.
+•	Unexplained performance differences.
+•	Inadequate documentation.
+•	Unrecognised operational risks.
+The organisation should define when independent validation is mandatory and who has authority to approve the findings.
+________________________________________
+7. Bias and Accuracy: Understanding the Difference
+Accuracy is important, but it does not provide a complete picture of model quality.
+Consider a hypothetical recruitment model that evaluates 1,000 applications.
+The model achieves an overall accuracy of 90%.
+At first glance, this appears satisfactory.
+However, further analysis shows that the model performs substantially worse for a particular group of applicants.
+The overall accuracy figure hides a potentially important problem.
+This demonstrates why validation should examine performance across relevant populations and decision outcomes.
+7.1 Important Model Evaluation Metrics
+Metric	What It Measures	Why It Matters
+Accuracy	Overall proportion of correct predictions	General performance indicator
+Precision	Proportion of positive predictions that are correct	Helps understand false-positive exposure
+Recall	Proportion of actual positive cases identified	Helps understand missed cases
+F1 Score	Balance between precision and recall	Useful where both matter
+False Positive Rate	Proportion of negative cases incorrectly classified as positive	Helps assess unnecessary interventions
+False Negative Rate	Proportion of positive cases incorrectly classified as negative	Helps assess missed detections
+Calibration	Whether predicted probabilities align with observed outcomes	Important when outputs represent confidence or probability
+Group Performance	Differences in relevant metrics across groups	Helps identify potential unfairness
+The correct metrics depend on the business use case.
+For example:
+•	In fraud detection, missed fraud and unnecessary transaction blocks have different consequences.
+•	In healthcare, false negatives and false positives may have significant consequences for people.
+•	In predictive maintenance, missing a critical failure may be more costly than generating an additional inspection.
+•	In recruitment, the organisation must consider the fairness and appropriateness of the decision process, not simply prediction accuracy.
+7.2 Fairness Testing Requires Context
+Fairness cannot be established by selecting one mathematical metric and applying it to every AI model.
+Different fairness measures can conflict, particularly when underlying group characteristics or outcome rates differ.
+The organisation should:
+1.	Identify potentially affected groups.
+2.	Assess the relevance and legality of the data used.
+3.	Select appropriate fairness measures.
+4.	Examine outcome differences.
+5.	Investigate the causes of disparities.
+6.	Document limitations and decisions.
+7.	Define mitigation and monitoring arrangements.
+The purpose is not to produce a reassuring fairness score. It is to understand and manage the real-world impact of the system.
+________________________________________
+8. Model Drift and Continuous Performance Monitoring
+Model governance must establish what happens after deployment.
+A model should not remain in production simply because it passed its original validation.
+The organisation needs a monitoring framework that detects changes in data, performance, outputs and operating conditions.
+8.1 What Should Be Monitored?
+A practical model monitoring framework can include the following dimensions.
+Monitoring Dimension	Example Indicators
+Data quality	Missing values, invalid records, unusual distributions
+Data drift	Changes in input feature distributions
+Concept drift	Changes in the relationship between inputs and outcomes
+Model performance	Accuracy, precision, recall, error rates
+Fairness	Performance differences across relevant groups
+Operational health	Availability, latency, processing failures
+Business outcomes	Fraud losses, downtime, customer complaints, productivity
+Human oversight	Override rate, review backlog, escalation volume
+Security	Suspicious access, unusual activity, security alerts
+Model changes	Version changes, retraining events, configuration changes
+The monitoring design should identify the metric, data source, owner, review frequency, alert threshold and corrective action.
+8.2 Illustrative Model Monitoring Thresholds
+Consider a hypothetical fraud detection model.
+Metric	Approved Baseline	Illustrative Alert Condition	Potential Action
+Precision	92%	Falls below 88%	Investigate false positives
+Recall	90%	Falls below 85%	Review missed fraud cases
+Input data drift	Baseline distribution	Significant sustained deviation	Data and model investigation
+API availability	99.9% target	Below agreed service threshold	Operations incident
+Average response time	300 ms	Above 500 ms	Performance investigation
+Human override rate	5%	Sustained increase above 12%	Review model recommendations
+Customer complaints	Established baseline	Material increase	Business and risk review
+These values are illustrative, not industry standards. Actual thresholds should be established through validation, business impact assessment and operational risk tolerance.
+8.3 Model Monitoring Is Not the Same as Model Retraining
+A common mistake is assuming that when a model's performance declines, the solution is simply to retrain it.
+That may be appropriate, but it should not be automatic.
+Before retraining, the organisation should investigate:
+•	Whether the input data has changed.
+•	Whether the data pipeline is functioning correctly.
+•	Whether the business process has changed.
+•	Whether the model is being used outside its approved scope.
+•	Whether the performance issue is temporary or sustained.
+•	Whether the training data is still representative.
+•	Whether the proposed new model introduces different risks.
+Retraining must follow model change control, testing and approval requirements.
+________________________________________
+9. Human Oversight: Keeping People in Control
+Human oversight is one of the most important safeguards in enterprise AI.
+However, simply placing a human approval button in an application does not create meaningful oversight.
+A person must have the information, competence, time and authority needed to review the AI output.
+9.1 Three Practical Human Oversight Models
+Model 1: Human-in-the-Loop
+A human reviews and approves a recommendation before the decision is executed.
+Example: A loan application is assessed by AI, but a qualified credit officer makes the final decision.
+Model 2: Human-on-the-Loop
+The AI system operates within approved boundaries while a human monitors performance and can intervene when required.
+Example: An AI system monitors network alarms and recommends corrective actions. The network operations team supervises the system and can stop automated actions.
+Model 3: Human-in-Command
+A designated human authority retains overall control over the system's purpose, operating boundaries and continued use.
+Example: A business governance authority approves the permitted uses of an enterprise AI system and can restrict or suspend its deployment.
+The appropriate oversight model depends on the system's risk, autonomy and operating context.
+9.2 Define Human Intervention and Escalation
+Before go-live, the project manager should ensure that the organisation has defined:
+•	Which decisions require human approval.
+•	Which decisions may be automated.
+•	Which users are authorised to override outputs.
+•	What information reviewers can access.
+•	What conditions trigger escalation.
+•	Who can suspend the model.
+•	Who can approve its return to service.
+•	How decisions and overrides are recorded.
+For high-impact decisions, human reviewers should not be expected to accept AI recommendations without adequate scrutiny.
+9.3 Example Escalation Process
+1.	AI model produces an unexpected or potentially harmful output.
+2.	Monitoring system or user identifies the issue.
+3.	Operational team records the incident.
+4.	Designated owner assesses severity and immediate impact.
+5.	Business owner and risk function are informed.
+6.	Model use is restricted or suspended if necessary.
+7.	Technical teams investigate the cause.
+8.	Corrective action is tested and approved.
+9.	The authorised owner approves restoration.
+10.	Lessons learned are incorporated into governance controls.
+The organisation should also define how affected users or customers are informed and how decisions are reconsidered where appropriate.
+________________________________________
+10. Audit Trails and Explainability: Making AI Decisions Traceable
+An organisation should be able to investigate an AI-assisted decision after it occurs.
+Without adequate records, it may be difficult to establish:
+•	Which model produced the output.
+•	Which version was used.
+•	What relevant data was supplied.
+•	What recommendation was generated.
+•	Whether a human reviewed it.
+•	Whether the recommendation was accepted or overridden.
+•	Which business rules were applied.
+•	Whether the system was operating within approved conditions.
+10.1 What Should an AI Audit Trail Capture?
+A practical audit record may include:
+Audit Field	Description
+Event ID	Unique transaction or decision reference
+Timestamp	Date and time of the event
+AI System ID	Identifies the AI application
+Model Version	Version used to produce the output
+Input Reference	Secure reference to relevant input data
+Output	Model recommendation or classification
+Confidence Information	Relevant model confidence or uncertainty information, where available
+Explanation	Explanation or supporting factors appropriate to the model
+Human Reviewer	Identity or authorised role of reviewer
+Final Decision	Approved, rejected, modified or escalated
+Override Reason	Reason for a human override
+Policy Version	Applicable business rule or policy version
+Incident Reference	Associated issue or incident, if applicable
+Audit design must also consider privacy, security, access controls, data minimisation and retention requirements. Recording every piece of sensitive information is not automatically appropriate.
+10.2 Explainability Is Not Just a Technical Feature
+Explainability helps different stakeholders understand different aspects of an AI system.
+For example:
+•	A data scientist may need to understand model features and performance.
+•	A business manager may need to understand the factors influencing a recommendation.
+•	An auditor may need evidence of validation and approval.
+•	A customer may need an appropriate explanation of a decision affecting them.
+•	A regulator may require information about system design, operation and control.
+The explanation should be suitable for the intended audience and decision.
+An explanation should not create false confidence. Some complex models have limitations in how precisely their individual outputs can be explained.
+The organisation should document those limitations and select an appropriate model and oversight approach for the use case.
+________________________________________
+11. AI Model Governance Across the Project Lifecycle
+AI governance should be integrated into the project lifecycle rather than introduced as a final compliance activity.
+A practical project manager can structure governance across eight phases.
+Phase	Project Management Activities	Governance Deliverables
+1. Business Assessment	Define problem, stakeholders and expected outcomes	AI use-case assessment, business case
+2. Risk Classification	Identify impact, sensitivity and risk exposure	AI risk assessment, risk classification
+3. Solution Design	Review model, data, architecture and controls	Solution design, data governance plan
+4. Development	Coordinate model development and documentation	Model documentation, data lineage
+5. Validation	Coordinate accuracy, bias, security and robustness testing	Model validation report
+6. Deployment Readiness	Confirm approvals, monitoring and human oversight	Go-live checklist, approval record
+7. Production Operations	Establish monitoring, incident and change processes	Monitoring dashboard, incident process
+8. Continuous Improvement	Review outcomes, drift, changes and benefits	Periodic model review, retraining or retirement decision
+The project manager should ensure that each phase has defined entry and exit criteria.
+A project should not pass a governance gate merely because its technical development is complete.
+11.1 Example Go-Live Governance Gate
+Before production deployment, confirm that:
+•	The business purpose and intended use are approved.
+•	Model validation has been completed.
+•	Accuracy and performance thresholds are met.
+•	Bias and fairness assessments are documented.
+•	Security and privacy reviews are complete.
+•	Model limitations are documented.
+•	Human oversight is operational where required.
+•	Monitoring thresholds and alerts are configured.
+•	Incident and escalation procedures are tested.
+•	Model and data owners are formally assigned.
+•	Audit and record-retention arrangements are defined.
+•	Vendor responsibilities are documented.
+•	Business and operational owners have accepted the handover.
+Any unresolved high-impact issue should be assessed by the designated governance authority rather than informally accepted to protect the project schedule.
+________________________________________
+12. Illustrative Enterprise Case Study: AI Model Failure After Deployment
+Scenario: AI-Based Customer Risk Assessment Programme
+The following case study is hypothetical and is intended to demonstrate project governance practices. It does not describe an actual project delivered by the author.
+12.1 Programme Background
+A financial services organisation decides to deploy an AI-based customer risk assessment model.
+The objective is to improve the speed and consistency of customer assessments while supporting the existing risk management process.
+The programme includes:
+•	AI model development.
+•	Customer data integration.
+•	Model validation.
+•	Risk scoring application.
+•	Integration with the customer management platform.
+•	User dashboards.
+•	Operational monitoring.
+•	Human review and approval workflows.
+Illustrative programme details
+Parameter	Details
+Programme Duration	9 months
+Illustrative Budget	₹8 crore
+Business Sponsor	Chief Risk Officer
+Technology Sponsor	CIO
+Delivery Owner	Programme Manager
+Model Owner	Head of Data Science
+Business Owner	Customer Risk Director
+Governance Owner	AI Risk Committee
+Deployment Model	Enterprise-hosted AI platform
+Primary Users	Customer Risk Assessment Teams
+12.2 Initial Project Delivery
+The project completes development and initial testing.
+The model achieves the agreed validation thresholds on the approved test dataset.
+The application is integrated with the existing customer management platform.
+User acceptance testing is completed, and the organisation approves production deployment.
+During the initial operating period, the model performs within the expected range.
+However, several months later, customer behaviour and the composition of incoming applications begin to change.
+The model's recommendations become less reliable for certain customer segments.
+The operations team also observes an increase in manual overrides.
+The issue is initially treated as a business process concern rather than an AI model performance problem.
+A subsequent investigation identifies data distribution changes and a deterioration in model performance.
+12.3 What Went Wrong?
+The investigation identifies several governance weaknesses.
+Area	Governance Gap	Business Consequence
+Monitoring	No clearly defined model drift thresholds	Performance deterioration detected late
+Ownership	No clearly assigned operational model owner	Delayed investigation
+Validation	Limited testing across changing customer profiles	Weaknesses not identified before deployment
+Human Oversight	Reviewers lacked clear escalation criteria	Inconsistent handling of unusual outputs
+Audit Trail	Model version and decision records were incomplete	Difficult incident reconstruction
+Vendor Governance	Model update notification process was unclear	Limited visibility of external changes
+Risk Governance	No regular post-deployment review	Risks remained unresolved
+The issue was not simply a model development failure.
+It was a failure to establish a sufficiently mature operating and governance framework.
+12.4 Project Manager's Recovery Approach
+The programme manager coordinates a structured recovery initiative.
+Step 1: Contain the issue
+•	Inform the business sponsor and AI governance committee.
+•	Restrict affected use cases where necessary.
+•	Introduce additional human review.
+•	Preserve relevant logs and evidence.
+•	Assess whether affected decisions require reconsideration.
+Step 2: Investigate the root cause
+•	Review input data quality.
+•	Analyse data drift.
+•	Compare current performance with the validation baseline.
+•	Review model versions and changes.
+•	Assess group-level performance.
+•	Review operational user feedback.
+Step 3: Strengthen governance
+•	Assign a formal model owner.
+•	Establish a production monitoring framework.
+•	Define model risk thresholds.
+•	Introduce periodic validation.
+•	Establish model change approval.
+•	Improve audit logging.
+Step 4: Improve human oversight
+•	Define mandatory review conditions.
+•	Train operational users.
+•	Introduce an escalation mechanism.
+•	Record overrides and reasons.
+•	Establish a process for reconsidering affected decisions.
+Step 5: Revalidate and restore
+•	Correct data pipeline issues.
+•	Develop or retrain the model where justified.
+•	Conduct independent validation.
+•	Complete regression and user acceptance testing.
+•	Obtain formal approval before restoring the affected use case.
+12.5 Illustrative Recovery Outcomes
+Measure	Initial Condition	Recovery Objective
+Model monitoring	Ad hoc review	Scheduled automated monitoring
+Model ownership	Unclear	Named business and technical owners
+Validation	Pre-deployment only	Pre-deployment and periodic validation
+Human review	Informal	Defined risk-based review workflow
+Audit records	Incomplete	Traceable decision records
+Vendor changes	Informal notification	Contractual and operational change process
+Incident handling	Reactive	Documented response and escalation process
+The recovery objective is not merely to improve model accuracy.
+It is to establish a controlled operating environment in which performance issues can be detected, investigated and addressed before they create unacceptable business consequences.
+Key lesson: A successful AI programme must deliver both a working model and a sustainable governance capability.
+________________________________________
+13. AI Governance Deliverables Every Project Manager Should Track
+AI governance requires practical artefacts that demonstrate ownership, approval, control and operational readiness.
+A project manager should ensure that the following deliverables are included in the project plan where relevant.
+Document / Tracker	Purpose	Primary Owner
+AI Project Charter	Defines purpose, scope and objectives	Project Manager / Sponsor
+AI Use-Case Register	Records AI use cases and intended purpose	AI Governance
+AI Risk Assessment	Identifies potential business and operational risks	Risk Owner
+Model Inventory	Records models, versions and owners	Model Governance
+Data Inventory	Records relevant datasets and data ownership	Data Owner
+Data Lineage Document	Tracks data sources and transformations	Data Engineering
+Model Documentation	Describes model design, limitations and intended use	Model Owner
+Model Validation Report	Records validation methodology and findings	Validation Authority
+Bias and Fairness Assessment	Evaluates relevant group-level outcomes	Responsible AI / Risk
+Explainability Assessment	Defines how outputs can be interpreted	Model Owner
+Security Assessment	Reviews security threats and controls	Security Team
+Human Oversight Plan	Defines review, override and escalation	Business Owner
+Model Monitoring Plan	Defines performance and drift monitoring	Model Owner / MLOps
+AI Incident Register	Records AI-related incidents and actions	Operations / Risk
+Model Change Register	Tracks model, data and configuration changes	Model Owner
+AI Approval Register	Records formal governance approvals	AI Governance
+AI Audit Log	Provides traceable system and decision records	Operations / Technology
+Operational Handover	Transfers ownership into business operations	Project Manager
+Benefits Realisation Plan	Tracks expected business benefits	Business Owner
+These artefacts should not become documentation created only to satisfy an audit.
+Each document should support an actual governance decision or operational activity.
+________________________________________
+14. AI Governance Dashboard: What Should Management See?
+Senior management does not need every technical metric from every model.
+It needs a consolidated view of the organisation's AI portfolio, major risks, model performance and governance status.
+A practical AI governance dashboard can include five areas.
+14.1 Portfolio Overview
+•	Total AI models in production.
+•	Models under development.
+•	Models awaiting approval.
+•	Models classified as high risk.
+•	Models overdue for review.
+•	Models owned by third parties.
+14.2 Model Performance
+•	Models meeting approved performance thresholds.
+•	Models with deteriorating performance.
+•	Models generating drift alerts.
+•	Models requiring revalidation.
+•	Models with unresolved validation findings.
+14.3 Risk and Compliance
+•	Open high-severity AI risks.
+•	Overdue risk mitigation actions.
+•	Unresolved bias assessment findings.
+•	Outstanding security findings.
+•	Models with incomplete documentation.
+•	Models with unresolved approval conditions.
+14.4 Operational Health
+•	Model availability.
+•	Inference latency.
+•	Failed model requests.
+•	Incident frequency.
+•	Mean time to detect AI incidents.
+•	Mean time to resolve AI incidents.
+14.5 Human Oversight
+•	Number of decisions requiring review.
+•	Human override rate.
+•	Escalation volume.
+•	Review backlog.
+•	Decisions awaiting approval.
+•	Complaints related to AI-assisted decisions.
+14.6 Illustrative Executive Dashboard
+Governance KPI	Illustrative Target	Current Status
+Production models with named owners	100%	95%
+Production models with monitoring	100%	90%
+High-risk models with completed validation	100%	85%
+Models reviewed within policy period	100%	88%
+Critical incidents with documented RCA	100%	100%
+High-severity findings overdue	0	3
+Human oversight training completion	100%	92%
+These figures are hypothetical. They demonstrate the type of information management can use to identify governance gaps.
+A dashboard should show not only a percentage but also the owner, due date, severity and corrective action for each material gap.
+________________________________________
+15. Third-Party AI and Vendor Governance
+Many organisations do not develop every AI model themselves.
+They use external AI platforms, cloud services, foundation models, APIs, software vendors and managed service providers.
+This creates additional accountability challenges.
+A vendor may operate the model, but the enterprise remains responsible for ensuring that its own use of the system is properly governed.
+Before onboarding an external AI service, the project manager should coordinate reviews covering:
+Technical transparency
+•	Model capabilities and limitations.
+•	Available performance information.
+•	Version management.
+•	Model update practices.
+•	Known limitations and intended use.
+Data governance
+•	Data storage and processing locations.
+•	Data retention and deletion.
+•	Use of customer data for model training.
+•	Data access and confidentiality.
+•	Data transfer arrangements.
+Security
+•	Identity and access management.
+•	Encryption.
+•	Security testing.
+•	Vulnerability management.
+•	Incident notification.
+Operational governance
+•	Service availability.
+•	Monitoring responsibilities.
+•	Support arrangements.
+•	Incident escalation.
+•	Recovery and business continuity.
+Contractual governance
+•	Audit and assurance rights where appropriate.
+•	Service-level commitments.
+•	Change notification.
+•	Data processing obligations.
+•	Liability and indemnity provisions.
+•	Exit and transition arrangements.
+The organisation should also understand which responsibilities belong to the provider and which remain with the deployer or customer.
+A vendor assurance report is useful evidence, but it does not replace the enterprise's own assessment of whether the AI service is suitable for its intended use.
+________________________________________
+16. AI Model Change Management
+AI models evolve.
+An organisation may change the model, update training data, modify prompts, adjust thresholds, change an external API or introduce a new model version.
+Each change can affect business outcomes.
+The project manager should ensure that AI changes are governed through a formal change management process.
+16.1 Examples of Changes Requiring Assessment
+Change Type	Potential Impact
+New model version	Different outputs or performance
+New training dataset	Changed model behaviour or bias
+Updated business rules	Different decision outcomes
+Prompt modification	Different generative AI responses
+New API provider	Changed security and service dependencies
+Feature engineering change	Altered model predictions
+Threshold adjustment	Changed false-positive and false-negative balance
+Infrastructure change	Latency, availability or processing impact
+Model retraining	Changed performance and risk profile
+16.2 Model Change Approval Process
+A practical workflow:
+1.	Change request raised.
+2.	Business and technical impact assessed.
+3.	Risk classification reviewed.
+4.	Data and model impact analysed.
+5.	Required testing defined.
+6.	Validation completed.
+7.	Business acceptance obtained.
+8.	Governance approval secured where required.
+9.	Controlled production release completed.
+10.	Post-release monitoring conducted.
+11.	Change records and documentation updated.
+Emergency changes should have a controlled expedited process with appropriate approval, evidence and retrospective review.
+________________________________________
+17. Common AI Governance Mistakes
+Mistake 1: Treating Model Accuracy as the Only Success Measure
+A high accuracy score does not automatically establish fairness, reliability, security or suitability.
+Better approach: Define a balanced set of technical, business, risk and operational acceptance criteria.
+Mistake 2: Assuming the Vendor Is Fully Accountable
+Organisations may rely heavily on vendors without defining their own responsibilities.
+Better approach: Establish clear provider, deployer, business and operational responsibilities.
+Mistake 3: Treating Governance as a Pre-Deployment Checklist
+AI risks can emerge after the model enters production.
+Better approach: Establish continuous monitoring and periodic governance reviews.
+Mistake 4: No Named Model Owner
+When performance declines, teams may debate responsibility instead of investigating the issue.
+Better approach: Assign named business, model, data and operational owners.
+Mistake 5: Weak Human Oversight
+A nominal approval step does not guarantee meaningful human control.
+Better approach: Give reviewers the authority, information, competence and time to intervene.
+Mistake 6: Ignoring Model Drift
+A model may gradually become less reliable without generating a visible application failure.
+Better approach: Monitor data, model performance, business outcomes and operational indicators.
+Mistake 7: Incomplete Audit Trails
+Without decision records, the organisation may struggle to reconstruct an incident.
+Better approach: Define audit requirements during solution design and test them before go-live.
+Mistake 8: No Governance for Model Updates
+External model updates or internal retraining can change behaviour.
+Better approach: Apply model change control, validation and approval.
+Mistake 9: No Retirement Strategy
+Organisations may continue using models that are no longer suitable.
+Better approach: Define conditions for restricting, replacing or retiring an AI model.
+________________________________________
+18. A Practical 90-Day AI Governance Improvement Roadmap
+An organisation that has already deployed AI can use a structured 90-day initiative to improve governance maturity.
+Days 1–30: Establish Visibility and Ownership
+Objectives:
+•	Understand the existing AI landscape.
+•	Identify production models.
+•	Confirm business and technical owners.
+•	Identify high-impact use cases.
+•	Review existing risk and validation evidence.
+Activities:
+1.	Build an AI model inventory.
+2.	Identify model providers and dependencies.
+3.	Map business processes using AI.
+4.	Review current model documentation.
+5.	Identify missing owners.
+6.	Assess current monitoring arrangements.
+7.	Identify critical governance gaps.
+Deliverables:
+•	AI model inventory.
+•	AI ownership register.
+•	Initial risk assessment.
+•	Governance gap analysis.
+•	Executive findings report.
+Days 31–60: Implement Controls
+Objectives:
+•	Establish model oversight.
+•	Improve validation and monitoring.
+•	Define incident and change processes.
+Activities:
+1.	Define risk-based model review requirements.
+2.	Establish model validation criteria.
+3.	Introduce monitoring thresholds.
+4.	Define bias and fairness review.
+5.	Implement human escalation workflows.
+6.	Establish audit trail requirements.
+7.	Define vendor governance controls.
+8.	Introduce model change management.
+Deliverables:
+•	AI governance policy.
+•	Model validation framework.
+•	Monitoring plan.
+•	Human oversight plan.
+•	Incident management process.
+•	Model change register.
+Days 61–90: Operationalise and Measure
+Objectives:
+•	Embed governance into business operations.
+•	Demonstrate management visibility.
+•	Establish continuous improvement.
+Activities:
+1.	Implement an AI governance dashboard.
+2.	Conduct the first formal model review.
+3.	Test incident and escalation procedures.
+4.	Review unresolved validation findings.
+5.	Train operational users.
+6.	Conduct governance committee reviews.
+7.	Define the annual AI governance roadmap.
+Deliverables:
+•	AI governance dashboard.
+•	Model review reports.
+•	Operational ownership confirmation.
+•	Training records.
+•	AI governance committee report.
+•	Continuous improvement roadmap.
+The 90-day roadmap should be prioritised according to the organisation's risk exposure and the number and complexity of its AI systems. It is not a substitute for legal or regulatory compliance programmes.
+________________________________________
+19. Frameworks and Standards Supporting AI Governance
+Several established frameworks and standards can help organisations structure their governance approach.
+19.1 NIST AI Risk Management Framework
+The NIST AI Risk Management Framework provides four core functions:
+•	GOVERN: Establish policies, roles, responsibilities and accountability.
+•	MAP: Understand the context and identify AI risks.
+•	MEASURE: Assess and monitor risks and trustworthiness characteristics.
+•	MANAGE: Prioritise and respond to identified risks.
+An important feature is that governance is cross-cutting. It informs the other functions throughout the AI lifecycle.
+This is useful for project managers because it provides a structured way to connect project governance, technical validation, risk management and operational monitoring.
+19.2 ISO/IEC 42001:2023
+ISO/IEC 42001 specifies requirements for establishing, implementing, maintaining and continually improving an Artificial Intelligence Management System.
+It can help organisations establish a repeatable management system for AI-related responsibilities, risks and controls.
+For enterprise programmes, it provides a foundation for integrating AI governance into organisational processes rather than treating each AI project as an isolated activity.
+19.3 EU Artificial Intelligence Act
+The EU AI Act establishes obligations for relevant AI systems and the organisations involved in providing and deploying them.
+Its provisions include requirements relating to human oversight, deployer responsibilities and post-market monitoring for high-risk AI systems.
+The specific obligations depend on the organisation's role, the system's classification, applicable provisions and implementation timeline.
+Organisations operating across jurisdictions should obtain appropriate legal and compliance guidance rather than assuming that one framework applies identically everywhere.
+19.4 How Project Managers Can Use These Frameworks
+Governance Need	Relevant Framework Contribution
+AI governance structure	NIST AI RMF – GOVERN
+Use-case risk identification	NIST AI RMF – MAP
+Model testing and measurement	NIST AI RMF – MEASURE
+Risk treatment and monitoring	NIST AI RMF – MANAGE
+Organisational AI management system	ISO/IEC 42001
+Human oversight and applicable legal duties	EU AI Act
+Post-deployment monitoring	NIST AI RMF and applicable AI Act provisions
+These frameworks are not interchangeable, and adopting a framework does not automatically establish compliance with every applicable law.
+________________________________________
+20. The Future Project Manager: From AI Delivery Coordinator to AI Governance Enabler
+As organisations adopt AI across business processes, the project manager's role will expand.
+The traditional project manager focuses on delivering scope, schedule, cost and quality.
+The AI programme manager must also understand how the delivered system will be controlled throughout its operational life.
+This requires stronger coordination across:
+•	Data science.
+•	Software engineering.
+•	Enterprise architecture.
+•	Cybersecurity.
+•	Legal and compliance.
+•	Business operations.
+•	Risk management.
+•	Vendor management.
+•	Internal audit.
+•	Executive governance.
+The project manager does not need to become a data scientist, model auditor or legal expert.
+However, they must understand enough to ask the right questions, identify missing controls, coordinate expert reviews and ensure that decisions are made by authorised owners.
+A capable AI programme manager should be able to ask:
+1.	What business decision will this AI system influence?
+2.	Who owns the business outcome?
+3.	Who owns the model?
+4.	How was the model validated?
+5.	How has bias been assessed?
+6.	What happens when performance deteriorates?
+7.	Who can override or suspend the system?
+8.	How are model changes controlled?
+9.	What evidence is available for audit?
+10.	Who owns the system after project closure?
+These questions should be part of project governance from the beginning.
+________________________________________
+21. Conclusion: AI Can Make Decisions, but Organisations Must Own the Consequences
+AI is becoming an important part of enterprise decision-making.
+Organisations are using models to assess risk, identify fraud, automate operations, predict equipment failures, support customer interactions and improve business processes.
+However, AI adoption introduces responsibilities that do not disappear when a project reaches go-live.
+A model may become less accurate. Data may change. Bias may emerge. A vendor may update its service. A recommendation may create an unexpected business impact.
+When this happens, the organisation must know who is responsible for investigating the issue, who can intervene, who can approve corrective action and how affected decisions will be handled.
+This is why AI model governance must be designed as a continuous operating capability.
+For project managers, the lesson is clear:
+Do not close an AI project simply because the model has been deployed. Close the delivery phase only when ownership, monitoring, validation, human oversight, incident management and operational acceptance are established.
+A successful AI programme is not one that merely puts an intelligent model into production.
+It is one that enables the organisation to use that model responsibly, monitor its behaviour, recognise its limitations and remain accountable for the outcomes.
+________________________________________
+22. Key Takeaways
+1.	AI accountability must be assigned to people and organisations. An AI model cannot take organisational responsibility for its outputs.
+2.	Deployment is the beginning of operational governance. Models require monitoring, review and control throughout their lifecycle.
+3.	Accuracy is not enough. Validation should also consider fairness, robustness, explainability, security and business impact.
+4.	Model drift must be actively monitored. Changes in data and business conditions can reduce model reliability.
+5.	Human oversight must be meaningful. Reviewers need competence, information and authority to intervene.
+6.	Auditability is essential. Organisations should be able to reconstruct relevant model outputs, versions, reviews and decisions.
+7.	The project manager must make governance operational. Roles, acceptance criteria, monitoring, escalation and handover should be integrated into the delivery plan.
+________________________________________
+23. Reader Engagement Question
+If an AI system makes a wrong decision in your organisation, can you identify who owns the investigation, who has the authority to suspend the model and who is accountable for the final business decision?
+Is AI governance already part of your project lifecycle, or is it still treated as a compliance activity before deployment?
+Share your perspective and experience.
+________________________________________
+24. References and Further Reading
+1.	NIST – Artificial Intelligence Risk Management Framework (AI RMF 1.0)
+https://www.nist.gov/itl/ai-risk-management-framework
+2.	NIST – AI RMF Core and Playbook
+https://airc.nist.gov/airmf-resources/
+3.	ISO – ISO/IEC 42001:2023, Artificial Intelligence Management System
+https://www.iso.org/standard/42001
+4.	European Commission – EU AI Act, Article 14: Human Oversight
+https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-14
+5.	European Commission – EU AI Act, Article 26: Obligations of Deployers of High-Risk AI Systems
+https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-26
+6.	European Commission – EU AI Act, Article 72: Post-Market Monitoring
+https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-72
+7.	NIST – AI RMF Measure Function
+https://airc.nist.gov/airmf-resources/airmf/5-sec-core/
+8.	NIST – AI RMF Manage Function
+https://airc.nist.gov/airmf-resources/playbook/manage/
+________________________________________
+25. Author Information
+Pradeep Dhote
+Project Management & AI / Digital Transformation Professional
+This article is part of the Project Management & AI Transformation series, exploring how project management, enterprise governance, technology delivery and AI are evolving together.
+Copyright: © 2026 Pradeep Dhote. All rights reserved.
+Disclaimer: This article is intended for professional education and discussion. The case study, programme details, budgets, performance figures and acceptance thresholds are illustrative. The article does not constitute legal, regulatory or technical certification advice. Organisations should assess applicable requirements and obtain appropriate specialist guidance.

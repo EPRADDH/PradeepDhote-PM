@@ -1,0 +1,919 @@
+From 5G to 6G: What Telecom Project Managers Should Start Preparing for Today
+Understanding 5G Evolution, AI-Native Networks, Open RAN, Integrated Sensing, Non-Terrestrial Networks and the Long-Term Migration to IMT-2030
+________________________________________
+1. Article Information and Document Control
+Field	Details
+Article Series	Project Management & AI Transformation
+Article ID	PM-TELECOM-019
+Category	Telecom Transformation	5G	6G	Network Architecture	Programme Management
+Author	Pradeep Dhote				
+Professional Role	Project Management & AI / Digital Transformation Professional				
+Version	1.0				
+Status	Portfolio Publication Draft				
+Publication Date	20 December 2026				
+Estimated Reading Time	18–22 minutes				
+Target Audience	Telecom Project Managers, Programme Managers, Network Architects, CTOs, CIOs, Technology Strategy Leaders, R&D Leaders and Telecom Transformation Professionals				
+Keywords	5G to 6G Migration, IMT-2030, 6G Network Architecture, AI-Native Networks, O-RAN, Cloud-Native Networks, Integrated Sensing and Communication, Non-Terrestrial Networks, Spectrum Planning, Telecom Project Management				
+________________________________________
+2. Introduction: Should Telecom Project Managers Start Preparing for 6G Today?
+The telecom industry is still investing heavily in 5G.
+Operators are expanding coverage, improving capacity, deploying 5G Standalone networks, introducing network slicing, modernising transport infrastructure and exploring private 5G use cases across manufacturing, logistics, mining, healthcare and other industries.
+At the same time, the industry is preparing for the next generation of mobile communications: 6G, also known as IMT-2030.
+This creates an important question for telecom project managers:
+If 5G networks are still evolving, why should organisations start preparing for 6G now?
+Because the next generation of telecommunications will not be just another radio network upgrade.
+The 6G vision extends beyond faster mobile broadband. It includes AI-native network capabilities, integrated sensing and communication, immersive communication, ubiquitous connectivity, advanced reliability, energy efficiency and the closer integration of terrestrial and non-terrestrial networks.
+These developments will influence how telecom operators plan their infrastructure, select vendors, manage technology investments, design networks and deliver services.
+The project management challenge is therefore much broader than preparing a rollout schedule.
+It involves managing uncertainty, coordinating research and development, evaluating emerging technologies, planning interoperability, validating new architecture options and ensuring that today's infrastructure investments do not unnecessarily restrict tomorrow's network evolution.
+There is also an important reality to understand.
+As of December 2026, 6G is progressing through the international framework, evaluation and standardisation process. The ITU has approved three important IMT-2030 technical reports in November 2026, with candidate radio-interface submissions expected to begin in February 2027. This is meaningful progress, but it does not mean that every future 6G technology, interface or commercial architecture has already been finalised.
+The project manager should therefore prepare for 6G without treating research concepts as confirmed commercial requirements.
+The objective is not to start deploying 6G prematurely. It is to make today's telecom infrastructure, teams, investments and governance processes ready to evolve.
+________________________________________
+3. Understanding the Evolution from 5G to 6G
+To understand the project management implications, it is useful to look at the evolution of mobile networks.
+Generation	Primary Evolution	Industry Impact
+2G	Digital voice and basic messaging	Mobile communication became widely accessible
+3G	Mobile internet and data services	Internet access expanded to mobile devices
+4G	High-speed mobile broadband and all-IP networks	Video streaming, mobile applications and digital services expanded
+5G	Enhanced broadband, low latency, massive connectivity and network slicing capabilities	Industrial connectivity, private networks, connected devices and advanced enterprise services
+6G / IMT-2030	Intelligent connectivity, integrated sensing, immersive communication and ubiquitous connectivity	Potential convergence of communication, sensing, computing, AI and terrestrial/non-terrestrial connectivity
+The transition between generations is not a simple replacement exercise.
+Each generation builds on technology, infrastructure, standards, spectrum and operational experience from earlier generations.
+For example, 5G deployments have already introduced capabilities that are relevant to future network evolution:
+•	Cloud-native network functions.
+•	Service-based core architecture.
+•	Network automation.
+•	Network slicing.
+•	Edge computing.
+•	Massive MIMO.
+•	Open and virtualised RAN initiatives.
+•	AI/ML-supported network optimisation.
+•	Advanced transport and synchronisation.
+These capabilities provide important foundations for future network architectures.
+However, 6G may introduce new requirements that demand additional radio technologies, architecture changes, sensing capabilities, AI integration and spectrum strategies.
+The project manager must understand both sides: what can evolve from existing 5G infrastructure and what may require new technology or investment.
+________________________________________
+4. What Is Driving the 6G Transformation?
+The IMT-2030 vision introduces six broad usage scenarios.
+These scenarios provide a useful way to understand where future network capabilities may create new requirements.
+4.1 Immersive Communication
+Immersive communication aims to support richer digital experiences involving advanced visual, interactive and potentially multisensory communication.
+Potential applications include:
+•	Extended reality (XR).
+•	Immersive remote collaboration.
+•	Advanced digital environments.
+•	High-quality interactive experiences.
+•	Industrial visualisation and remote assistance.
+Project management implication:
+These applications may require coordinated improvements in network capacity, latency, reliability, computing resources and end-to-end service performance.
+A project manager must therefore coordinate radio, transport, core, edge computing, application and device dependencies.
+4.2 Hyper-Reliable and Low-Latency Communication
+Future industrial and mission-critical applications may require highly reliable connectivity with tightly controlled latency.
+Potential use cases include:
+•	Industrial automation.
+•	Advanced robotics.
+•	Remote control.
+•	Connected infrastructure.
+•	Mission-critical communication.
+Project management implication:
+The project team must define measurable service requirements, resilience targets, redundancy arrangements, testing scenarios and operational acceptance criteria.
+A successful radio deployment alone does not prove that the end-to-end service meets its requirements.
+4.3 Massive Communication
+Massive communication involves supporting very large numbers of connected devices and sensors.
+Potential use cases include:
+•	Smart cities.
+•	Industrial IoT.
+•	Agriculture.
+•	Environmental monitoring.
+•	Smart utilities.
+•	Connected infrastructure.
+Project management implication:
+The project manager must coordinate device management, identity, security, connectivity, data platforms, scalability and lifecycle management.
+4.4 Ubiquitous Connectivity
+The objective is to improve connectivity availability across different geographical environments.
+This includes the integration of terrestrial and non-terrestrial networks.
+Potential applications include:
+•	Remote rural connectivity.
+•	Maritime communication.
+•	Aviation connectivity.
+•	Disaster response.
+•	Remote industrial operations.
+•	Connectivity in areas with limited terrestrial infrastructure.
+Project management implication:
+Projects may involve multiple network operators, satellite providers, terrestrial infrastructure owners, regulatory authorities and service partners.
+The dependency management challenge becomes significantly more complex.
+4.5 Artificial Intelligence and Communication
+AI is expected to become more deeply integrated into future network design and operation.
+Potential applications include:
+•	Intelligent resource allocation.
+•	Network optimisation.
+•	Predictive maintenance.
+•	Automated fault management.
+•	Traffic prediction.
+•	Intelligent orchestration.
+•	AI-supported service assurance.
+Project management implication:
+AI readiness becomes an architecture and operational governance requirement rather than simply an optional analytics feature.
+Projects must consider data quality, model governance, automation boundaries, cybersecurity, explainability and human intervention.
+4.6 Integrated Sensing and Communication
+Integrated sensing and communication (ISAC) is an emerging capability in which wireless infrastructure may support both communication and sensing functions.
+In addition to transmitting data, radio signals may be used to support functions such as:
+•	Object detection.
+•	Positioning.
+•	Motion identification.
+•	Environmental awareness.
+•	Industrial monitoring.
+Potential applications include smart infrastructure, industrial environments, traffic monitoring and advanced location services.
+Project management implication:
+The project scope may expand beyond traditional network coverage and capacity.
+Validation could require additional sensing performance measures, specialised test environments, new use-case acceptance criteria and coordination with application and sensor technology providers.
+The six usage scenarios are part of the ITU's IMT-2030 framework. https://www.itu.int/imt-2030/
+________________________________________
+5. The 5G Infrastructure Foundation: What Should Be Ready Before 6G?
+A telecom operator should not assume that 6G requires replacing every existing 5G component.
+A better approach is to assess current infrastructure and understand which capabilities can be evolved, reused, upgraded or eventually replaced.
+A typical telecom network includes several interconnected domains.
+Network Domain	Existing 5G Foundation	Future Readiness Considerations
+Radio Access Network	5G NR, Massive MIMO, radio units and distributed units	New radio technologies, spectrum and antenna evolution
+Core Network	5G Standalone, service-based architecture	Evolving service architecture and intelligent network functions
+Transport Network	IP/MPLS, optical transport, timing and synchronisation	Capacity, deterministic performance and convergence
+Cloud Infrastructure	Virtualised and containerised infrastructure	Distributed cloud, edge computing and AI workloads
+Network Management	EMS, NMS, orchestration and assurance systems	AI-native operations and cross-domain automation
+Security	Network security, identity and access controls	Expanded attack surfaces and AI-specific security
+Devices and CPE	5G devices, industrial gateways and customer equipment	Future device interoperability and capability evolution
+Data and Analytics	Network telemetry and analytics platforms	Large-scale data management and AI integration
+5.1 Build a 5G Infrastructure Readiness Assessment
+Before starting a 6G programme, the project manager should coordinate a structured assessment.
+The assessment should examine:
+Radio infrastructure
+•	Existing frequency bands.
+•	Radio equipment lifecycle.
+•	Antenna capabilities.
+•	Massive MIMO readiness.
+•	Site capacity and power.
+•	Potential upgrade constraints.
+Core infrastructure
+•	5G Standalone deployment status.
+•	Cloud-native network functions.
+•	Service-based interfaces.
+•	Network slicing capability.
+•	Core network scalability.
+Transport
+•	Fibre availability.
+•	Backhaul and fronthaul capacity.
+•	Timing and synchronisation.
+•	Latency and resilience.
+•	Optical transport roadmap.
+Cloud and edge
+•	Container platform maturity.
+•	Compute and storage capacity.
+•	Distributed infrastructure.
+•	Edge deployment capability.
+•	GPU and AI infrastructure requirements.
+Operations
+•	EMS/NMS maturity.
+•	Network telemetry availability.
+•	Automation maturity.
+•	AI/ML operational capability.
+•	Service assurance and incident management.
+Security
+•	Identity and access management.
+•	Network segmentation.
+•	Supply-chain security.
+•	Software lifecycle management.
+•	Security monitoring and incident response.
+The output should be a readiness assessment, not an assumption that all existing infrastructure will be reused.
+________________________________________
+6. AI-Native Networks: A Major Shift in Telecom Operations
+One of the important areas of 6G research is the deeper integration of artificial intelligence into communication systems.
+Today's networks already use AI/ML for several operational activities, including:
+•	Traffic prediction.
+•	Capacity optimisation.
+•	Fault prediction.
+•	Energy management.
+•	Anomaly detection.
+•	Customer experience analytics.
+•	Network performance optimisation.
+However, AI-native network concepts go further.
+They explore how AI capabilities can become an integrated part of network design, control, optimisation and service delivery.
+6.1 What Could an AI-Native Network Look Like?
+Consider a simplified operational scenario.
+A network experiences increasing traffic in a particular area.
+A traditional operational process may involve:
+1.	Network monitoring detects congestion.
+2.	An alarm is generated.
+3.	The operations team investigates.
+4.	Engineers analyse traffic patterns.
+5.	Capacity or configuration changes are proposed.
+6.	The change is approved and implemented.
+7.	Performance is monitored.
+An increasingly intelligent network may support more automated processes:
+1.	Network data is continuously analysed.
+2.	AI identifies emerging congestion patterns.
+3.	The system predicts the likely impact.
+4.	Optimisation options are generated.
+5.	A policy-controlled action is recommended or executed.
+6.	The system evaluates the outcome.
+7.	Results are recorded for further optimisation.
+The degree of automation will depend on the network design, risk level and operational controls.
+Not every action should be fully autonomous.
+Critical changes may still require human approval, policy validation or controlled execution.
+6.2 Project Manager's Responsibilities
+An AI-native network programme may require the project manager to coordinate:
+•	Network data architecture.
+•	AI/ML platform integration.
+•	Model development and validation.
+•	Network analytics.
+•	Automation and orchestration.
+•	Security and access control.
+•	Human oversight.
+•	Performance monitoring.
+•	Operational acceptance.
+•	Vendor and platform interoperability.
+The project manager must also ensure that the business case measures operational outcomes.
+For example:
+•	Reduction in mean time to repair.
+•	Reduction in manual intervention.
+•	Improvement in network availability.
+•	Reduction in energy consumption.
+•	Improvement in capacity utilisation.
+•	Reduction in repeated network incidents.
+AI implementation should not be measured only by the number of deployed models.
+________________________________________
+7. O-RAN and Cloud-Native Network Evolution
+Open RAN and cloud-native network architectures are important areas to understand when preparing for future telecom transformation.
+7.1 Understanding O-RAN
+Open RAN promotes open and interoperable interfaces and a more disaggregated approach to radio access network architecture.
+A simplified O-RAN architecture may include:
+•	O-RU: O-RAN Radio Unit.
+•	O-DU: O-RAN Distributed Unit.
+•	O-CU: O-RAN Central Unit.
+•	Near-Real-Time RAN Intelligent Controller.
+•	Non-Real-Time RAN Intelligent Controller.
+•	RAN Intelligent Controller applications.
+•	Service Management and Orchestration.
+•	Open interfaces and management functions.
+The architecture creates opportunities for greater flexibility, innovation and multi-vendor integration.
+However, open interfaces do not automatically guarantee seamless interoperability.
+Different vendors may implement features differently, and performance must be validated in the actual deployment environment.
+7.2 Why O-RAN Matters for Future Network Evolution
+O-RAN research is examining how RAN intelligence, AI/ML, sensing, service-based architecture and non-terrestrial networks may evolve towards 6G.
+For example, the O-RAN Alliance has published research on the evolution of the Near-RT RIC towards 6G, examining AI/ML integration, integrated sensing, NTN and communication-computing convergence.
+Reference: https://www.o-ran.org/research-reports/evolution-of-o-ran-near-rt-ric-toward-6g
+7.3 Cloud-Native Network Evolution
+Telecom networks are increasingly adopting cloud-native principles.
+This includes:
+•	Containerised network functions.
+•	Kubernetes-based infrastructure.
+•	Microservices.
+•	Automated deployment.
+•	CI/CD pipelines.
+•	Infrastructure as code.
+•	Distributed cloud.
+•	Edge computing.
+•	Observability and telemetry.
+These capabilities can help operators evolve network infrastructure more flexibly.
+However, cloud-native transformation also creates project dependencies.
+For example:
+•	Network functions must be compatible with the target platform.
+•	Compute resources must meet performance requirements.
+•	Security controls must cover containers and workloads.
+•	Network functions must integrate with orchestration platforms.
+•	Upgrade and rollback processes must be tested.
+•	Operational teams must be trained.
+7.4 Project Manager's Architecture Governance Checklist
+For an O-RAN or cloud-native transformation project, confirm:
+1.	Architecture baseline approved.
+2.	Interface requirements documented.
+3.	Vendor responsibilities defined.
+4.	Compatibility matrix completed.
+5.	Integration environment available.
+6.	Security assessment completed.
+7.	Performance test plan approved.
+8.	Failure and recovery scenarios tested.
+9.	Software lifecycle and upgrade process defined.
+10.	Operational handover accepted.
+The important lesson is that architectural openness creates integration opportunities, but it also increases the need for disciplined integration and testing governance.
+________________________________________
+8. Non-Terrestrial Networks: Connecting Beyond Traditional Cell Towers
+Non-terrestrial networks (NTN) are an important part of future connectivity discussions.
+NTN can involve communication infrastructure such as:
+•	Low Earth Orbit satellites.
+•	Medium Earth Orbit satellites.
+•	Geostationary satellites.
+•	High-altitude platform systems.
+These systems can complement terrestrial mobile networks.
+8.1 Potential Use Cases
+•	Remote rural connectivity.
+•	Maritime communication.
+•	Aviation connectivity.
+•	Emergency and disaster communication.
+•	Remote industrial operations.
+•	Connectivity in difficult geographical environments.
+•	Backup connectivity for critical infrastructure.
+8.2 What Changes in Project Delivery?
+A terrestrial network project and an integrated satellite-terrestrial project have different dependencies.
+Area	Terrestrial Network	Integrated NTN/Terrestrial Network
+Infrastructure	Towers, radios, fibre and core	Terrestrial infrastructure plus satellite or aerial systems
+Coverage	Defined by terrestrial radio planning	May extend to remote and wider geographical areas
+Dependencies	Site, power, fibre, permits and equipment	Satellite capacity, gateways, spectrum, orbital systems and terrestrial integration
+Mobility	Terrestrial handover	Additional mobility and handover considerations
+Latency	Depends on terrestrial topology	Varies with satellite orbit and network architecture
+Regulatory Requirements	Spectrum, site and telecom approvals	Additional national and international coordination may apply
+Vendor Ecosystem	RAN, core, transport and infrastructure providers	Satellite operators, gateway providers, telecom vendors and service partners
+8.3 Project Manager's Responsibilities
+The project manager must coordinate:
+•	Satellite service providers.
+•	Terrestrial network operators.
+•	Gateway infrastructure.
+•	Spectrum and regulatory approvals.
+•	Network integration.
+•	Mobility and handover testing.
+•	End-to-end service performance.
+•	Security and resilience.
+•	Commercial and service-level agreements.
+A key challenge is ensuring that terrestrial and non-terrestrial components operate as a coherent service rather than separate connectivity systems.
+________________________________________
+9. Spectrum Planning: A Long-Term Strategic Dependency
+Spectrum is one of the most important resources in mobile network development.
+Future 6G systems may use a combination of existing and additional frequency ranges, depending on technical feasibility, regulatory decisions, coverage requirements and commercial economics.
+Higher-frequency spectrum may provide wider bandwidth opportunities, but it also creates challenges related to propagation, coverage, blockage, site density and deployment cost.
+The availability of spectrum is not simply a technical question.
+It involves national spectrum policy, international coordination, auctions or assignments, coexistence studies and regulatory approvals.
+9.1 Project Manager's Spectrum Responsibilities
+The project manager may not decide spectrum policy, but must understand how spectrum decisions affect the programme.
+Key activities include:
+•	Tracking spectrum policy developments.
+•	Coordinating with regulatory teams.
+•	Understanding frequency-band dependencies.
+•	Assessing equipment and antenna readiness.
+•	Reviewing propagation and coverage assumptions.
+•	Evaluating site density and infrastructure requirements.
+•	Tracking spectrum-related vendor dependencies.
+•	Assessing coexistence and interference risks.
+•	Incorporating regulatory milestones into the integrated schedule.
+9.2 Why Spectrum Must Be Considered Early
+Consider a hypothetical operator planning a future high-capacity network.
+The radio architecture, antenna design, site requirements, power infrastructure and transport capacity may all depend on the selected frequency strategy.
+If spectrum assumptions change late in the programme, the organisation may need to revisit:
+•	Radio equipment specifications.
+•	Site planning.
+•	Antenna configuration.
+•	Coverage design.
+•	Capacity models.
+•	Capital investment.
+•	Vendor procurement.
+The project manager should therefore track spectrum as a strategic programme dependency rather than a late technical approval.
+________________________________________
+10. From Research to Commercial Deployment: How to Govern 6G PoCs
+One of the most important project management responsibilities in the early 6G period is governing research and proof-of-concept activities.
+Research projects are different from commercial rollout projects.
+In a commercial deployment, the organisation generally has defined technical specifications, approved architecture and measurable delivery requirements.
+In a research programme, many of these elements may still be uncertain.
+The purpose is to test hypotheses, evaluate technology options and produce evidence that supports future decisions.
+10.1 Establish a Research Programme Charter
+A 6G research or PoC charter should define:
+Area	Required Information
+Research Objective	What technology or capability is being evaluated?
+Business Motivation	Why does the organisation need this capability?
+Technical Hypothesis	What assumption is the PoC attempting to validate?
+Scope	Which architecture components are included?
+Out of Scope	What will not be evaluated?
+Stakeholders	Operator, vendor, university, standards body and research teams
+Budget	Approved research and test budget
+Duration	Research and evaluation timeline
+Success Criteria	Measurable technical and business acceptance criteria
+Dependencies	Spectrum, equipment, test environment, software and data
+Risks	Technical uncertainty, vendor maturity and regulatory constraints
+Deliverables	Test report, architecture assessment and recommendations
+10.2 Structure the PoC Lifecycle
+A practical 6G research lifecycle can be divided into six phases.
+Phase 1: Research and Use-Case Discovery
+•	Identify relevant IMT-2030 use cases.
+•	Review standards and industry research.
+•	Identify business opportunities.
+•	Assess technology maturity.
+•	Define the research hypothesis.
+Phase 2: Architecture and Feasibility
+•	Develop a high-level architecture.
+•	Identify technology components.
+•	Assess interface requirements.
+•	Review infrastructure dependencies.
+•	Identify potential vendors and partners.
+Phase 3: PoC Design
+•	Define test scenarios.
+•	Establish performance metrics.
+•	Select test equipment.
+•	Prepare the test environment.
+•	Define data collection and security requirements.
+Phase 4: Implementation
+•	Configure the test environment.
+•	Integrate required components.
+•	Execute technical experiments.
+•	Track issues and dependencies.
+•	Record test evidence.
+Phase 5: Validation
+•	Compare results against acceptance criteria.
+•	Identify limitations.
+•	Assess interoperability.
+•	Evaluate performance and scalability.
+•	Document deviations and lessons learned.
+Phase 6: Decision and Roadmap
+•	Assess technology maturity.
+•	Review business relevance.
+•	Identify further research requirements.
+•	Recommend whether to continue, modify or stop the experiment.
+•	Update the long-term technology roadmap.
+10.3 Define PoC Success Criteria
+A PoC should not be declared successful simply because a demonstration worked.
+The project team should define measurable acceptance criteria.
+For example:
+Evaluation Area	Illustrative Measurement
+Connectivity	Successful communication under defined test conditions
+Latency	Measured end-to-end latency
+Reliability	Successful delivery under agreed test scenarios
+Sensing	Detection or positioning performance, where relevant
+AI performance	Model performance against an approved baseline
+Interoperability	Successful integration across selected components
+Scalability	Behaviour under increasing load
+Energy efficiency	Energy consumption per defined workload
+Resilience	Recovery under selected failure scenarios
+Security	Completion of defined security tests
+These are example measures. Actual metrics and thresholds must reflect the selected research use case and the relevant ITU, 3GPP or industry evaluation requirements.
+________________________________________
+11. Architecture and Interoperability: Managing the Dependency Challenge
+A future telecom network may involve a broader ecosystem of interconnected technologies.
+A typical future-facing architecture assessment could include:
+•	Radio access network.
+•	Core network.
+•	Transport network.
+•	Distributed cloud and edge.
+•	AI/ML platform.
+•	Network orchestration.
+•	RAN intelligence.
+•	Satellite and aerial connectivity.
+•	Sensing systems.
+•	Security and identity.
+•	Devices and applications.
+•	Network operations and assurance.
+Each component may be developed by a different vendor or research partner.
+This creates a significant integration challenge.
+11.1 Build an Architecture Dependency Matrix
+A project manager should maintain a dependency matrix showing which components rely on others.
+Component	Dependency	Risk if Not Available
+Radio Unit	Compatible radio and interface specifications	Integration delay
+Distributed Unit	Compute platform and RAN software	Deployment blockage
+Core Network	Compatible service interfaces	End-to-end service failure
+Transport	Capacity and timing	Performance degradation
+AI Platform	Data, compute and model integration	Incomplete automation
+NTN Gateway	Satellite and terrestrial integration	Coverage and mobility limitations
+Orchestration	API and platform compatibility	Manual operations
+EMS/NMS	Multi-vendor telemetry and control interfaces	Limited network visibility
+Device Ecosystem	Compatible devices and firmware	Incomplete service validation
+11.2 Use Interface Control Documents
+An Interface Control Document (ICD) defines how two systems or components interact.
+For complex telecom integration, it should capture:
+•	Interface name.
+•	Source and destination systems.
+•	Protocol and version.
+•	Data exchanged.
+•	Performance requirements.
+•	Security requirements.
+•	Error handling.
+•	Vendor responsibility.
+•	Test requirements.
+•	Approval status.
+The project manager should ensure that critical interfaces are agreed and baselined before integration testing begins.
+________________________________________
+12. Long-Term Technology Migration Planning
+The move from 5G towards 6G should be treated as a multi-year technology evolution programme.
+An operator should avoid creating a migration plan based only on a target date.
+A realistic roadmap must consider:
+•	Technology maturity.
+•	Standards development.
+•	Spectrum availability.
+•	Existing infrastructure lifecycle.
+•	Vendor readiness.
+•	Business demand.
+•	Regulatory approvals.
+•	Investment capacity.
+•	Operational readiness.
+12.1 Illustrative 5G-to-6G Readiness Roadmap
+Period	Strategic Focus	Project Management Priorities
+2026–2027	5G-Advanced evolution and 6G research	Infrastructure assessment, standards tracking, use-case discovery
+2027–2028	Technology evaluation and architecture studies	PoCs, vendor engagement, interoperability research
+2028–2029	Emerging specification maturity and validation	Architecture alignment, test environments, investment planning
+2029–2030	Initial technology and ecosystem readiness	Trials, device readiness, operational planning
+2030 onwards	Potential early commercial 6G deployment	Deployment governance, migration, service assurance and benefits tracking
+This is an illustrative planning view, not a guaranteed commercial rollout schedule. Actual milestones will depend on standardisation, spectrum, national regulation, vendor maturity and operator investment decisions.
+12.2 Migration Should Be Capability-Based
+Instead of saying, "We will migrate to 6G in 2030," a programme should define capability-based milestones.
+For example:
+•	5G Standalone maturity achieved.
+•	Cloud-native infrastructure established.
+•	Transport capacity upgraded.
+•	AI-assisted operations deployed.
+•	Open interface interoperability validated.
+•	NTN integration capability demonstrated.
+•	Future spectrum requirements assessed.
+•	6G research use cases validated.
+•	Operational and workforce readiness achieved.
+This approach makes progress measurable even when future standards and commercial timelines remain uncertain.
+________________________________________
+13. Illustrative Case Study: Preparing a Telecom Operator for 6G
+Scenario: Future Network Readiness and Technology Evolution Programme
+The following case study is hypothetical. It demonstrates how a telecom project manager might structure an early 6G readiness programme.
+13.1 Programme Background
+A telecom operator has an established 5G network and is investing in 5G Standalone, cloud-native infrastructure and network automation.
+The organisation wants to understand how its existing infrastructure and technology roadmap can support future IMT-2030 capabilities.
+Instead of committing immediately to commercial 6G deployment, management approves a multi-workstream readiness programme.
+Illustrative programme details
+Parameter	Details
+Programme Name	Future Network Readiness Programme
+Duration	24 months
+Illustrative Budget	₹25 crore
+Business Sponsor	Chief Technology Officer
+Programme Manager	Telecom Transformation Programme Manager
+Technical Lead	Head of Network Architecture
+Workstreams	RAN, Core, Transport, Cloud, AI, NTN, Security, Standards
+Programme Objective	Establish technology, architecture and operational readiness for future network evolution
+Delivery Approach	Hybrid programme with research, PoCs and infrastructure improvement projects
+13.2 Programme Workstreams
+Workstream 1: 5G Infrastructure Readiness
+•	Assess existing RAN and core architecture.
+•	Review 5G Standalone maturity.
+•	Identify infrastructure limitations.
+•	Assess upgrade and replacement requirements.
+Workstream 2: Cloud-Native and Open RAN
+•	Evaluate cloud platform readiness.
+•	Assess O-RAN architecture options.
+•	Test selected multi-vendor interfaces.
+•	Review orchestration and automation maturity.
+Workstream 3: AI-Native Network Research
+•	Identify network intelligence use cases.
+•	Assess data availability.
+•	Develop AI/ML PoCs.
+•	Establish model governance and monitoring requirements.
+Workstream 4: NTN Integration
+•	Evaluate satellite connectivity opportunities.
+•	Identify terrestrial integration requirements.
+•	Assess gateway and mobility dependencies.
+•	Conduct selected connectivity experiments.
+Workstream 5: Spectrum and Standards
+•	Track ITU and 3GPP developments.
+•	Coordinate regulatory assessments.
+•	Evaluate spectrum scenarios.
+•	Maintain a standards dependency register.
+Workstream 6: Security and Operations
+•	Assess future security requirements.
+•	Review network automation controls.
+•	Define operational ownership.
+•	Develop workforce capability plans.
+13.3 Illustrative Programme Milestones
+Milestone	Target Period	Exit Criteria
+Programme Charter Approval	Month 1	Sponsor and governance approval
+5G Infrastructure Assessment	Month 4	Approved baseline and gap report
+Future Architecture Options	Month 6	Architecture assessment approved
+Cloud-Native PoC	Month 9	Test results and recommendation
+O-RAN Interoperability PoC	Month 12	Interface and performance evidence
+AI Network Intelligence PoC	Month 15	Validated use-case results
+NTN Integration Study	Month 17	Feasibility and dependency assessment
+Spectrum Strategy Assessment	Month 19	Approved planning assumptions
+Future Migration Roadmap	Month 22	Investment and migration recommendations
+Programme Closure and Handover	Month 24	Accepted roadmap, deliverables and ownership
+13.4 Illustrative Programme Budget
+Workstream	Illustrative Allocation
+5G Infrastructure Assessment	₹3 crore
+Cloud-Native and O-RAN PoCs	₹5 crore
+AI-Native Network Research	₹4 crore
+NTN Integration Study	₹4 crore
+Spectrum and Standards Assessment	₹2 crore
+Security and Operational Readiness	₹3 crore
+Programme Management, Testing and Contingency	₹4 crore
+Total	₹25 crore
+These are hypothetical planning figures, not industry benchmarks or actual vendor quotations.
+13.5 Programme RAID Examples
+Type	Example	Proposed Response
+Risk	Future standards may change architecture assumptions	Maintain flexible architecture options
+Risk	Vendor technology may not achieve required interoperability	Conduct multi-vendor testing
+Risk	Spectrum availability may differ from planning assumptions	Track regulatory developments and alternative scenarios
+Assumption	Existing cloud infrastructure can support selected PoCs	Validate through capacity and performance testing
+Assumption	Required test equipment will be available	Confirm procurement and vendor commitments
+Issue	Test environment is delayed	Re-sequence dependent activities
+Dependency	Core network interface availability	Track with architecture and vendor teams
+Dependency	Satellite partner access	Establish agreement and test schedule
+13.6 Programme Success Measures
+The programme should measure more than the number of completed PoCs.
+Illustrative measures include:
+•	Percentage of critical 5G infrastructure assessed.
+•	Number of architecture gaps identified and resolved.
+•	Number of priority PoCs completed.
+•	Percentage of critical interfaces validated.
+•	Number of interoperability issues closed.
+•	AI use cases validated against agreed criteria.
+•	NTN integration feasibility established.
+•	Spectrum and standards assumptions documented.
+•	Future migration roadmap approved.
+•	Operational capability gaps identified.
+The ultimate outcome is an evidence-based technology roadmap that helps management make informed investment decisions.
+________________________________________
+14. Project Governance: What Reports and Trackers Should Be Maintained?
+A complex telecom research and readiness programme requires disciplined project governance.
+The project manager should establish a common reporting structure across all workstreams.
+Project Artefact	Purpose	Review Frequency
+Programme Charter	Defines programme purpose and authority	At initiation and major revision
+Integrated Master Schedule	Tracks cross-workstream milestones	Weekly
+Workstream Plans	Tracks individual technical activities	Weekly
+Architecture Decision Log	Records architecture decisions and assumptions	As required
+Standards Tracker	Tracks ITU, 3GPP and O-RAN developments	Monthly or at key releases
+Technology Readiness Register	Tracks maturity and evidence for technologies	Monthly
+PoC Tracker	Tracks experiments, tests and outcomes	Weekly
+Interface Register	Tracks cross-system integration dependencies	Weekly
+RAID Register	Tracks risks, assumptions, issues and dependencies	Weekly
+Vendor Tracker	Tracks deliverables and commitments	Weekly
+Budget Tracker	Tracks approved, committed and actual expenditure	Monthly
+Change Register	Tracks scope and baseline changes	As required
+Decision Log	Records decisions, owners and dates	As required
+Test and Validation Tracker	Tracks test cases, results and defects	Weekly during testing
+Executive Dashboard	Summarises overall programme health	Monthly
+Benefits Register	Tracks expected and realised business value	Quarterly
+Lessons Learned Register	Captures research and delivery learning	At each major milestone
+14.1 Recommended Governance Meetings
+Weekly Workstream Review
+Participants: Workstream leads, technical teams and project manager.
+Focus:
+•	Activities completed.
+•	Upcoming milestones.
+•	Technical blockers.
+•	Dependencies.
+•	Risks and issues.
+•	Decisions required.
+Monthly Programme Review
+Participants: Programme manager, technical leadership, finance, procurement and key stakeholders.
+Focus:
+•	Overall progress.
+•	Budget and schedule.
+•	PoC results.
+•	Architecture decisions.
+•	Vendor performance.
+•	Key risks.
+•	Change requests.
+Quarterly Steering Committee
+Participants: CTO, business sponsor, programme leadership and senior stakeholders.
+Focus:
+•	Strategic alignment.
+•	Technology maturity.
+•	Investment decisions.
+•	Standards and regulatory developments.
+•	Major risks.
+•	Programme direction.
+•	Continue, change or stop decisions.
+________________________________________
+15. Key Risks in 5G-to-6G Preparation
+The project manager must distinguish between risks that can be managed within the programme and uncertainties that require monitoring at industry level.
+Risk	Potential Impact	Mitigation
+Standards evolution	Rework in architecture or PoC design	Maintain standards tracking and design flexibility
+Premature technology commitment	Stranded investment	Use staged investment and evidence-based gates
+Vendor lock-in	Limited interoperability	Define open interfaces and exit considerations
+Spectrum uncertainty	Delayed design or deployment	Maintain alternative spectrum scenarios
+Technology immaturity	Failed PoCs or schedule delays	Use staged experimentation
+Integration complexity	Delayed end-to-end validation	Establish interface governance early
+Cybersecurity exposure	Network compromise	Integrate security from design through operations
+AI model reliability	Incorrect automated decisions	Establish validation and human oversight
+Skills shortage	Delayed delivery and operational readiness	Build training and capability development plans
+Cost escalation	Business case deterioration	Use cost controls and investment stage gates
+Operational complexity	Higher support costs	Include operations in architecture and acceptance reviews
+Unclear business demand	Weak commercial justification	Validate use cases with customers and business owners
+A project manager should maintain a clear distinction between confirmed requirements, working assumptions, emerging standards and research hypotheses.
+This is particularly important when managing a technology that is still evolving.
+________________________________________
+16. Measuring Business Value: Why 6G Readiness Must Have a Business Case
+A future technology programme should not be justified solely by the fact that a new mobile generation is emerging.
+Management needs to understand what business problems the programme will solve.
+Potential value areas include:
+Network efficiency
+•	Improved capacity utilisation.
+•	Reduced energy consumption.
+•	Better network automation.
+•	Improved operational efficiency.
+Enterprise services
+•	New industrial connectivity capabilities.
+•	Advanced private network services.
+•	Improved remote operations.
+•	New sensing-enabled services.
+Coverage and resilience
+•	Improved connectivity in remote locations.
+•	Better disaster-response connectivity.
+•	Integration of terrestrial and non-terrestrial networks.
+Innovation
+•	New digital services.
+•	AI-enabled network capabilities.
+•	New ecosystem partnerships.
+•	Opportunities for research and intellectual property.
+16.1 Example Benefits Register
+Expected Benefit	KPI	Benefit Owner	Measurement
+Reduced network operating effort	Manual intervention hours	Network Operations Head	Monthly
+Improved network availability	Service availability	Operations Director	Monthly
+Better energy efficiency	kWh per defined traffic unit	Sustainability / Network Owner	Monthly
+Improved fault resolution	Mean time to repair	NOC Manager	Monthly
+New enterprise services	Number of validated service use cases	Enterprise Business Head	Quarterly
+Improved coverage	Population or area covered under defined criteria	Radio Planning Head	Quarterly
+Better automation	Percentage of eligible tasks automated	Network Automation Owner	Monthly
+The project manager should ensure that every expected benefit has:
+•	A defined baseline.
+•	A measurable target.
+•	A named owner.
+•	A measurement method.
+•	A target date.
+•	An agreed reporting frequency.
+A completed PoC is an output. A validated business case or an operational improvement is an outcome.
+The distinction matters when deciding whether further investment is justified.
+________________________________________
+17. What Telecom Project Managers Should Start Doing Today
+The most useful preparation does not require waiting for commercial 6G deployments.
+Telecom project managers can start developing the capabilities needed to manage future network programmes.
+17.1 Build Technical Awareness
+Develop a working understanding of:
+•	5G Standalone.
+•	5G-Advanced.
+•	IMT-2030.
+•	Cloud-native network functions.
+•	Open RAN.
+•	RAN Intelligent Controllers.
+•	AI-native network concepts.
+•	Integrated sensing and communication.
+•	Non-terrestrial networks.
+•	Spectrum planning.
+•	Edge computing.
+•	Network security and automation.
+A project manager does not need to design every network component, but must understand how the domains interact.
+17.2 Strengthen Programme Management Skills
+Focus on:
+•	Multi-vendor programme management.
+•	Integrated master scheduling.
+•	Architecture and interface governance.
+•	Technical dependency management.
+•	Research and PoC governance.
+•	Risk and uncertainty management.
+•	Investment planning.
+•	Benefits realisation.
+•	Technology lifecycle management.
+17.3 Improve Vendor and Ecosystem Management
+Future network programmes may involve a wider technology ecosystem.
+The project manager should understand how to coordinate:
+•	Telecom equipment vendors.
+•	Cloud providers.
+•	Satellite operators.
+•	Software companies.
+•	Device manufacturers.
+•	Universities and research institutions.
+•	Industry alliances.
+•	Standards organisations.
+•	Regulatory authorities.
+17.4 Develop Evidence-Based Decision-Making
+Emerging technology programmes should be governed by evidence.
+The project manager should be able to present:
+•	What has been tested.
+•	What has been validated.
+•	What remains uncertain.
+•	What dependencies exist.
+•	What investment is required.
+•	What risks remain.
+•	What decision management must make next.
+This is more valuable than reporting that a technology is promising.
+________________________________________
+18. A Practical 90-Day Preparation Roadmap for Telecom Project Managers
+An individual project manager or telecom delivery team can begin preparing through a structured 90-day plan.
+Days 1–30: Understand the Technology Landscape
+Activities:
+1.	Review the ITU IMT-2030 framework.
+2.	Understand 5G Standalone and 5G-Advanced evolution.
+3.	Review current 6G research themes.
+4.	Study O-RAN and cloud-native architecture.
+5.	Understand NTN and ISAC concepts.
+6.	Identify relevant technology vendors and industry alliances.
+Deliverables:
+•	Technology overview.
+•	Standards and research tracker.
+•	Initial capability gap assessment.
+Days 31–60: Assess Project and Infrastructure Readiness
+Activities:
+1.	Map existing network architecture.
+2.	Identify infrastructure lifecycle dependencies.
+3.	Review cloud and automation maturity.
+4.	Assess network data and AI readiness.
+5.	Identify vendor interoperability constraints.
+6.	Review spectrum and regulatory dependencies.
+7.	Identify potential PoC opportunities.
+Deliverables:
+•	5G infrastructure readiness assessment.
+•	Architecture dependency matrix.
+•	Vendor and technology assessment.
+•	Initial PoC proposal.
+Days 61–90: Establish a Future Network Roadmap
+Activities:
+1.	Prioritise use cases.
+2.	Define PoC objectives and acceptance criteria.
+3.	Develop an initial multi-year roadmap.
+4.	Establish governance and reporting.
+5.	Identify required skills and resources.
+6.	Estimate research and validation investment.
+7.	Present recommendations to management.
+Deliverables:
+•	Future network readiness roadmap.
+•	PoC charter.
+•	Initial business case.
+•	Risk and dependency register.
+•	Governance framework.
+•	Executive presentation.
+The purpose of this roadmap is to build readiness and decision-making capability, not to make premature commitments to a particular 6G architecture.
+________________________________________
+19. The Future Telecom Project Manager: From Network Deployment to Technology Evolution Leadership
+The traditional telecom project manager has often been responsible for delivering network infrastructure projects.
+Typical responsibilities include:
+•	Site acquisition and readiness.
+•	Equipment deployment.
+•	Core network implementation.
+•	Transport integration.
+•	Vendor coordination.
+•	Testing and commissioning.
+•	Service acceptance.
+•	Operational handover.
+These responsibilities will remain important.
+However, future network programmes will require a broader management capability.
+The project manager will increasingly coordinate research, architecture evolution, AI integration, multi-domain interoperability, regulatory dependencies and long-term technology investment.
+The role will evolve in several ways:
+Traditional Telecom Project Manager	Future Network Programme Manager
+Network rollout	Network evolution strategy
+Equipment deployment	Multi-domain architecture integration
+Vendor coordination	Technology ecosystem governance
+Site readiness	Infrastructure and platform readiness
+Technical acceptance	Evidence-based capability validation
+Project closure	Operational capability and lifecycle transition
+Schedule and budget control	Long-term investment and value management
+Network performance	Network intelligence and business outcomes
+The most important capability will be the ability to manage uncertainty without losing delivery discipline.
+A strong project manager should be able to deliver current 5G programmes while helping the organisation prepare for future technology.
+________________________________________
+20. Conclusion: Prepare for 6G Without Losing Focus on 5G
+The transition from 5G to 6G will be a long-term evolution involving standards, spectrum, radio technology, cloud infrastructure, AI, sensing, satellite connectivity and new enterprise services.
+Telecom organisations should not wait until commercial 6G deployment begins before assessing their readiness.
+However, preparation does not mean investing prematurely in immature technology.
+It means understanding the current network baseline, improving infrastructure flexibility, validating emerging capabilities, managing interoperability and building a roadmap based on evidence.
+For project managers, this creates a new opportunity.
+The role is no longer limited to coordinating network rollout activities. It increasingly involves connecting technology strategy, architecture, research, vendors, investment, operations and business value.
+The most important question is not simply when 6G will arrive. It is whether today's telecom projects are building an infrastructure and operating model that can evolve when 6G becomes commercially ready.
+The next generation of telecom will be shaped by technology, standards and investment decisions. Project managers will play an important role in turning those decisions into controlled, measurable and sustainable programmes.
+________________________________________
+21. Key Takeaways
+1.	6G preparation should begin with 5G readiness. Assess existing RAN, core, transport, cloud, security and operational infrastructure before planning future migration.
+2.	6G is more than faster connectivity. AI-native networks, integrated sensing, immersive communication and ubiquitous connectivity broaden the scope of telecom transformation.
+3.	Standards maturity matters. Separate approved requirements from research concepts and emerging architecture proposals.
+4.	O-RAN and cloud-native capabilities are important foundations. They can support network evolution, but interoperability must be validated rather than assumed.
+5.	NTN and spectrum introduce new dependencies. Satellite integration, regulatory approvals, frequency strategy and terrestrial network coordination require early planning.
+6.	PoCs must be governed by measurable evidence. Define hypotheses, test scenarios, acceptance criteria and decision gates before investing.
+7.	Think in terms of long-term capability evolution. A future-ready telecom roadmap should balance today's 5G delivery with tomorrow's technology readiness and business value.
+________________________________________
+22. Reader Engagement Question
+If your organisation asked you to lead a 5G-to-6G readiness programme today, what would you assess first: existing 5G infrastructure, cloud-native architecture, AI readiness, O-RAN interoperability, spectrum strategy or emerging use cases?
+Do you believe telecom project managers are prepared to manage the next generation of network transformation, or will the role need to evolve significantly?
+Share your perspective and experience.
+________________________________________
+23. References and Further Reading
+International Standards and Technology Frameworks
+1.	ITU – IMT-2030 Framework and 6G Development
+https://www.itu.int/imt-2030/
+2.	ITU – IMT-2030 Framework: Rapid Progress Towards 6G (18 December 2026)
+https://www.itu.int/hub/2026/12/imt-2030-framework-rapid-progress-towards-6g/
+3.	ITU – IMT-2030 Technical Requirements for the 6G Future (17 March 2026)
+https://www.itu.int/hub/2026/03/imt-2030-technical-requirements-for-the-6g-future/
+4.	3GPP – The Mobile Broadband Standard
+https://www.3gpp.org/
+Open RAN and Network Architecture
+5.	O-RAN Alliance – Evolution of O-RAN Near-RT RIC Toward 6G
+https://www.o-ran.org/research-reports/evolution-of-o-ran-near-rt-ric-toward-6g
+6.	O-RAN Alliance – Generative AI Use Cases and Requirements on 6G Network
+https://www.o-ran.org/research-reports/generative-ai-use-cases-and-requirements-on-6g-network
+7.	O-RAN Alliance – Specifications and Resources
+https://www.o-ran.org/
+India and the 6G Ecosystem
+8.	Department of Telecommunications, Government of India – Bharat 6G Vision and Initiatives
+https://dot.gov.in/
+9.	Press Information Bureau – India's 6G Standardisation and Technology Priorities (18 March 2026)
+https://www.pib.gov.in/PressReleasePage.aspx?PRID=2241976&lang=1&reg=3
+10.	Telecommunication Standards Development Society, India (TSDSI)
+https://tsdsi.in/
+Project and Programme Management
+11.	Project Management Institute – PMBOK and Project Management Standards
+https://www.pmi.org/standards
+12.	Project Management Institute – Benefits Realization Management
+https://www.pmi.org/standards/benefits-realization
+________________________________________
+24. Author Information
+Pradeep Dhote
+Project Management & AI / Digital Transformation Professional
+This article is part of the Project Management & AI Transformation series, exploring the evolving responsibilities of project managers across telecom, enterprise technology, AI, digital transformation and programme governance.
+Copyright: © 2026 Pradeep Dhote. All rights reserved.
+Disclaimer: This article is intended for professional education and discussion. The programme, budget, roadmap, performance measures and case study are illustrative. 6G technologies, architecture options, standards and commercial timelines remain subject to ongoing research, international standardisation, regulatory decisions and industry development. The article should not be interpreted as a confirmed vendor roadmap or deployment commitment.
