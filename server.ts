@@ -115,6 +115,7 @@ interface ResumeMetaRecord {
   mimeType: string;
   sizeBytes: number;
   uploadedAt: string;
+  storedPath?: string;
 }
 
 const PORT = Number(process.env.PORT) || 3000;
@@ -130,6 +131,7 @@ const PODCASTS_FILE = path.join(DATA_DIR, 'podcasts.json');
 const PUBLIC_PODCASTS_FILE = path.join(PUBLIC_DATA_DIR, 'podcasts.json');
 const AUTHOR_AUTH_FILE = path.join(DATA_DIR, 'author-auth.json');
 const RESUME_META_FILE = path.join(DATA_DIR, 'resume-meta.json');
+const PUBLIC_RESUME_META_FILE = path.join(PUBLIC_DATA_DIR, 'resume-meta.json');
 const MAX_RESUME_BYTES = 8 * 1024 * 1024;
 const MAX_DOC_PDF_BYTES = 10 * 1024 * 1024;
 const MAX_IMAGE_STR_LEN = 1_500_000;
@@ -1032,8 +1034,9 @@ function detectAllowedResumeFormat(
 ): { storedName: 'resume-uploaded.pdf' | 'resume-uploaded.docx'; ext: '.pdf' | '.docx'; mimeType: string } | null {
   if (buf.length < 5 || buf.length > MAX_RESUME_BYTES) return null;
 
-  // PDF magic bytes: %PDF-
-  if (buf.subarray(0, 5).equals(Buffer.from('%PDF-'))) {
+  // PDF magic bytes: %PDF- (allow optional leading whitespace/BOM within first 1024 bytes per PDF spec)
+  const pdfMagicOffset = buf.subarray(0, Math.min(buf.length, 1024)).indexOf(Buffer.from('%PDF-'));
+  if (pdfMagicOffset !== -1) {
     return {
       storedName: 'resume-uploaded.pdf',
       ext: '.pdf',
@@ -1054,37 +1057,53 @@ function detectAllowedResumeFormat(
   return null;
 }
 
-async function readResumeMeta(): Promise<ResumeMetaRecord | null> {
-  try {
-    const raw = await fs.readFile(RESUME_META_FILE, 'utf8');
-    const parsed = JSON.parse(raw) as Partial<ResumeMetaRecord> | null;
-    if (
-      !parsed ||
-      (parsed.storedName !== 'resume-uploaded.pdf' && parsed.storedName !== 'resume-uploaded.docx') ||
-      typeof parsed.originalName !== 'string' ||
-      typeof parsed.mimeType !== 'string' ||
-      typeof parsed.sizeBytes !== 'number'
-    ) {
-      return null;
-    }
-
-    const filePath = path.join(DATA_DIR, parsed.storedName);
+async function resolveStoredResumePath(storedName: 'resume-uploaded.pdf' | 'resume-uploaded.docx'): Promise<string | null> {
+  const candidates = [path.join(PUBLIC_DOCS_DIR, storedName), path.join(DATA_DIR, storedName)];
+  for (const candidate of candidates) {
     try {
-      await fs.access(filePath);
+      await fs.access(candidate);
+      return candidate;
     } catch {
-      return null;
+      // Check next candidate location
     }
-
-    return {
-      originalName: parsed.originalName,
-      storedName: parsed.storedName,
-      mimeType: parsed.mimeType,
-      sizeBytes: parsed.sizeBytes,
-      uploadedAt: typeof parsed.uploadedAt === 'string' ? parsed.uploadedAt : new Date().toISOString(),
-    };
-  } catch {
-    return null;
   }
+  return null;
+}
+
+async function readResumeMeta(): Promise<ResumeMetaRecord | null> {
+  const metaCandidates = [PUBLIC_RESUME_META_FILE, RESUME_META_FILE];
+  for (const metaPath of metaCandidates) {
+    try {
+      const raw = await fs.readFile(metaPath, 'utf8');
+      const parsed = JSON.parse(raw) as Partial<ResumeMetaRecord> | null;
+      if (
+        !parsed ||
+        (parsed.storedName !== 'resume-uploaded.pdf' && parsed.storedName !== 'resume-uploaded.docx') ||
+        typeof parsed.originalName !== 'string' ||
+        typeof parsed.mimeType !== 'string' ||
+        typeof parsed.sizeBytes !== 'number'
+      ) {
+        continue;
+      }
+
+      const filePath = await resolveStoredResumePath(parsed.storedName);
+      if (!filePath) {
+        continue;
+      }
+
+      return {
+        originalName: parsed.originalName,
+        storedName: parsed.storedName,
+        mimeType: parsed.mimeType,
+        sizeBytes: parsed.sizeBytes,
+        uploadedAt: typeof parsed.uploadedAt === 'string' ? parsed.uploadedAt : new Date().toISOString(),
+        storedPath: filePath,
+      };
+    } catch {
+      // Try next metadata location
+    }
+  }
+  return null;
 }
 
 async function saveUploadedResume(
@@ -1102,16 +1121,21 @@ async function saveUploadedResume(
   };
 
   const task = resumeWriteQueue.then(async () => {
-    await fs.mkdir(DATA_DIR, { recursive: true });
-    const targetPath = path.join(DATA_DIR, format.storedName);
+    await fs.mkdir(PUBLIC_DOCS_DIR, { recursive: true });
+    await fs.mkdir(PUBLIC_DATA_DIR, { recursive: true });
+    const targetPath = path.join(PUBLIC_DOCS_DIR, format.storedName);
     const tmpFilePath = `${targetPath}.${crypto.randomBytes(6).toString('hex')}.tmp`;
     await fs.writeFile(tmpFilePath, fileBuffer);
     await fs.rename(tmpFilePath, targetPath);
 
     const otherStoredName =
       format.storedName === 'resume-uploaded.pdf' ? 'resume-uploaded.docx' : 'resume-uploaded.pdf';
-    await fs.unlink(path.join(DATA_DIR, otherStoredName)).catch(() => undefined);
-    await writeJsonAtomic(RESUME_META_FILE, record);
+    await fs.unlink(path.join(PUBLIC_DOCS_DIR, otherStoredName)).catch(() => undefined);
+    await fs.unlink(path.join(DATA_DIR, 'resume-uploaded.pdf')).catch(() => undefined);
+    await fs.unlink(path.join(DATA_DIR, 'resume-uploaded.docx')).catch(() => undefined);
+
+    await writeJsonAtomic(PUBLIC_RESUME_META_FILE, record);
+    await fs.unlink(RESUME_META_FILE).catch(() => undefined);
   });
 
   resumeWriteQueue = task.catch(() => undefined);
@@ -1124,8 +1148,11 @@ async function deleteUploadedResume(): Promise<boolean> {
   const task = resumeWriteQueue.then(async () => {
     const existing = await readResumeMeta();
     if (existing) deleted = true;
+    await fs.unlink(path.join(PUBLIC_DOCS_DIR, 'resume-uploaded.pdf')).catch(() => undefined);
+    await fs.unlink(path.join(PUBLIC_DOCS_DIR, 'resume-uploaded.docx')).catch(() => undefined);
     await fs.unlink(path.join(DATA_DIR, 'resume-uploaded.pdf')).catch(() => undefined);
     await fs.unlink(path.join(DATA_DIR, 'resume-uploaded.docx')).catch(() => undefined);
+    await fs.unlink(PUBLIC_RESUME_META_FILE).catch(() => undefined);
     await fs.unlink(RESUME_META_FILE).catch(() => undefined);
   });
 
@@ -1140,6 +1167,14 @@ async function startServer(): Promise<void> {
   const articleJsonParser = express.json({ limit: '6mb' });
 
   app.use((req: Request, res: Response, next: NextFunction) => {
+    const isBinaryUploadRoute =
+      (req.path === '/api/resume' && req.method === 'POST') ||
+      (/^\/api\/(articles|case-studies)\/[a-zA-Z0-9_-]{4,64}\/pdf$/.test(req.path) &&
+        req.method === 'POST');
+    if (isBinaryUploadRoute) {
+      next();
+      return;
+    }
     const isLargeJsonRoute =
       (req.path === '/api/articles' && req.method === 'POST') ||
       (/^\/api\/articles\/[a-zA-Z0-9_-]{4,64}$/.test(req.path) && req.method === 'PUT') ||
@@ -1877,13 +1912,16 @@ async function startServer(): Promise<void> {
   app.get('/api/resume/status', async (_req: Request, res: Response) => {
     const meta = await readResumeMeta();
     if (!meta) {
+      res.setHeader('Cache-Control', 'no-cache');
       res.json({ uploaded: false });
       return;
     }
+    res.setHeader('Cache-Control', 'no-cache');
     res.json({
       uploaded: true,
       resume: {
         originalName: meta.originalName,
+        storedName: meta.storedName,
         mimeType: meta.mimeType,
         sizeBytes: meta.sizeBytes,
         uploadedAt: meta.uploadedAt,
@@ -1891,20 +1929,24 @@ async function startServer(): Promise<void> {
     });
   });
 
-  app.get('/api/resume/download', async (_req: Request, res: Response) => {
+  app.get('/api/resume/download', async (req: Request, res: Response) => {
     const meta = await readResumeMeta();
-    if (!meta) {
+    if (!meta || !meta.storedPath) {
       res.status(404).json({ error: 'No resume file has been uploaded yet.' });
       return;
     }
 
-    const filePath = path.join(DATA_DIR, meta.storedName);
     try {
-      const fileData = await fs.readFile(filePath);
+      const fileData = await fs.readFile(meta.storedPath);
       const safeHeaderFilename = meta.originalName.replace(/["\r\n]/g, '_');
+      const inlineRequested = req.query.inline === '1' && meta.mimeType === 'application/pdf';
       res.setHeader('Content-Type', meta.mimeType);
       res.setHeader('X-Content-Type-Options', 'nosniff');
-      res.setHeader('Content-Disposition', `attachment; filename="${safeHeaderFilename}"`);
+      res.setHeader('Cache-Control', 'no-cache');
+      res.setHeader(
+        'Content-Disposition',
+        `${inlineRequested ? 'inline' : 'attachment'}; filename="${safeHeaderFilename}"`
+      );
       res.setHeader('Content-Length', String(fileData.length));
       res.send(fileData);
     } catch {
@@ -1912,17 +1954,28 @@ async function startServer(): Promise<void> {
     }
   });
 
+  const resumeRawParser = express.raw({
+    type: () => true,
+    limit: '8mb',
+  });
+
   app.post(
     '/api/resume',
     requireAuthorAuth,
-    express.raw({
-      type: [
-        'application/pdf',
-        'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-        'application/octet-stream',
-      ],
-      limit: '8mb',
-    }),
+    (req: Request, res: Response, next: NextFunction) => {
+      resumeRawParser(req, res, (err: unknown) => {
+        if (err) {
+          const statusErr = err as { type?: string; status?: number } | null;
+          if (statusErr && (statusErr.type === 'entity.too.large' || statusErr.status === 413)) {
+            res.status(413).json({ error: 'File exceeds the 8 MB maximum upload size.' });
+            return;
+          }
+          res.status(400).json({ error: 'Could not read uploaded resume file. Please try again.' });
+          return;
+        }
+        next();
+      });
+    },
     async (req: Request, res: Response) => {
       if (!Buffer.isBuffer(req.body) || req.body.length === 0) {
         res.status(400).json({
@@ -1953,6 +2006,7 @@ async function startServer(): Promise<void> {
           uploaded: true,
           resume: {
             originalName: saved.originalName,
+            storedName: saved.storedName,
             mimeType: saved.mimeType,
             sizeBytes: saved.sizeBytes,
             uploadedAt: saved.uploadedAt,

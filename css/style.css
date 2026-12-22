@@ -3329,10 +3329,159 @@ button, input, select, textarea {
   display: flex;
 }
 
+.resume-page-feedback {
+  max-width: 720px;
+  margin: 0.85rem auto 0;
+}
+
+.resume-dropzone.has-file {
+  border-color: var(--color-secondary);
+  background: rgba(var(--color-secondary-rgb), 0.06);
+}
+
+[data-theme="dark"] .resume-dropzone.has-file {
+  border-color: var(--color-accent);
+  background: rgba(var(--color-accent-rgb), 0.08);
+}
+
+.resume-cv-section {
+  margin-bottom: 2rem;
+}
+
+.resume-cv-heading {
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  color: var(--color-secondary);
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 0.4rem;
+  margin-bottom: 0.85rem;
+}
+
+[data-theme="dark"] .resume-cv-heading {
+  color: var(--color-accent);
+}
+
+.resume-sub-heading {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.55rem;
+}
+
+.resume-cv-text {
+  font-size: 0.93rem;
+  color: var(--text-secondary);
+  line-height: 1.68;
+  margin-bottom: 0.65rem;
+}
+
+.resume-cv-list {
+  font-size: 0.91rem;
+  color: var(--text-secondary);
+  line-height: 1.62;
+  padding-left: 1.25rem;
+  list-style-type: disc;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.resume-cv-list--two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem 1.75rem;
+}
+
+.resume-skill-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem 1.75rem;
+}
+
+.resume-skill-group h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.4rem;
+}
+
+.resume-skill-group ul {
+  font-size: 0.89rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  padding-left: 1.15rem;
+  list-style-type: disc;
+}
+
+.resume-role-item {
+  margin-bottom: 1.45rem;
+}
+
+.resume-role-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
+.resume-role-header strong {
+  font-size: 1.04rem;
+  color: var(--text-primary);
+}
+
+.resume-role-header span {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.resume-role-company {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  margin-bottom: 0.45rem;
+}
+
+[data-theme="dark"] .resume-role-company {
+  color: var(--color-accent);
+}
+
+.resume-meta-note {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.resume-portfolio-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.9rem;
+  font-size: 0.9rem;
+}
+
+.resume-portfolio-links a {
+  color: var(--color-secondary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+[data-theme="dark"] .resume-portfolio-links a {
+  color: var(--color-accent);
+}
+
+@media (max-width: 720px) {
+  .resume-cv-list--two-col,
+  .resume-skill-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
 @media print {
   .navbar,
   .resume-actions-row,
   .resume-file-status-card,
+  .resume-page-feedback,
   .footer,
   .back-to-top,
   .modal-overlay {
@@ -3341,6 +3490,11 @@ button, input, select, textarea {
 
   main {
     padding-top: 0 !important;
+  }
+
+  .resume-cv-list--two-col,
+  .resume-skill-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }
 

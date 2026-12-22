@@ -4455,8 +4455,10 @@ function initDynamicStudioPages() {
 
   /* -------------------- RESUME UPLOAD & DOWNLOAD CONTROLLER -------------------- */
   if (resumePage) {
+    const STATIC_RESUME_KEY = 'pd_static_resume_v1';
     let currentResume = null;
     let selectedFile = null;
+    let sessionResumeBlobUrl = '';
 
     const downloadTopBtn = document.getElementById('downloadResumeTopBtn');
     const downloadBottomBtn = document.getElementById('downloadResumeBottomBtn');
@@ -4464,6 +4466,7 @@ function initDynamicStudioPages() {
     const statusTitle = document.getElementById('resumeFileStatusTitle');
     const statusMeta = document.getElementById('resumeFileStatusMeta');
     const statusActions = document.getElementById('resumeFileStatusActions');
+    const pageFeedback = document.getElementById('resumePageFeedback');
 
     const uploadModal = document.getElementById('uploadResumeModal');
     const uploadForm = document.getElementById('uploadResumeForm');
@@ -4474,6 +4477,7 @@ function initDynamicStudioPages() {
     const selectedSize = document.getElementById('resumeSelectedFileSize');
     const uploadFeedback = document.getElementById('uploadResumeFeedback');
     const submitUploadBtn = document.getElementById('submitResumeUploadBtn');
+    const dropzoneTitle = dropzone?.querySelector('.resume-dropzone-title') || null;
 
     function formatFileSize(bytes) {
       if (typeof bytes !== 'number' || Number.isNaN(bytes) || bytes <= 0) return '0 KB';
@@ -4481,8 +4485,32 @@ function initDynamicStudioPages() {
       return `${Math.max(1, Math.round(bytes / 1024))} KB`;
     }
 
+    function validateResumeFile(file) {
+      if (!file) {
+        return 'Please choose a PDF (.pdf) or Word (.docx) file first.';
+      }
+      if (!/\.(pdf|docx)$/i.test(file.name)) {
+        return 'Only PDF (.pdf) or Word (.docx) files are accepted.';
+      }
+      if (file.size <= 0) {
+        return 'The selected file appears to be empty.';
+      }
+      if (file.size > 8 * 1024 * 1024) {
+        return 'File exceeds the 8 MB size limit.';
+      }
+      return '';
+    }
+
     function setSelectedFile(file) {
       selectedFile = file || null;
+      if (dropzone) {
+        dropzone.classList.toggle('has-file', Boolean(selectedFile));
+      }
+      if (dropzoneTitle) {
+        dropzoneTitle.textContent = selectedFile
+          ? `Selected: ${selectedFile.name} (click to change)`
+          : 'Click to choose a file or drag and drop';
+      }
       if (!selectedBox || !selectedName || !selectedSize) return;
       if (!selectedFile) {
         selectedBox.classList.remove('is-visible');
@@ -4495,10 +4523,29 @@ function initDynamicStudioPages() {
       selectedBox.classList.add('is-visible');
     }
 
+    function resolveResumeDownloadUrl(resume, inlineMode) {
+      if (!resume) return '';
+      if (resume.isStaticLocal) {
+        if (sessionResumeBlobUrl) return sessionResumeBlobUrl;
+        if (typeof resume.dataUrl === 'string' && resume.dataUrl.startsWith('data:')) {
+          return resume.dataUrl;
+        }
+      }
+      if (resume.isStaticBundled && resume.storedName) {
+        return `assets/documents/${resume.storedName}`;
+      }
+      return inlineMode ? '/api/resume/download?inline=1' : '/api/resume/download';
+    }
+
     function triggerDownloadOrPrint() {
       if (currentResume) {
+        const url = resolveResumeDownloadUrl(currentResume, false);
+        if (!url) {
+          window.print();
+          return;
+        }
         const link = document.createElement('a');
-        link.href = '/api/resume/download';
+        link.href = url;
         link.download = currentResume.originalName || 'Pradeep_Dhote_Executive_Resume.pdf';
         document.body.appendChild(link);
         link.click();
@@ -4508,9 +4555,37 @@ function initDynamicStudioPages() {
       }
     }
 
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ''));
+        reader.onerror = () => reject(new Error('Failed to read selected file.'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function clearStaticBlobUrl() {
+      if (sessionResumeBlobUrl) {
+        URL.revokeObjectURL(sessionResumeBlobUrl);
+        sessionResumeBlobUrl = '';
+      }
+    }
+
     async function deleteResumeFile() {
       if (!authorToken) {
         openAuthModal(deleteResumeFile);
+        return;
+      }
+      if (staticMode || currentResume?.isStaticLocal) {
+        clearStaticBlobUrl();
+        try {
+          localStorage.removeItem(STATIC_RESUME_KEY);
+        } catch (_err) {
+          // Ignore storage errors
+        }
+        currentResume = null;
+        renderResumeStatus();
+        setStudioFeedback(pageFeedback, 'success', 'Uploaded resume removed.');
         return;
       }
       try {
@@ -4525,11 +4600,18 @@ function initDynamicStudioPages() {
           return;
         }
         if (res.ok) {
+          clearStaticBlobUrl();
           currentResume = null;
+          renderResumeStatus();
+          setStudioFeedback(pageFeedback, 'success', 'Uploaded resume removed.');
+        } else {
+          const data = await res.json().catch(() => ({}));
+          setStudioFeedback(pageFeedback, 'error', data.error || 'Unable to remove resume right now.');
           renderResumeStatus();
         }
       } catch (_err) {
-        // Ignore transient delete error
+        setStudioFeedback(pageFeedback, 'error', 'Network error while removing resume.');
+        renderResumeStatus();
       }
     }
 
@@ -4548,16 +4630,34 @@ function initDynamicStudioPages() {
           statusTitle.textContent = `Published Resume: ${currentResume.originalName}`;
         }
         if (statusMeta) {
-          statusMeta.textContent = `${formatFileSize(currentResume.sizeBytes)} · Uploaded ${formatDisplayDate(currentResume.uploadedAt)}`;
+          const suffix = currentResume.isStaticLocal ? ' · Saved locally in this browser' : '';
+          statusMeta.textContent = `${formatFileSize(currentResume.sizeBytes)} · Uploaded ${formatDisplayDate(currentResume.uploadedAt)}${suffix}`;
         }
         if (statusActions) {
           statusActions.innerHTML = '';
-          const dlLink = document.createElement('a');
-          dlLink.href = '/api/resume/download';
-          dlLink.download = currentResume.originalName;
-          dlLink.className = 'studio-btn studio-btn-secondary';
-          dlLink.textContent = 'Download File';
-          statusActions.appendChild(dlLink);
+
+          if (currentResume.mimeType === 'application/pdf' || /\.pdf$/i.test(currentResume.originalName || '')) {
+            const viewUrl = resolveResumeDownloadUrl(currentResume, true);
+            if (viewUrl) {
+              const viewLink = document.createElement('a');
+              viewLink.href = viewUrl;
+              viewLink.target = '_blank';
+              viewLink.rel = 'noopener noreferrer';
+              viewLink.className = 'studio-btn studio-btn-ghost';
+              viewLink.textContent = 'View PDF';
+              statusActions.appendChild(viewLink);
+            }
+          }
+
+          const dlUrl = resolveResumeDownloadUrl(currentResume, false);
+          if (dlUrl) {
+            const dlLink = document.createElement('a');
+            dlLink.href = dlUrl;
+            dlLink.download = currentResume.originalName;
+            dlLink.className = 'studio-btn studio-btn-secondary';
+            dlLink.textContent = 'Download File';
+            statusActions.appendChild(dlLink);
+          }
 
           const removeBtn = document.createElement('button');
           removeBtn.type = 'button';
@@ -4607,19 +4707,80 @@ function initDynamicStudioPages() {
       }
     }
 
-    async function loadResumeStatus() {
-      try {
-        const res = await fetch('/api/resume/status');
-        if (res.ok) {
-          const data = await res.json();
-          currentResume = data.uploaded && data.resume ? data.resume : null;
-        } else {
-          currentResume = null;
+    async function loadBundledResumeMeta() {
+      const cacheBust = `v=${Date.now()}`;
+      const candidates = [`data/resume-meta.json?${cacheBust}`, `public/data/resume-meta.json?${cacheBust}`];
+      for (const url of candidates) {
+        try {
+          const res = await fetch(url, { cache: 'no-store' });
+          if (!res || !res.ok) continue;
+          const ct = (res.headers.get('content-type') || '').toLowerCase();
+          if (ct.includes('text/html')) continue;
+          const parsed = await res.json();
+          if (parsed && parsed.originalName && parsed.storedName) {
+            return { ...parsed, isStaticBundled: true };
+          }
+        } catch (_err) {
+          // Try next candidate
         }
-      } catch (_err) {
-        currentResume = null;
       }
+      return null;
+    }
+
+    async function loadResumeStatus() {
+      let apiWorked = false;
+      if (!isKnownStaticHost) {
+        try {
+          const res = await fetch('/api/resume/status', { cache: 'no-store' });
+          if (isJsonResponse(res)) {
+            apiWorked = true;
+            const data = await res.json();
+            currentResume = data.uploaded && data.resume ? data.resume : null;
+          }
+        } catch (_err) {
+          apiWorked = false;
+        }
+      }
+
+      if (!apiWorked) {
+        const bundled = await loadBundledResumeMeta();
+        if (bundled) {
+          currentResume = bundled;
+        } else {
+          const localSaved = readLocalJson(STATIC_RESUME_KEY, null);
+          currentResume = localSaved && localSaved.originalName ? { ...localSaved, isStaticLocal: true } : null;
+        }
+      }
+
       renderResumeStatus();
+    }
+
+    async function saveResumeInStaticMode(file) {
+      clearStaticBlobUrl();
+      sessionResumeBlobUrl = URL.createObjectURL(file);
+      const mimeType =
+        file.type ||
+        (/\.docx$/i.test(file.name)
+          ? 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+          : 'application/pdf');
+      const record = {
+        originalName: file.name,
+        mimeType,
+        sizeBytes: file.size,
+        uploadedAt: new Date().toISOString(),
+        isStaticLocal: true,
+      };
+      if (file.size <= 3 * 1024 * 1024) {
+        try {
+          const dataUrl = await readFileAsDataUrl(file);
+          record.dataUrl = dataUrl;
+          writeLocalJson(STATIC_RESUME_KEY, record);
+        } catch (_err) {
+          // Fallback to in-memory blob URL when localStorage quota is full
+          delete record.dataUrl;
+        }
+      }
+      return record;
     }
 
     window.__refreshStudioRender = renderResumeStatus;
@@ -4635,6 +4796,7 @@ function initDynamicStudioPages() {
       openUploadBtn.addEventListener('click', () => {
         ensureAuthorUnlocked(() => {
           setStudioFeedback(uploadFeedback, '', '');
+          setStudioFeedback(pageFeedback, '', '');
           setSelectedFile(null);
           if (fileInput) fileInput.value = '';
           uploadModal?.classList.add('active');
@@ -4645,27 +4807,53 @@ function initDynamicStudioPages() {
     if (fileInput) {
       fileInput.addEventListener('change', () => {
         const file = fileInput.files && fileInput.files[0];
+        if (!file) {
+          setSelectedFile(null);
+          setStudioFeedback(uploadFeedback, '', '');
+          return;
+        }
+        const validationError = validateResumeFile(file);
+        if (validationError) {
+          setSelectedFile(null);
+          fileInput.value = '';
+          setStudioFeedback(uploadFeedback, 'error', validationError);
+          return;
+        }
         setStudioFeedback(uploadFeedback, '', '');
-        setSelectedFile(file || null);
+        setSelectedFile(file);
       });
     }
 
     if (dropzone && fileInput) {
-      dropzone.addEventListener('dragover', (e) => {
-        e.preventDefault();
-        dropzone.classList.add('is-dragover');
+      ['dragenter', 'dragover'].forEach((evt) => {
+        dropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropzone.classList.add('is-dragover');
+        });
       });
-      dropzone.addEventListener('dragleave', () => {
-        dropzone.classList.remove('is-dragover');
+      ['dragleave', 'dragend'].forEach((evt) => {
+        dropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropzone.classList.remove('is-dragover');
+        });
       });
       dropzone.addEventListener('drop', (e) => {
         e.preventDefault();
+        e.stopPropagation();
         dropzone.classList.remove('is-dragover');
         const dropped = e.dataTransfer?.files && e.dataTransfer.files[0];
-        if (dropped) {
-          setStudioFeedback(uploadFeedback, '', '');
-          setSelectedFile(dropped);
+        if (!dropped) return;
+        const validationError = validateResumeFile(dropped);
+        if (validationError) {
+          setSelectedFile(null);
+          fileInput.value = '';
+          setStudioFeedback(uploadFeedback, 'error', validationError);
+          return;
         }
+        setStudioFeedback(uploadFeedback, '', '');
+        setSelectedFile(dropped);
       });
     }
 
@@ -4673,21 +4861,19 @@ function initDynamicStudioPages() {
       uploadForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const file = selectedFile || (fileInput?.files && fileInput.files[0]) || null;
-        if (!file) {
-          setStudioFeedback(uploadFeedback, 'error', 'Please choose a PDF (.pdf) or Word (.docx) file first.');
-          return;
-        }
-        if (file.size > 8 * 1024 * 1024) {
-          setStudioFeedback(uploadFeedback, 'error', 'File exceeds the 8 MB size limit.');
-          return;
-        }
-        if (!/\.(pdf|docx)$/i.test(file.name)) {
-          setStudioFeedback(uploadFeedback, 'error', 'Only PDF (.pdf) or Word (.docx) files are accepted.');
+        const validationError = validateResumeFile(file);
+        if (validationError) {
+          setStudioFeedback(uploadFeedback, 'error', validationError);
           return;
         }
 
         if (!authorToken) {
-          openAuthModal(() => uploadForm.requestSubmit());
+          uploadModal?.classList.remove('active');
+          openAuthModal(() => {
+            uploadModal?.classList.add('active');
+            setStudioFeedback(uploadFeedback, 'success', 'Author Studio unlocked. Uploading your resume...');
+            uploadForm.requestSubmit();
+          });
           return;
         }
 
@@ -4696,12 +4882,29 @@ function initDynamicStudioPages() {
         setStudioFeedback(uploadFeedback, '', '');
 
         try {
+          if (staticMode) {
+            currentResume = await saveResumeInStaticMode(file);
+            setSelectedFile(null);
+            if (fileInput) fileInput.value = '';
+            uploadModal?.classList.remove('active');
+            renderResumeStatus();
+            setStudioFeedback(
+              pageFeedback,
+              'success',
+              `Resume "${currentResume.originalName}" uploaded and ready for download in this browser.`
+            );
+            return;
+          }
+
           const contentType =
             file.type === 'application/pdf' ||
             file.type === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
               ? file.type
-              : 'application/octet-stream';
+              : /\.docx$/i.test(file.name)
+                ? 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+                : 'application/pdf';
 
+          const rawBytes = await file.arrayBuffer();
           const res = await fetch('/api/resume', {
             method: 'POST',
             headers: {
@@ -4709,29 +4912,68 @@ function initDynamicStudioPages() {
               'Content-Type': contentType,
               'X-Resume-Filename': encodeURIComponent(file.name),
             },
-            body: file,
+            body: rawBytes,
           });
 
-          const data = await res.json().catch(() => ({}));
+          const rawText = await res.text();
+          let data = {};
+          try {
+            data = rawText ? JSON.parse(rawText) : {};
+          } catch (_parseErr) {
+            data = {};
+          }
+
           if (res.status === 401) {
             authorToken = null;
             updateAuthButtonUI();
             uploadModal?.classList.remove('active');
-            openAuthModal(() => uploadModal?.classList.add('active'));
+            openAuthModal(() => {
+              uploadModal?.classList.add('active');
+              setStudioFeedback(
+                uploadFeedback,
+                'success',
+                'Session restored. Click "Upload & Publish Resume" to finish.'
+              );
+            });
             return;
           }
+
+          if (res.status === 413) {
+            setStudioFeedback(uploadFeedback, 'error', data.error || 'File exceeds the 8 MB maximum upload size.');
+            return;
+          }
+
           if (!res.ok || !data.resume) {
+            if (res.status === 404 || res.status === 405 || !rawText.trim().startsWith('{')) {
+              currentResume = await saveResumeInStaticMode(file);
+              setSelectedFile(null);
+              if (fileInput) fileInput.value = '';
+              uploadModal?.classList.remove('active');
+              renderResumeStatus();
+              setStudioFeedback(
+                pageFeedback,
+                'success',
+                `Resume "${currentResume.originalName}" saved locally for this browser session (backend upload endpoint unavailable).`
+              );
+              return;
+            }
             setStudioFeedback(uploadFeedback, 'error', data.error || 'Unable to upload resume.');
             return;
           }
 
+          clearStaticBlobUrl();
           currentResume = data.resume;
           setSelectedFile(null);
           if (fileInput) fileInput.value = '';
           uploadModal?.classList.remove('active');
           renderResumeStatus();
+          setStudioFeedback(
+            pageFeedback,
+            'success',
+            `Published "${currentResume.originalName}" (${formatFileSize(currentResume.sizeBytes)}). Visitors can now view and download this resume.`
+          );
         } catch (_err) {
-          setStudioFeedback(uploadFeedback, 'error', 'Network error while uploading resume.');
+          setStudioFeedback(uploadFeedback, 'error', 'Network error while uploading resume. Please try again.');
         } finally {
           submitUploadBtn.disabled = false;
           submitUploadBtn.textContent = 'Upload & Publish Resume';
@@ -5584,7 +5826,67 @@ function initDynamicStudioPages() {
       }
     });
 
+    async function loadKcResumeStripStatus() {
+      if (!resumeStrip) return;
+      let meta = null;
+      if (!isKnownStaticHost) {
+        try {
+          const res = await fetch('/api/resume/status', { cache: 'no-store' });
+          if (isJsonResponse(res)) {
+            const data = await res.json();
+            if (data.uploaded && data.resume) {
+              meta = { ...data.resume, downloadUrl: '/api/resume/download' };
+            }
+          }
+        } catch (_err) {
+          meta = null;
+        }
+      }
+      if (!meta) {
+        const candidates = [`data/resume-meta.json?v=${Date.now()}`, `public/data/resume-meta.json?v=${Date.now()}`];
+        for (const url of candidates) {
+          try {
+            const res = await fetch(url, { cache: 'no-store' });
+            if (!res || !res.ok) continue;
+            const ct = (res.headers.get('content-type') || '').toLowerCase();
+            if (ct.includes('text/html')) continue;
+            const parsed = await res.json();
+            if (parsed && parsed.originalName && parsed.storedName) {
+              meta = { ...parsed, downloadUrl: `assets/documents/${parsed.storedName}` };
+              break;
+            }
+          } catch (_err) {
+            // Try next candidate
+          }
+        }
+      }
+      if (!meta) return;
+
+      const badge = resumeStrip.querySelector('.doc-type-badge');
+      const titleEl = resumeStrip.querySelector('h3');
+      const descEl = resumeStrip.querySelector('p');
+      const actionsEl = resumeStrip.querySelector('.kc-resume-strip-actions');
+      const isDocx = /\.docx$/i.test(meta.originalName || '');
+      if (badge) badge.textContent = isDocx ? 'DOCX Resume' : 'PDF Resume';
+      if (titleEl) titleEl.textContent = `Pradeep Dhote — ${meta.originalName}`;
+      if (descEl) {
+        const kb = Math.max(1, Math.round((meta.sizeBytes || 0) / 1024));
+        const sizeLabel = meta.sizeBytes >= 1024 * 1024 ? `${(meta.sizeBytes / (1024 * 1024)).toFixed(2)} MB` : `${kb} KB`;
+        descEl.textContent = `Latest executive CV (${sizeLabel} · Updated ${formatDisplayDate(meta.uploadedAt)}). Download directly or open the Resume page to view or update.`;
+      }
+      if (actionsEl && meta.downloadUrl && !actionsEl.querySelector('[data-kc-resume-dl]')) {
+        const dlBtn = document.createElement('a');
+        dlBtn.href = meta.downloadUrl;
+        dlBtn.download = meta.originalName;
+        dlBtn.setAttribute('data-kc-resume-dl', 'true');
+        dlBtn.className = 'btn btn-secondary btn-sm';
+        dlBtn.textContent = 'Download File';
+        actionsEl.insertBefore(dlBtn, actionsEl.firstChild);
+      }
+    }
+
     loadKnowledgeHub();
+    loadKcResumeStripStatus();
   }
 
   /* -------------------- DEDICATED CASE STUDY / DOCUMENT PAGE CONTROLLER -------------------- */
