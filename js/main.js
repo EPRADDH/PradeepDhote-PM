@@ -46,6 +46,9 @@ function bootstrapPortfolio() {
 
   // 14. Initialize Structured Project Portfolio Tabs (About Page)
   initCaseStudyPortfolio();
+
+  // 15. Initialize Industry Ecosystem & Project Associations (Home Page)
+  initEcosystemEngagement();
 }
 
 if (document.readyState === 'loading') {
@@ -6137,4 +6140,168 @@ function initCaseStudyPortfolio() {
     });
   }
 }
+
+/* --------------------------------------------------------------------------
+   15. INDUSTRY ECOSYSTEM & PROJECT ASSOCIATIONS (HOME PAGE)
+   -------------------------------------------------------------------------- */
+function initEcosystemEngagement() {
+  const section = document.getElementById('ecosystem');
+  if (!section) return;
+
+  const logoTiles = Array.from(section.querySelectorAll('.eco-logo-tile[data-eco-org]'));
+  const filterBtns = Array.from(section.querySelectorAll('.eco-filter-btn[data-eco-filter]'));
+  const cards = Array.from(section.querySelectorAll('.eco-assoc-card[data-eco-orgs]'));
+  const inlineOrgs = Array.from(section.querySelectorAll('.eco-inline-org[data-eco-jump]'));
+  const noteEl = document.getElementById('ecoActiveFilterNote');
+  const emptyState = document.getElementById('ecoEmptyState');
+  const emptyMsg = document.getElementById('ecoEmptyMessage');
+  const resetBtn = document.getElementById('ecoResetFilterBtn');
+
+  const ORG_LABELS = {
+    ericsson: 'Ericsson',
+    'mastec-quadgen': 'MasTec / QuadGen',
+    quadgen: 'QuadGen Wireless',
+    gts: 'General Technical Services',
+    gtl: 'GTL',
+    vodafone: 'Vodafone',
+    reliance: 'Reliance',
+    'tata-docomo': 'Tata Docomo',
+    att: 'AT&T',
+    tmobile: 'T-Mobile',
+    mbnl: 'MBNL',
+    ee: 'EE',
+    '3uk': '3UK',
+    bsnl: 'BSNL',
+    vnpt: 'VNPT',
+    huawei: 'Huawei',
+    nokia: 'Nokia',
+    'aws-gcp': 'AWS / GCP',
+  };
+
+  let activeMode = 'all'; // 'all' | 'employer' | 'org'
+  let activeKey = 'all';
+
+  function updateLogoStates(highlightedSet, activeOrgKey) {
+    const hasHighlight = highlightedSet && highlightedSet.size > 0;
+    logoTiles.forEach((tile) => {
+      const org = tile.getAttribute('data-eco-org') || '';
+      const isSelected = activeOrgKey && org === activeOrgKey;
+      const isMatched = hasHighlight && highlightedSet.has(org);
+      tile.classList.toggle('is-active', Boolean(isSelected));
+      tile.classList.toggle('is-highlighted', Boolean(isMatched && !isSelected));
+      tile.classList.toggle('is-dimmed', Boolean(hasHighlight && !isMatched && !isSelected));
+      tile.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+    });
+  }
+
+  function applyFilter(mode, key) {
+    activeMode = mode;
+    activeKey = key;
+
+    filterBtns.forEach((btn) => {
+      const btnKey = btn.getAttribute('data-eco-filter');
+      const isMatch = (mode === 'all' && btnKey === 'all') || (mode === 'employer' && btnKey === key);
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+    });
+
+    let visibleCount = 0;
+    const relatedOrgs = new Set();
+
+    cards.forEach((card) => {
+      const cardOrgs = (card.getAttribute('data-eco-orgs') || '').split(/\s+/).filter(Boolean);
+      const cardEmployer = card.getAttribute('data-eco-employer') || '';
+      let show = false;
+
+      if (mode === 'all') {
+        show = true;
+      } else if (mode === 'employer') {
+        show = cardEmployer === key;
+      } else if (mode === 'org') {
+        show = cardOrgs.includes(key);
+      }
+
+      card.hidden = !show;
+      if (show) {
+        visibleCount += 1;
+        cardOrgs.forEach((o) => relatedOrgs.add(o));
+      }
+    });
+
+    if (mode === 'all') {
+      updateLogoStates(null, null);
+      if (noteEl) {
+        noteEl.textContent = `Showing all ${cards.length} verified career and proof-of-concept engagements.`;
+      }
+      if (emptyState) emptyState.hidden = true;
+      return;
+    }
+
+    const label = ORG_LABELS[key] || key;
+    if (visibleCount === 0) {
+      updateLogoStates(new Set([key]), key);
+      if (noteEl) {
+        noteEl.textContent = `No individual project card mapped for ${label}.`;
+      }
+      if (emptyMsg) {
+        emptyMsg.textContent = `${label} is included in the broader telecom operator ecosystem; no standalone project card is separately mapped here.`;
+      }
+      if (emptyState) emptyState.hidden = false;
+      return;
+    }
+
+    updateLogoStates(relatedOrgs, mode === 'org' ? key : key);
+    if (noteEl) {
+      noteEl.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? 'engagement' : 'engagements'} associated with ${label}.`;
+    }
+    if (emptyState) emptyState.hidden = true;
+  }
+
+  logoTiles.forEach((tile) => {
+    tile.addEventListener('click', () => {
+      const org = tile.getAttribute('data-eco-org') || '';
+      if (!org) return;
+      if (activeMode === 'org' && activeKey === org) {
+        applyFilter('all', 'all');
+      } else {
+        applyFilter('org', org);
+      }
+    });
+  });
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.getAttribute('data-eco-filter') || 'all';
+      if (key === 'all') {
+        applyFilter('all', 'all');
+      } else {
+        applyFilter('employer', key);
+      }
+    });
+  });
+
+  inlineOrgs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const org = btn.getAttribute('data-eco-jump') || '';
+      if (org) applyFilter('org', org);
+    });
+  });
+
+  cards.forEach((card) => {
+    card.addEventListener('mouseenter', () => {
+      if (activeMode !== 'all') return;
+      const cardOrgs = new Set((card.getAttribute('data-eco-orgs') || '').split(/\s+/).filter(Boolean));
+      updateLogoStates(cardOrgs, null);
+    });
+    card.addEventListener('mouseleave', () => {
+      if (activeMode !== 'all') return;
+      updateLogoStates(null, null);
+    });
+  });
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => applyFilter('all', 'all'));
+  }
+}
+
 
