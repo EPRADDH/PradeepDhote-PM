@@ -22,7 +22,9 @@
     "readTime": "10–12 min read",
     "author": "Pradeep Dhote",
     "publishedAt": "2026-12-21T03:49:00.000Z",
-    "addedAt": "2026-12-21T03:49:00.000Z"
+    "addedAt": "2026-12-21T03:49:00.000Z",
+    "coverImage": "assets/images/pbi_mcp_workstation_1797444830063.jpg",
+    "coverCaption": "AI-assisted Power BI Desktop and MCP modelling workstation."
   },
   {
     "id": "ai-work-breakdown-structure-wbs-guide",
@@ -43,7 +45,9 @@
       "Task Decomposition",
       "Private 5G",
       "Delivery Planning"
-    ]
+    ],
+    "coverImage": "assets/images/pmo_governance_powerbi_1797934869771.jpg",
+    "coverCaption": "Structured project planning, milestones, and work breakdown tracking."
   },
   {
     "id": "tracking-and-maintaining-project-schedules",
@@ -127,7 +131,9 @@
       "MEC",
       "Private 5G",
       "Industrial IoT"
-    ]
+    ],
+    "coverImage": "assets/images/cloud_native_5g_cnf_1797934870382.jpg",
+    "coverCaption": "Distributed cloud-native edge and server infrastructure corridor."
   },
   {
     "id": "from-5g-to-6g-telecom-project-managers-guide",
@@ -148,7 +154,9 @@
       "Cloud-Native Networks",
       "Non-Terrestrial Networks",
       "Telecom Project Management"
-    ]
+    ],
+    "coverImage": "assets/images/telecom_6g_future_infra_1797934873399.jpg",
+    "coverCaption": "Next-generation 5G and 6G urban telecommunications infrastructure."
   },
   {
     "id": "project-based-vs-product-based-organizations",
@@ -652,7 +660,9 @@
     "readTime": "15–18 min read",
     "author": "Pradeep Dhote",
     "publishedAt": "2026-12-20T12:15:00.000Z",
-    "addedAt": "2026-12-20T12:15:00.000Z"
+    "addedAt": "2026-12-20T12:15:00.000Z",
+    "coverImage": "assets/images/telecom_5g_hero_1786021255925.jpg",
+    "coverCaption": "Modern 5G network transformation and telecom infrastructure delivery."
   },
   {
     "id": "building-a-data-driven-pmo",
@@ -673,7 +683,9 @@
     "readTime": "15–18 min read",
     "author": "Pradeep Dhote",
     "publishedAt": "2026-12-20T12:00:00.000Z",
-    "addedAt": "2026-12-20T12:00:00.000Z"
+    "addedAt": "2026-12-20T12:00:00.000Z",
+    "coverImage": "assets/images/pmo_governance_powerbi_1797934869771.jpg",
+    "coverCaption": "Executive PMO governance desk displaying roadmap and portfolio reporting views."
   },
   {
     "id": "stakeholder-management-project-delivery",
@@ -806,7 +818,9 @@
     "readTime": "10 min read",
     "author": "Pradeep Dhote",
     "publishedAt": "2025-12-18T12:00:00.000Z",
-    "addedAt": "2026-12-19T09:59:00.000Z"
+    "addedAt": "2026-12-19T09:59:00.000Z",
+    "coverImage": "assets/images/cloud_native_5g_cnf_1797934870382.jpg",
+    "coverCaption": "Cloud-native 5G Standalone Core server infrastructure supporting containerized network functions."
   },
   {
     "id": "5g-private-network-coal-mine-architecture-ems",
@@ -998,8 +1012,8 @@
     "title": "From Heuristic Rules to Agentic AI in Autonomous Telecom NOCs",
     "category": "Agentic AI",
     "summary": "Why static correlation rules struggle across disaggregated 5G cores and how multi-agent LLM workflows support grounded Root Cause Analysis under human-in-the-loop oversight.",
-    "coverImage": "assets/images/telecom_5g_hero_1786021255925.jpg",
-    "coverCaption": "Multi-agent NOC orchestration bridging 5G telemetry streams and assisted RCA workflows.",
+    "coverImage": "assets/images/ems_noc_operations_1797433952553.jpg",
+    "coverCaption": "Autonomous telecom NOC operations supporting grounded agentic AI workflows.",
     "content": "Legacy Network Operations Centers rely heavily on brittle, static threshold rules and manual runbooks. As operators move to cloud-native **5G Standalone** cores and multi-vendor **Open RAN** topologies, multi-agent AI workflows offer grounded **Root Cause Analysis (RCA)** under strict human-in-the-loop oversight.\n\n## Key Takeaways\n\n- **Cross-domain complexity outgrows static rules:** Alarm volumes rise significantly in 5G Standalone and Open RAN networks, while root causes span radio, transport, and **Kubernetes** infrastructure simultaneously.\n- **Specialized multi-agent design:** Pairing streaming telemetry ingestion (**Kafka** and **Prometheus**) with dedicated correlation, **RAG** retrieval, and policy-checked remediation agents splits reasoning cleanly by role.\n- **Grounded, human-approved action:** Tier-2 engineers receive a concise RCA brief citing relevant **3GPP** clauses and candidate **NETCONF/YANG** actions rather than thousands of raw syslog events.\n\n## Multi-Agent Telemetry & Reasoning Pipeline\n\nAn **Agentic AI** NOC architecture replaces fragmented rule matching with a coordinated pipeline that ingests live telemetry and routes it through specialized reasoning agents:\n\n| Pipeline Stage / Component | Technology / Mechanism | Primary Role |\n| --- | --- | --- |\n| **Streaming Telemetry Ingestion** | **Kafka** and **Prometheus** | Captures live metrics, alarms, and events across radio, transport, and Kubernetes layers |\n| **Topology Correlation Agent** | Multi-domain dependency reasoning | Correlates related signals across cloud-native 5G SA and multi-vendor Open RAN topologies |\n| **3GPP Specification Retrieval Agent** | Retrieval-Augmented Generation (**RAG**) | Grounds analysis by retrieving relevant **3GPP** clauses and reference knowledge |\n| **Policy-Checked Remediation Agent** | **NETCONF/YANG** under policy guardrails | Surfaces candidate remediation actions for human-in-the-loop approval |\n\n> **[VISUAL PLACEHOLDER]**\n> * **Type:** Sequence Diagram\n> * **Suggested Caption:** Multi-agent telecom NOC reference architecture tracing Kafka and Prometheus telemetry through RAG-backed 3GPP reasoning to policy-checked remediation.\n> * **Description/Prompt:** A clean sequence diagram illustrating streaming telemetry ingestion (Kafka & Prometheus) flowing from RAN, Transport, and Kubernetes sources to a NOC Orchestrator, then dispatching to (1) Topology Correlation Agent, (2) 3GPP Specification Retrieval Agent (RAG), and (3) Policy-Checked Remediation Agent, returning a grounded RCA brief with 3GPP clause citations and candidate NETCONF/YANG actions to a Tier-2 engineer approval gate.\n\n## Guardrails & Operational Governance\n\nInstead of flooding Tier-2 engineers with thousands of raw syslog events, the orchestrator synthesizes a grounded **RCA** brief referencing relevant **3GPP** clauses. Candidate remediation actions are surfaced via **NETCONF/YANG** under strict **human-in-the-loop** approval guardrails so engineers retain control before changes execute.\n\n## Conclusion & Actionable Next Steps\n\nMoving from heuristic rules to agentic AI improves signal clarity across disaggregated 5G cores and Open RAN environments without surrendering operational accountability.\n\n1. **Connect unified telemetry streams:** Feed radio, transport, and Kubernetes signals into **Kafka** and **Prometheus** as a shared input layer.\n2. **Separate reasoning roles:** Implement distinct agents for topology correlation, **RAG**-backed **3GPP** retrieval, and policy-checked remediation.\n3. **Enforce human approval:** Require Tier-2 engineer sign-off on grounded RCA briefs before executing any candidate **NETCONF/YANG** remediation action.",
     "tags": [
       "Agentic AI",
@@ -1017,8 +1031,8 @@
     "title": "Architecting Enterprise Private 5G Standalone with URLLC Network Slicing",
     "category": "Private 5G",
     "summary": "A practical execution framework for CBRS spectrum planning, deterministic low-latency slicing, and Zero-Trust SIM security across automated industrial sites.",
-    "coverImage": "assets/images/telecom_5g_hero_1786021255925.jpg",
-    "coverCaption": "Industrial Private 5G SA deployment topology with local edge UPF breakout.",
+    "coverImage": "assets/images/telecom_6g_future_infra_1797934873399.jpg",
+    "coverCaption": "Connected enterprise campus and private cellular infrastructure at dusk.",
     "content": "Industrial automation demands deterministic wireless connectivity that Wi-Fi often struggles to sustain under high RF interference and rapid mobility. **Private 5G Standalone (SA)** delivers this through dedicated gNodeB scheduling, local **User Plane Function (UPF)** breakout, and end-to-end **URLLC** network slicing.\n\n## Key Takeaways\n\n- **Deterministic alternative to Wi-Fi:** Dedicated gNodeB scheduling, local UPF breakout, and network slicing address high RF interference and rapid mobility on automated industrial floors.\n- **Three technical pillars:** Indoor RF propagation modeling on **CBRS Band 48**, on-premises **edge UPF** nodes for low latency, and **Zero-Trust** `eSIM` / physical `UICC` authentication tied to enterprise **IAM**.\n- **Structured multi-site delivery:** Combining **PMP-aligned** and **Agile** governance gives enterprise rollouts clearer milestone visibility, stronger dependency tracking, and smoother IT/OT alignment.\n\n[IMAGE: assets/images/telecom_5g_hero_1786021255925.jpg | Reference Topology: Enterprise Private 5G Standalone Edge UPF & RAN Slicing]\n\n## Three Core Architecture Pillars\n\nAn enterprise Private 5G SA deployment rests on three complementary engineering pillars:\n\n| Pillar | Technology / Control | Operational Purpose |\n| --- | --- | --- |\n| **1. RF Propagation Modeling** | **CBRS Band 48** planning | Accounts for indoor, metal-dense industrial environments to sustain reliable coverage |\n| **2. On-Premises Edge Breakout** | Local **edge UPF** nodes | Keeps user-plane traffic local and latency low for **AGVs** and robotic arms |\n| **3. Zero-Trust Device Identity** | `eSIM` / physical `UICC` tied to enterprise **IAM** | Enforces strong device-level authentication across connected industrial endpoints |\n\n> **[VISUAL PLACEHOLDER]**\n> * **Type:** Comparison Chart / Topology Overlay\n> * **Suggested Caption:** URLLC slice latency and plant-floor RF coverage comparison showing local edge UPF breakout across an industrial facility.\n> * **Description/Prompt:** A side-by-side reference graphic comparing plant-floor RF coverage in a metal-dense facility (CBRS Band 48 gNodeB placement) alongside a conceptual packet-delay-budget view illustrating local on-premises edge UPF breakout for AGVs and robotic arms versus non-local routing.\n\n## Delivery Governance & Conclusion\n\nWhen governed under structured **PMP-aligned** and **Agile** delivery practices, multi-site enterprise rollouts gain clearer milestone visibility, stronger dependency tracking, and smoother IT/OT alignment.\n\n1. **Model the physical floor first:** Complete RF propagation planning for metal-dense environments using **CBRS Band 48**.\n2. **Keep latency-sensitive traffic local:** Deploy on-premises **edge UPF** nodes to serve **AGVs** and robotic arms over dedicated network slices.\n3. **Bind SIM identity to IAM:** Enforce Zero-Trust `eSIM` or physical `UICC` authentication integrated directly with enterprise **IAM**, managed under PMP-aligned and Agile delivery governance.",
     "tags": [
       "Private 5G",
@@ -1046,7 +1060,9 @@
     "readTime": "5 min read",
     "author": "Pradeep Dhote",
     "publishedAt": "2026-08-14T16:00:00.000Z",
-    "addedAt": "2026-08-14T16:00:00.000Z"
+    "addedAt": "2026-08-14T16:00:00.000Z",
+    "coverImage": "assets/images/oran_architecture_editorial_1797934870931.jpg",
+    "coverCaption": "Disaggregated Open RAN radio antenna infrastructure and modular optical unit."
   },
   {
     "id": "detailed-rca-workflows-4g-5g-network-issues",
@@ -1067,7 +1083,9 @@
     "readTime": "3 min read",
     "author": "Pradeep Dhote",
     "publishedAt": "2025-12-03T06:41:29.000Z",
-    "addedAt": "2026-12-16T19:37:00.000Z"
+    "addedAt": "2026-12-16T19:37:00.000Z",
+    "coverImage": "assets/images/predictive_network_analytics_1797934870982.jpg",
+    "coverCaption": "Time-series telemetry and anomaly detection view supporting 4G/5G root cause analysis."
   },
   {
     "id": "rca-assistant-end-to-end-scenario-overview",
@@ -1138,6 +1156,8 @@
     "readTime": "4 min read",
     "author": "Pradeep Dhote",
     "publishedAt": "2025-12-01T08:52:16.000Z",
-    "addedAt": "2026-12-16T19:47:00.000Z"
+    "addedAt": "2026-12-16T19:47:00.000Z",
+    "coverImage": "assets/images/telecom_rag_agentic_ai_1797934871129.jpg",
+    "coverCaption": "Architectural visualization representing Telecom RAG knowledge retrieval and vector indexing."
   }
 ]
