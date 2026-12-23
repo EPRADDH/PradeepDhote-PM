@@ -190,6 +190,27 @@
     <!-- ==================== RESUME PREVIEW BOX ==================== -->
     <section class="section section-alt">
       <div class="container" style="max-width: 1020px;">
+        <div class="resume-pdf-viewer-card" id="resumePdfViewerCard" hidden>
+          <div class="resume-pdf-viewer-header">
+            <div>
+              <span class="resume-pdf-viewer-kicker">Official Resume PDF</span>
+              <h2 class="resume-pdf-viewer-title" id="resumePdfViewerTitle">PRADEEP_DHOTE_RESUME.pdf</h2>
+            </div>
+            <div class="resume-pdf-viewer-actions">
+              <a href="/api/resume/download?inline=1" target="_blank" rel="noopener noreferrer" class="studio-btn studio-btn-ghost" id="resumePdfViewerOpenLink">Open Full PDF</a>
+              <a href="/api/resume/download" download="PRADEEP_DHOTE_RESUME.pdf" class="studio-btn studio-btn-primary" id="resumePdfViewerDlLink">Download PDF</a>
+            </div>
+          </div>
+          <div class="resume-pdf-viewer-body">
+            <iframe
+              id="resumePdfViewerFrame"
+              class="resume-pdf-viewer-frame"
+              title="Official Resume PDF Preview"
+              loading="lazy"
+            ></iframe>
+          </div>
+        </div>
+
         <div class="resume-preview-box reveal">
 
           <!-- Resume Header -->

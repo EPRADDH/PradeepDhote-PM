@@ -4467,6 +4467,11 @@ function initDynamicStudioPages() {
     const statusMeta = document.getElementById('resumeFileStatusMeta');
     const statusActions = document.getElementById('resumeFileStatusActions');
     const pageFeedback = document.getElementById('resumePageFeedback');
+    const pdfViewerCard = document.getElementById('resumePdfViewerCard');
+    const pdfViewerTitle = document.getElementById('resumePdfViewerTitle');
+    const pdfViewerOpenLink = document.getElementById('resumePdfViewerOpenLink');
+    const pdfViewerDlLink = document.getElementById('resumePdfViewerDlLink');
+    const pdfViewerFrame = document.getElementById('resumePdfViewerFrame');
 
     const uploadModal = document.getElementById('uploadResumeModal');
     const uploadForm = document.getElementById('uploadResumeForm');
@@ -4685,6 +4690,37 @@ function initDynamicStudioPages() {
           });
           statusActions.appendChild(removeBtn);
         }
+
+        const isPdf =
+          currentResume.mimeType === 'application/pdf' ||
+          /\.pdf$/i.test(currentResume.originalName || '');
+        if (pdfViewerCard && pdfViewerFrame) {
+          if (isPdf) {
+            const viewUrl = resolveResumeDownloadUrl(currentResume, true);
+            const dlUrl = resolveResumeDownloadUrl(currentResume, false);
+            const cacheTag = currentResume.uploadedAt
+              ? `${viewUrl.includes('?') ? '&' : '?'}v=${encodeURIComponent(currentResume.uploadedAt)}`
+              : '';
+            const frameSrc = viewUrl.startsWith('data:') || viewUrl.startsWith('blob:')
+              ? viewUrl
+              : `${viewUrl}${cacheTag}#view=FitH`;
+            pdfViewerCard.hidden = false;
+            if (pdfViewerTitle) pdfViewerTitle.textContent = currentResume.originalName;
+            if (pdfViewerOpenLink && viewUrl) pdfViewerOpenLink.href = viewUrl;
+            if (pdfViewerDlLink && dlUrl) {
+              pdfViewerDlLink.href = dlUrl;
+              pdfViewerDlLink.download = currentResume.originalName;
+            }
+            if (pdfViewerFrame.getAttribute('data-loaded-src') !== frameSrc) {
+              pdfViewerFrame.setAttribute('src', frameSrc);
+              pdfViewerFrame.setAttribute('data-loaded-src', frameSrc);
+            }
+          } else {
+            pdfViewerCard.hidden = true;
+            pdfViewerFrame.removeAttribute('src');
+            pdfViewerFrame.removeAttribute('data-loaded-src');
+          }
+        }
       } else {
         if (topLabel) topLabel.textContent = 'Print / Save CV as PDF';
         if (downloadBottomBtn) {
@@ -4703,6 +4739,11 @@ function initDynamicStudioPages() {
         }
         if (statusActions) {
           statusActions.innerHTML = '';
+        }
+        if (pdfViewerCard && pdfViewerFrame) {
+          pdfViewerCard.hidden = true;
+          pdfViewerFrame.removeAttribute('src');
+          pdfViewerFrame.removeAttribute('data-loaded-src');
         }
       }
     }
