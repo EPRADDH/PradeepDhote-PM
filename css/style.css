@@ -6048,4 +6048,131 @@ button, input, select, textarea {
   }
 }
 
+/* ==================== EXPERIENCE DETAILS & CONFIDENTIAL REDACTION BOX ==================== */
+.exp-detail-text {
+  font-size: 0.95rem;
+  line-height: 1.72;
+  color: var(--text-secondary);
+  margin: 0 0 0.85rem 0;
+}
+
+.exp-detail-text:last-of-type {
+  margin-bottom: 1.35rem;
+}
+
+.exp-detail-heading {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 1.25rem 0 0.55rem 0;
+}
+
+.exp-detail-list {
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin: 0 0 1rem 0;
+  font-size: 0.95rem;
+  padding-left: 1.25rem;
+  list-style-type: disc;
+}
+
+.exp-detail-list li + li {
+  margin-top: 0.4rem;
+}
+
+.redacted-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.14rem 0.55rem;
+  border-radius: 5px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #1e293b,
+    #1e293b 6px,
+    #334155 6px,
+    #334155 12px
+  );
+  border: 1px solid #475569;
+  color: #f8fafc;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+  vertical-align: middle;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.redacted-box::before {
+  content: "";
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 2px;
+  background: #94a3b8;
+  opacity: 0.85;
+}
+
+.redacted-box-mask {
+  display: inline-block;
+  width: 4.5rem;
+  height: 0.65rem;
+  border-radius: 3px;
+  background: rgba(248, 250, 252, 0.32);
+}
+
+.redacted-box-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .redacted-box {
+  background: repeating-linear-gradient(
+    -45deg,
+    #0f172a,
+    #0f172a 6px,
+    #1e293b 6px,
+    #1e293b 12px
+  );
+  border-color: #64748b;
+  color: #f1f5f9;
+}
+
+.about-exp-card,
+#education {
+  scroll-margin-top: 6.5rem;
+}
+
+.career-read-more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color 0.2s ease, gap 0.2s ease;
+}
+
+.career-read-more-link:hover,
+.career-read-more-link:focus-visible {
+  color: var(--color-primary);
+  gap: 0.55rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .career-read-more-link {
+    transition: none;
+  }
+}
+
+
 
