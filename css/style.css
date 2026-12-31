@@ -6174,5 +6174,292 @@ button, input, select, textarea {
   }
 }
 
+/* ==================== FEATURED PMO SHOWCASE (EXECUTIVE DARK-SLATE) ==================== */
+.pmo-showcase-section {
+  background: #0F172A;
+  color: #F8FAFC;
+  padding: 3.5rem 0;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.pmo-showcase-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 2.25rem;
+  align-items: center;
+  background: linear-gradient(145deg, #1E293B 0%, #162032 60%, #0F172A 100%);
+  border: 1px solid #334155;
+  border-radius: 20px;
+  padding: 2.5rem;
+  box-shadow: 0 24px 60px rgba(2, 6, 23, 0.45);
+  overflow: hidden;
+}
+
+.pmo-showcase-card::before {
+  content: "";
+  position: absolute;
+  top: -120px;
+  right: -100px;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.14) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.pmo-showcase-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  background: rgba(34, 211, 238, 0.1);
+  border: 1px solid rgba(34, 211, 238, 0.32);
+  color: #67E8F9;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1.15rem;
+}
+
+.pmo-showcase-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 9999px;
+  background: #10B981;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18);
+  flex-shrink: 0;
+}
+
+.pmo-showcase-title {
+  margin: 0 0 0.9rem 0;
+  font-family: 'Inter', 'Poppins', sans-serif;
+  font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: #F8FAFC;
+}
+
+.pmo-showcase-tagline {
+  margin: 0 0 1.75rem 0;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: #CBD5E1;
+  max-width: 60ch;
+}
+
+.pmo-showcase-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.pmo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.pmo-btn-primary {
+  background: linear-gradient(135deg, #22D3EE 0%, #10B981 100%);
+  color: #0F172A;
+  border: 1px solid transparent;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(34, 211, 238, 0.22);
+}
+
+.pmo-btn-primary:hover,
+.pmo-btn-primary:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(16, 185, 129, 0.3);
+  color: #020617;
+}
+
+.pmo-btn-secondary {
+  background: rgba(15, 23, 42, 0.6);
+  color: #E2E8F0;
+  border: 1px solid #475569;
+}
+
+.pmo-btn-secondary:hover,
+.pmo-btn-secondary:focus-visible {
+  background: #334155;
+  border-color: #67E8F9;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.pmo-btn-tertiary {
+  background: transparent;
+  color: #94A3B8;
+  border: 1px solid transparent;
+  padding-left: 0.65rem;
+  padding-right: 0.65rem;
+}
+
+.pmo-btn-tertiary:hover,
+.pmo-btn-tertiary:focus-visible {
+  color: #67E8F9;
+  background: rgba(34, 211, 238, 0.08);
+  border-color: rgba(34, 211, 238, 0.24);
+}
+
+.pmo-showcase-preview {
+  position: relative;
+  border-radius: 14px;
+  border: 1px solid #334155;
+  background: #0B1222;
+  padding: 0.65rem;
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.pmo-showcase-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  transition: transform 0.35s ease;
+}
+
+.pmo-showcase-preview:hover img {
+  transform: scale(1.03);
+}
+
+.pmo-proof-wrap {
+  margin-top: 1.75rem;
+}
+
+.pmo-proof-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.pmo-proof-kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #94A3B8;
+  white-space: nowrap;
+}
+
+.pmo-proof-rule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(148, 163, 184, 0.3), transparent);
+}
+
+.pmo-proof-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.pmo-proof-card {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  background: #1E293B;
+  border: 1px solid #334155;
+  border-radius: 14px;
+  padding: 1.25rem 1.35rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.pmo-proof-card:hover {
+  border-color: rgba(34, 211, 238, 0.45);
+  transform: translateY(-2px);
+}
+
+.pmo-proof-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 10px;
+  background: rgba(34, 211, 238, 0.1);
+  border: 1px solid rgba(34, 211, 238, 0.25);
+  color: #22D3EE;
+  flex-shrink: 0;
+}
+
+.pmo-proof-icon--emerald {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.28);
+  color: #34D399;
+}
+
+.pmo-proof-title {
+  margin: 0 0 0.3rem 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.pmo-proof-text {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.58;
+  color: #CBD5E1;
+}
+
+@media (max-width: 960px) {
+  .pmo-showcase-card {
+    grid-template-columns: 1fr;
+    padding: 1.75rem;
+    gap: 1.5rem;
+  }
+
+  .pmo-showcase-preview {
+    order: -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .pmo-showcase-section {
+    padding: 2.5rem 0;
+  }
+
+  .pmo-proof-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pmo-showcase-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pmo-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pmo-btn,
+  .pmo-showcase-preview img,
+  .pmo-proof-card {
+    transition: none;
+  }
+}
+
+
 
 

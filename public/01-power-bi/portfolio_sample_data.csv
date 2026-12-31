@@ -1,0 +1,9 @@
+Program_ID,Program_Name,Portfolio_Track,Stage_Gate,Reported_RAG,Actual_Risk_Score,Watermelon_Flag,Budget_Planned_USD,Budget_Actual_USD,Budget_Variance_Pct,On_Time_Delivery_Pct,AI_Maturity_Score,HITL_Approval,Reporting_Date
+PMO-001,Enterprise 5G Core CNF Rollout,Telecom Modernization,Gate 4 - Readiness,Green,24,No,1200000,1176000,-2.0,94,4.2,Approved,2026-11-30
+PMO-002,AI-Enabled EMS Alert Summarization,AI Transformation,Gate 3 - Build,Green,72,Yes,450000,481500,7.0,78,3.6,Pending Review,2026-11-30
+PMO-003,Private 5G Smart Campus Pilot,Enterprise Connectivity,Gate 5 - Scale,Green,18,No,680000,666400,-2.0,96,4.5,Approved,2026-11-30
+PMO-004,Automated Executive BI Star Schema,PMO Analytics,Gate 4 - Readiness,Amber,54,No,220000,231000,5.0,85,4.1,Approved,2026-11-30
+PMO-005,GenAI RFP Validation Assistant,AI Transformation,Gate 2 - Design,Green,68,Yes,310000,322400,4.0,81,3.2,Pending Review,2026-11-30
+PMO-006,O-RAN Energy Optimization xApp,Network Innovation,Gate 3 - Build,Amber,49,No,540000,534600,-1.0,88,3.9,Approved,2026-11-30
+PMO-007,Cloud Cost FinOps Governance,Cloud Operations,Gate 5 - Scale,Green,15,No,280000,257600,-8.0,98,4.6,Approved,2026-11-30
+PMO-008,RAG Knowledge Base Migration,AI Transformation,Gate 4 - Readiness,Red,84,No,390000,448500,15.0,69,3.0,Escalated,2026-11-30
